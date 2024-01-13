@@ -134,6 +134,7 @@ namespace OpenRCT2
         fixedRatings,       // When set, the ratings will not be updated (useful for hacked rides).
         randomShopColours,
         reversedTrains,
+        cableLaunch,
     };
     using RideFlags = FlagHolder<uint32_t, RideFlag>;
 
@@ -680,9 +681,12 @@ namespace OpenRCT2
         RIDE_TYPE_SINGLE_RAIL_ROLLER_COASTER,
         RIDE_TYPE_ALPINE_COASTER,
         RIDE_TYPE_CLASSIC_WOODEN_ROLLER_COASTER,
-        RIDE_TYPE_CLASSIC_STAND_UP_ROLLER_COASTER,
+        RIDE_TYPE_CLASSIC_STAND_UP_ROLLER_COASTER = 100,
         RIDE_TYPE_LSM_LAUNCHED_ROLLER_COASTER,
         RIDE_TYPE_CLASSIC_WOODEN_TWISTER_ROLLER_COASTER,
+        RIDE_TYPE_HYDRAULIC_LAUNCHED_ROLLER_COASTER,
+        RIDE_TYPE_HYDRAULIC_LAUNCHED_ROLLER_COASTER_ALT_1,
+        RIDE_TYPE_HYDRAULIC_LAUNCHED_ROLLER_COASTER_ALT_2,
 
         RIDE_TYPE_COUNT
     };
@@ -836,6 +840,7 @@ namespace OpenRCT2
     money64 RideGetRefundPrice(const Ride& ride);
     int32_t RideGetRandomColourPresetIndex(ride_type_t rideType);
     money64 RideGetCommonPrice(const Ride& forRide);
+    ResultWithMessage RideInitialiseCableLiftTrack(const Ride& ride, bool applyVehicle, bool applyTrack);
 
     void RideClearForConstruction(Ride& ride);
     void InvalidateTestResults(Ride& ride);

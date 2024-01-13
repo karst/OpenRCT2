@@ -256,6 +256,7 @@ namespace OpenRCT2
         std::optional<EntityId> DodgemsCarWouldCollideAt(const CoordsXY& coords) const;
         int32_t updateTrackMotionTrain(int32_t* outStation);
         int32_t CableLiftUpdateTrackMotion();
+        int32_t CableLaunchUpdateTrackMotion();
         GForces GetGForces() const;
         void SetMapToolbar() const;
         int32_t IsUsedInPairs() const;
@@ -310,6 +311,14 @@ namespace OpenRCT2
         void CableLiftUpdateDeparting();
         void CableLiftUpdateTravelling();
         void CableLiftUpdateArriving();
+        void CableLaunchUpdate();
+        bool CableLaunchUpdateTrackMotionForwards();
+        bool CableLaunchUpdateTrackMotionBackwards();
+        void CableLaunchUpdateMovingToEndOfStation();
+        void CableLaunchUpdateWaitingToDepart();
+        void CableLaunchUpdateDeparting();
+        void CableLaunchUpdateTravelling();
+        void CableLaunchUpdateArriving();
         void findStationStopPoint();
         void UpdateMeasurements();
         void UpdateMovingToEndOfStation();
@@ -329,6 +338,7 @@ namespace OpenRCT2
         void FinishDeparting();
         void UpdateTravelling();
         void UpdateTravellingCableLift();
+        void UpdateTravellingCableLaunch();
         void UpdateTravellingBoat();
         void UpdateMotionBoatHire();
         void TryReconnectBoatToTrack(const CoordsXY& currentBoatLocation, const CoordsXY& trackCoords);
@@ -339,6 +349,7 @@ namespace OpenRCT2
         void UpdateArriving();
         void UpdateUnloadingPassengers();
         void UpdateWaitingForCableLift();
+        void UpdateWaitingForCableLaunch();
         void UpdateShowingFilm();
         void UpdateDoingCircusShow();
         void UpdateCrossings() const;

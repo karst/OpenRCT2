@@ -28,6 +28,7 @@
 #include "../world/tile_element/SurfaceElement.h"
 #include "../world/tile_element/TileElement.h"
 #include "../world/tile_element/TrackElement.h"
+#include "CableLaunch.h"
 #include "Ride.h"
 #include "RideData.h"
 #include "Track.h"
@@ -757,7 +758,11 @@ namespace OpenRCT2
     {
         if (IsCableLift())
         {
-            CableLiftUpdate();
+            auto curRide = GetRide();
+            if (curRide->flags.has(RideFlag::cableLaunch))
+                CableLaunchUpdate();
+            else
+                CableLiftUpdate();
             return;
         }
 
@@ -1056,7 +1061,7 @@ namespace OpenRCT2
         if (cableLift->status != Status::waitingForPassengers)
             return;
 
-        cableLift->SetState(Status::waitingToDepart, sub_state);
+        cableLift->SetState(Status::waitingToDepart, 0);
         cableLift->cable_lift_target = id;
     }
 
@@ -1112,9 +1117,38 @@ namespace OpenRCT2
             }
         }
 
-        if (velocity <= 439800)
+        if (curRide->flags.has(RideFlag::cableLaunch))
         {
-            acceleration = 4398;
+            Vehicle* catchCar = getGameState().entities.getEntity<Vehicle>(curRide->cableLift);
+            if (catchCar != nullptr)
+            {
+                acceleration = (425 * catchCar->powered_acceleration - 85 * catchCar->speed) / 2;
+                // printf("accel %d speed  %d\n",acceleration,velocity);
+                //  Disconnect from catch car when the catch car reaches braking zone
+                auto trackType = GetTrackType();
+                if (trackType != TrackElemType::blockBrakes
+                    && ((trackType == TrackElemType::cableLaunch && track_progress > 32)
+                        || ((brake_speed >> 1) & CABLE_LAUNCH_IS_BRAKE_SECTION)))
+                {
+                    // Correct for distance advanced past end of launch run
+                    // printf("progress at disconnect %d\n",track_progress);
+                    // printf("acceleration at disconnect %d\n",acceleration);
+                    // printf("velocity at disconnect %d\n",velocity);
+                    acceleration = -8 * track_progress * ((acceleration * 26563) / velocity);
+                    // printf("final acceleration %d\n",acceleration);
+                    SetState(Status::travelling, 1);
+                    updateTrackMotionTrain(nullptr);
+                    lost_time_out = 0; // TODO what is this for?
+                    return;
+                }
+            }
+        }
+        else
+        {
+            if (velocity <= 439800)
+            {
+                acceleration = 4398;
+            }
         }
         int32_t curFlags = updateTrackMotionTrain(nullptr);
 
@@ -1125,6 +1159,8 @@ namespace OpenRCT2
             return;
         }
 
+        // TODO figure out what the following code does because it doesn't seem like it should run for launches not starting
+        // from the station
         if (sub_state == 2)
             return;
 

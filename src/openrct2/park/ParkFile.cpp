@@ -1337,6 +1337,21 @@ namespace OpenRCT2
                                     if (trackType == TrackElemType::blockBrakes)
                                         trackElement->setBrakeBoosterSpeed(kRCT2DefaultBlockBrakeSpeed);
                                 }
+                                // TODO remove
+                                // if(trackType==TrackElemType::diagFlatToUp60LongBase)trackElement->setTrackType(TrackElemType::cableLaunch);
+                                // else
+                                // if(trackType==TrackElemType::diagUp60ToFlatLongBase)trackElement->setTrackType(TrackElemType::magneticBrakeFlat);
+                                // else
+                                // if(trackType==TrackElemType::magneticBrakeFlat)trackElement->setTrackType(TrackElemType::magneticBrakeDown25);
+                                // else
+                                // if(trackType==TrackElemType::magneticBrakeDiagFlat)trackElement->setTrackType(TrackElemType::magneticBrakeDown25);
+                                // else
+                                // if(trackType==TrackElemType::magneticBrakeDown25)trackElement->setTrackType(TrackElemType::magneticBrakeDiagDown25);
+                                /*if(trackElement->getRideType()==RIDE_TYPE_LSM_LAUNCHED_ROLLER_COASTER)trackElement->setRideType(RIDE_TYPE_HYDRAULIC_LAUNCHED_ROLLER_COASTER);
+                                else
+                                if(trackElement->getRideType()==RIDE_TYPE_CLASSIC_WOODEN_TWISTER_ROLLER_COASTER)trackElement->setRideType(RIDE_TYPE_HYDRAULIC_LAUNCHED_ROLLER_COASTER_ALT_1);
+                                else
+                                if(trackElement->getRideType()==RIDE_TYPE_HYDRAULIC_LAUNCHED_ROLLER_COASTER)trackElement->setRideType(RIDE_TYPE_HYDRAULIC_LAUNCHED_ROLLER_COASTER_ALT_2);*/
                                 break;
                             }
                             case TileElementType::smallScenery:
@@ -1545,6 +1560,13 @@ namespace OpenRCT2
 
                     // Status
                     cs.readWrite(ride.type);
+                    /*
+                    if (cs.getMode() == OrcaStream::Mode::reading && ride.type ==
+                    RIDE_TYPE_CLASSIC_STAND_UP_ROLLER_COASTER)//Import TODO remove
+                    {
+                    ride.type = RIDE_TYPE_HYDRAULIC_LAUNCHED_ROLLER_COASTER;
+                    }*/
+
                     cs.readWrite(ride.subtype);
                     cs.readWrite(ride.mode);
                     cs.readWrite(ride.status);

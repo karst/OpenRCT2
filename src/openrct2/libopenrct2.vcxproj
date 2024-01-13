@@ -478,6 +478,7 @@
     <ClInclude Include="ReplayManager.h" />
     <ClInclude Include="ride\Angles.h" />
     <ClInclude Include="ride\CableLift.h" />
+    <ClInclude Include="ride\CableLaunch.h" />
     <ClInclude Include="ride\CarEntry.h" />
     <ClInclude Include="ride\MazeCost.h" />
     <ClInclude Include="ride\Ride.h" />
@@ -1077,6 +1078,7 @@
     <ClCompile Include="paint\track\coaster\LatticeTriangleTrackAlt.cpp" />
     <ClCompile Include="paint\track\coaster\HeartlineTwisterCoaster.cpp" />
     <ClCompile Include="paint\track\coaster\HybridCoaster.cpp" />
+    <ClCompile Include="paint\track\coaster\HydraulicLaunchedRollerCoaster.cpp" />
     <ClCompile Include="paint\track\coaster\InvertedHairpinCoaster.cpp" />
     <ClCompile Include="paint\track\coaster\InvertedImpulseCoaster.cpp" />
     <ClCompile Include="paint\track\coaster\InvertedRollerCoaster.cpp" />
@@ -1192,6 +1194,7 @@
     <ClCompile Include="ride\ted\PitchAndRoll.cpp" />
     <ClCompile Include="ride\ted\TrackElemType.cpp" />
     <ClCompile Include="ride\CableLift.cpp" />
+    <ClCompile Include="ride\CableLaunch.cpp" />
     <ClCompile Include="ride\CarEntry.cpp" />
     <ClCompile Include="ride\MazeCost.cpp" />
     <ClCompile Include="ride\Ride.cpp" />

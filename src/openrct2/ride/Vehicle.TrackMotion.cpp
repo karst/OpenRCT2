@@ -20,6 +20,7 @@
 #include "../world/MapAnimation.h"
 #include "../world/tile_element/TileElement.h"
 #include "../world/tile_element/TrackElement.h"
+#include "CableLaunch.h"
 #include "Ride.h"
 #include "RideData.h"
 #include "Track.h"
@@ -174,6 +175,28 @@ namespace OpenRCT2
         if (status == Status::travellingCableLift)
             return;
 
+        // Triggered if vehicle rolls back into block section after a cable launch
+        auto curRide = GetRide();
+        if (curRide != nullptr && curRide->flags.has(RideFlag::cableLaunch) && velocity < 0)
+        {
+            if (track_progress <= 18)
+            {
+                printf("Detected rollback into block ride %d\n", curRide->id.ToUnderlying());
+                // We use NumLaps to flag if a rollback occured - TODO this is a bit of a hack
+                velocity = 0;
+                acceleration = 0;
+                NumLaps++;
+                SetState(Status::waitingForCableLift, sub_state);
+                // Recall catch car if it exists
+                Vehicle* cableLift = getGameState().entities.getEntity<Vehicle>(curRide->cableLift);
+                if (cableLift != nullptr)
+                {
+                    cableLift->SetState(Status::movingToEndOfStation, 0);
+                }
+            }
+            return;
+        }
+
         // Slow down if travelling faster than 4mph
         if (velocity > kBlockBrakeBaseSpeed)
         {
@@ -230,8 +253,8 @@ namespace OpenRCT2
         switch (trackType)
         {
             case TrackElemType::blockBrakes:
-                // Check if this brake is the start of a cable lift
-                if (curRide->flags.has(RideFlag::cableLift))
+                // Check if this brake is the start of a cable lift or cable launch
+                if (curRide->flags.hasAny(RideFlag::cableLift, RideFlag::cableLaunch))
                 {
                     CoordsXYE track;
                     int32_t zUnused;
@@ -577,7 +600,7 @@ namespace OpenRCT2
             return false;
         }
 
-        if (trackType == TrackElemType::cableLiftHill && this == gCurrentVehicle)
+        if ((trackType == TrackElemType::cableLiftHill || trackType == TrackElemType::cableLaunch) && this == gCurrentVehicle)
         {
             _vehicleMotionTrackFlags |= VEHICLE_UPDATE_MOTION_TRACK_FLAG_11;
         }
@@ -819,6 +842,17 @@ namespace OpenRCT2
             else if (rideEntry.flags.has(RideEntryFlag::riderControlsSpeed) && num_peeps > 0)
             {
                 acceleration += CalculateRiderBraking();
+            }
+            else if (
+                trackType == TrackElemType::magneticBrakeFlat || trackType == TrackElemType::magneticBrakeDown25
+                || trackType == TrackElemType::magneticBrakeDiagDown25)
+            {
+                if (_vehicleVelocity < 550000)
+                    acceleration -= 3 * _vehicleVelocity / 2;
+                else
+                {
+                    acceleration -= 825000;
+                }
             }
 
             if ((trackType == TrackElemType::flat && curRide.getRideTypeDescriptor().flags.has(RtdFlag::hasLsmBehaviourOnFlat))
@@ -1182,6 +1216,18 @@ namespace OpenRCT2
                 if (-(brakeSpeed << kTrackSpeedShiftAmount) > _vehicleVelocity)
                 {
                     acceleration = _vehicleVelocity * -16;
+                }
+            }
+
+            // Apply anti rollback brakes for cable lift
+            if (curRide.flags.has(RideFlag::cableLaunch)
+                && (trackType == TrackElemType::cableLaunch || trackType == TrackElemType::flat))
+            {
+                TrackElement* trackElement = MapGetTrackElementAtOfTypeSeq(TrackLocation, trackType, 0);
+                if (trackElement != nullptr && trackElement->hasCableLift()
+                    && trackElement->getCableLaunchFinState() == CABLE_LAUNCH_FIN_STATE_RAISED)
+                {
+                    acceleration = -350000 - (_vehicleVelocity * 3);
                 }
             }
 

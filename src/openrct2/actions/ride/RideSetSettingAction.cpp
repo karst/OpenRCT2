@@ -19,6 +19,7 @@
 #include "../../ride/RideData.h"
 #include "../../ui/WindowManager.h"
 #include "../../world/Map.h"
+#include "../ResultWithMessage.h"
 
 namespace OpenRCT2::GameActions
 {
@@ -194,6 +195,10 @@ namespace OpenRCT2::GameActions
             case RideSetSetting::operation:
                 InvalidateTestResults(*ride);
                 ride->operationOption = _value;
+                if (ride->flags.has(RideFlag::cableLaunch))
+                {
+                    RideInitialiseCableLiftTrack(*ride, true, false);
+                }
                 break;
             case RideSetSetting::inspectionInterval:
 

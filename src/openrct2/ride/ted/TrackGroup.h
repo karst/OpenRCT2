@@ -116,6 +116,9 @@ namespace OpenRCT2
         diagSlopeSteepUp,
         diagSlopeSteepDown,
 
+        cableLaunch,
+        magneticBrake,
+
         count,
     };
 } // namespace OpenRCT2

@@ -976,6 +976,24 @@ namespace OpenRCT2::TrackMetadata
         .blockedSegments = kFlatStraightBlockedSegments,
     };
 
+    static constexpr SequenceDescriptor kCableLaunchSeq0 = {
+        .clearance = { 0, 0, 0, 0, { 0b1111, 0 }, {} },
+        .allowedWallEdges = 0b1010,
+        .flags = { SequenceFlag::hasHeightMarker },
+        .woodenSupports = { WoodenSupportSubType::neSw },
+        .metalSupports = { MetalSupportPlace::centre, true },
+        .blockedSegments = kFlatStraightBlockedSegments,
+    };
+
+    static constexpr SequenceDescriptor kCableLaunchSeq1 = {
+        .clearance = { -32, 0, 0, 0, { 0b1111, 0 }, {} },
+        .allowedWallEdges = 0b1010,
+        .flags = { SequenceFlag::hasHeightMarker },
+        .woodenSupports = { WoodenSupportSubType::neSw },
+        .metalSupports = { MetalSupportPlace::centre, true },
+        .blockedSegments = kFlatStraightBlockedSegments,
+    };
+
     static constexpr SequenceDescriptor kReverseFreefallSlopeSeq0 = {
         .clearance = { 0, 0, 0, 16, { 0b1111, 0 }, {} },
         .allowedWallEdges = 0b1010,
@@ -6928,6 +6946,68 @@ namespace OpenRCT2::TrackMetadata
         .sequenceData = { 4, { kDiagDown25Seq0, kDiagDown25Seq1, kDiagDown25Seq2, kDiagDown25Seq3 } },
     };
 
+    constexpr auto kTEDCableLaunch = TrackElementDescriptor{
+        .description = STR_CABLE_LAUNCH,
+        .coordinates = { 0, 0, 0, 0, -32, 0 },
+        .pieceLength = 96,
+        .curveChain = { TrackCurve::none, TrackCurve::none },
+        .priceModifier = 90112, // TODO
+        .mirrorElement = TrackElemType::cableLaunch,
+        .flags = {},
+        .definition = { TrackGroup::cableLaunch, TrackPitch::none, TrackPitch::none, TrackRoll::none, TrackRoll::none, 0 },
+        .sequenceData = { 2, { kCableLaunchSeq0, kCableLaunchSeq1 } },
+    };
+
+    constexpr auto kTEDMagneticBrakeFlat = TrackElementDescriptor{
+        .description = STR_MAGNETIC_BRAKE,
+        .coordinates = { 0, 0, 0, 0, 0, 0 },
+        .pieceLength = 32,
+        .curveChain = { TrackElemType::magneticBrakeFlat, TrackElemType::magneticBrakeFlat },
+        .priceModifier = 90112,
+        .mirrorElement = TrackElemType::magneticBrakeFlat,
+        .flags = {},
+        .definition = { TrackGroup::magneticBrake, TrackPitch::none, TrackPitch::none, TrackRoll::none, TrackRoll::none, 0 },
+        .sequenceData = { 1, { kFlatSeq0 } },
+    };
+
+    constexpr auto kTEDMagneticBrakeDiagFlat = TrackElementDescriptor{
+        .description = STR_MAGNETIC_BRAKE,
+        .coordinates = { 4, 4, 0, 0, -32, 32 },
+        .pieceLength = 45,
+        .curveChain = { TrackElemType::magneticBrakeDiagFlat, TrackElemType::magneticBrakeDiagFlat },
+        .priceModifier = 90112,
+        .mirrorElement = TrackElemType::magneticBrakeDiagFlat,
+        .flags = {},
+        .definition = { TrackGroup::magneticBrake, TrackPitch::none, TrackPitch::none, TrackRoll::none, TrackRoll::none, 0 },
+        .sequenceData = { 4, { kDiagFlatSeq0, kDiagFlatSeq1, kDiagFlatSeq2, kDiagFlatSeq3 } },
+    };
+
+    constexpr auto kTEDMagneticBrakeDown25 = TrackElementDescriptor{
+        .description = STR_MAGNETIC_BRAKE,
+        .coordinates = { 0, 0, 16, 0, 0, 0 },
+        .pieceLength = 33,
+        .curveChain = { TrackElemType::magneticBrakeDown25, TrackElemType::magneticBrakeDown25 },
+        .priceModifier = 90112,
+        .mirrorElement = TrackElemType::magneticBrakeDown25,
+        .flags = { TrackElementFlag::down, TrackElementFlag::startsAtHalfHeight },
+        .definition = { TrackGroup::magneticBrake, TrackPitch::down25, TrackPitch::down25, TrackRoll::none, TrackRoll::none,
+                        0 },
+        .sequenceData = kTEDDown25.sequenceData,
+    };
+
+    constexpr auto kTEDMagneticBrakeDiagDown25 = TrackElementDescriptor{
+        .description = STR_MAGNETIC_BRAKE,
+        .coordinates = { 4, 4, 16, 0, -32, 32 },
+        .pieceLength = 45,
+        .curveChain = { TrackElemType::magneticBrakeDiagDown25, TrackElemType::magneticBrakeDiagDown25 },
+        .priceModifier = 90112,
+        .mirrorElement = TrackElemType::magneticBrakeDiagDown25,
+        .flags = { TrackElementFlag::down, TrackElementFlag::startsAtHalfHeight },
+        .definition = { TrackGroup::magneticBrake, TrackPitch::down25, TrackPitch::down25, TrackRoll::none, TrackRoll::none,
+                        0 },
+        .sequenceData = { 4, { kDiagDown25Seq0, kDiagDown25Seq1, kDiagDown25Seq2, kDiagDown25Seq3 } },
+    };
+
     static constexpr auto kTrackElementDescriptors = std::to_array<TrackElementDescriptor>({
         kTEDFlat,
         kTEDEndStation,
@@ -7279,6 +7359,11 @@ namespace OpenRCT2::TrackMetadata
         kTEDLeftEighthDiveLoopDownToDiag,
         kTEDRightEighthDiveLoopDownToDiag,
         kTEDDiagDown25Brakes,
+        kTEDCableLaunch,
+        kTEDMagneticBrakeFlat,
+        kTEDMagneticBrakeDiagFlat,
+        kTEDMagneticBrakeDown25,
+        kTEDMagneticBrakeDiagDown25,
     });
     static_assert(kTrackElementDescriptors.size() == EnumValue(TrackElemType::count));
 

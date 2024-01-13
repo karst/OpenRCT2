@@ -274,6 +274,7 @@ namespace OpenRCT2
     bool _currentTrackHasLiftHill;
     SelectedAlternative _currentTrackAlternative{};
     TrackElemType _selectedTrackType;
+    uint8_t _currentTrackType;
 
     TrackRoll _previousTrackRollEnd;
     TrackPitch _previousTrackPitchEnd;
@@ -356,9 +357,9 @@ namespace OpenRCT2
      */
     static void ride_remove_cable_lift(Ride& ride)
     {
-        if (ride.flags.has(RideFlag::cableLift))
+        if (ride.flags.hasAny(RideFlag::cableLift, RideFlag::cableLaunch))
         {
-            ride.flags.unset(RideFlag::cableLift);
+            ride.flags.unset(RideFlag::cableLift, RideFlag::cableLaunch);
             auto spriteIndex = ride.cableLift;
             do
             {
@@ -1294,6 +1295,8 @@ namespace OpenRCT2
 
         if (ride.getRideTypeDescriptor().flags.has(RtdFlag::startConstructionInverted))
             _currentTrackAlternative.set(AlternativeTrackFlag::inverted);
+
+        _currentTrackType = ride.type;
 
         _previousTrackRollEnd = TrackRoll::none;
         _previousTrackPitchEnd = TrackPitch::none;

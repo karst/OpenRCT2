@@ -38,8 +38,9 @@ namespace OpenRCT2
         spinningIsLocked, // After passing a rotation toggle track piece this will enable
         // OpenRCT2 Flag: Used to override UpdateMotion to move the position of an individual car on a train
         moveSingleCar,
-        crashed,       // Car displays as smoke plume
-        carIsReversed, // Car is displayed running backwards
+        crashed,               // Car displays as smoke plume
+        carIsReversed,         // Car is displayed running backwards
+        launchBlockNotCleared, // Vehicle has passed a launch but has not yet cleared the block
     };
     using VehicleFlags = FlagHolder<uint32_t, VehicleFlag>;
 } // namespace OpenRCT2

@@ -246,6 +246,30 @@ namespace OpenRCT2
         uRide.brakeBoosterSpeed = (speed >> 1);
     }
 
+    bool TrackElement::getCableLaunchIsBrakeSection() const
+    {
+        return uRide.brakeBoosterSpeed & 0x10;
+    }
+
+    void TrackElement::setCableLaunchIsBrakeSection(bool isBrake)
+    {
+        if (isBrake)
+            uRide.brakeBoosterSpeed |= 0x10;
+        else
+            uRide.brakeBoosterSpeed &= ~0x10;
+    }
+
+    uint8_t TrackElement::getCableLaunchFinState() const
+    {
+        return uRide.brakeBoosterSpeed & 0xF;
+    }
+
+    void TrackElement::setCableLaunchFinState(uint8_t state)
+    {
+        uRide.brakeBoosterSpeed &= ~0xF;
+        uRide.brakeBoosterSpeed |= state & 0xF;
+    }
+
     bool TrackElement::hasGreenLight() const
     {
         return flags2.has(TrackTileElementFlag::hasGreenLight);

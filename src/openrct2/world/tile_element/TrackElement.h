@@ -117,6 +117,11 @@ namespace OpenRCT2
         uint8_t getBrakeBoosterSpeed() const;
         void setBrakeBoosterSpeed(uint8_t speed);
 
+        bool getCableLaunchIsBrakeSection() const;
+        void setCableLaunchIsBrakeSection(bool isBrake);
+        uint8_t getCableLaunchFinState() const;
+        void setCableLaunchFinState(uint8_t state);
+
         bool hasGreenLight() const;
         void setHasGreenLight(bool on);
 

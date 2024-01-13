@@ -76,9 +76,20 @@ Vehicle* CableLiftSegmentCreate(
     z += ride.getRideTypeDescriptor().Heights.VehicleZOffset;
 
     current->moveTo({ 16, 16, z });
-    current->SetTrackType(TrackElemType::cableLiftHill);
-    current->SetTrackDirection(current->orientation >> 3);
-    current->track_progress = 164;
+
+    // TODO detect based on track piece - that would allow different types of cable lift pieces
+    if (!ride.getRideTypeDescriptor().flags.has(RtdFlag::allowCableLaunch))
+    {
+        current->SetTrackType(TrackElemType::cableLiftHill);
+        current->SetTrackDirection(current->orientation >> 3);
+        current->track_progress = 164;
+    }
+    else
+    {
+        current->SetTrackType(TrackElemType::cableLaunch);
+        current->SetTrackDirection(current->orientation >> 3);
+        current->track_progress = 80;
+    }
     current->flags = { VehicleFlag::collisionDisabled };
     current->SetState(Vehicle::Status::movingToEndOfStation, 0);
     current->num_peeps = 0;
@@ -247,6 +258,10 @@ bool Vehicle::CableLiftUpdateTrackMotionForwards()
         {
             _vehicleMotionTrackFlags |= VEHICLE_UPDATE_MOTION_TRACK_FLAG_1;
         }
+        else if (trackType == TrackElemType::cableLaunch && track_progress == 56)
+        {
+            _vehicleMotionTrackFlags |= VEHICLE_UPDATE_MOTION_TRACK_FLAG_1;
+        }
 
         uint16_t trackProgress = track_progress + 1;
 
@@ -270,6 +285,7 @@ bool Vehicle::CableLiftUpdateTrackMotionForwards()
             TrackLocation = { output, outputZ };
             SetTrackDirection(outputDirection);
             SetTrackType(output.element->asTrack()->getTrackType());
+            brake_speed = output.element->asTrack()->getBrakeBoosterSpeed();
             trackProgress = 0;
         }
 

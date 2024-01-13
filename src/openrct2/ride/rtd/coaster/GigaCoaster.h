@@ -88,6 +88,7 @@ constexpr RideTypeDescriptor kGigaCoasterRTD =
             { RatingsModifierType::penaltyLateralGs,      0,                36864, 30384, 49648 },
         },
     },
+    .CatchCarParameters = { &kCableLiftVehicle, 5}
 };
 } // namespace OpenRCT2
 // clang-format on

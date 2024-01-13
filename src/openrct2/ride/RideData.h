@@ -230,6 +230,24 @@ namespace OpenRCT2
                                        // multiplier.
     };
 
+    struct RideCatchCarParameters
+    {
+        const CarEntry* carEntry;
+        uint8_t segments;
+    };
+
+    struct RideAlternateTrack
+    {
+        ride_type_t type;
+        uint32_t icon;
+    };
+
+    struct RideAlternateTrackList
+    {
+        uint8_t count;
+        RideAlternateTrack list[4];
+    };
+
     struct RatingsModifier
     {
         RatingsModifierType type;
@@ -448,6 +466,9 @@ namespace OpenRCT2
         reverseInclineLaunchAffectsReliability,
 
         isDummyType,
+
+        hasAlternateTrack,
+        allowCableLaunch,
     };
     using RtdFlags = FlagHolder<uint64_t, RtdFlag>;
 
@@ -536,6 +557,8 @@ namespace OpenRCT2
 
         RideRatingsDescriptor RatingsData{};
 
+        RideCatchCarParameters CatchCarParameters = { nullptr, 0 };
+        RideAlternateTrackList AlternateTrackList = { 0, { { 0, 0 }, { 0, 0 }, { 0, 0 } } };
         UpdateRotatingFunction UpdateRotating = UpdateRotatingDefault;
 
         LightFXAddLightsMagicVehicleFunction LightFXAddLightsMagicVehicle = nullptr;
@@ -630,6 +653,7 @@ namespace OpenRCT2
     // clang-format on
 
     extern const CarEntry kCableLiftVehicle;
+    extern const CarEntry kCableLaunchVehicle;
 
     extern const uint16_t kRideFilmLength[3];
 
@@ -677,6 +701,8 @@ namespace OpenRCT2
                 { RatingsModifierType::noModifier, 0, 0, 0, 0 },
             },
         },
+        .CatchCarParameters = {nullptr,0},
+        .AlternateTrackList = {0,{{0,0}}},
         .UpdateRotating = UpdateRotatingDefault,
         .LightFXAddLightsMagicVehicle = nullptr,
         .StartRideMusic = RideAudio::DefaultStartRideMusicChannel,

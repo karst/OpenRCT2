@@ -381,7 +381,13 @@ namespace OpenRCT2
 
         diagDown25Brakes = 349,
 
-        count = 350,
+        cableLaunch = 350,
+        magneticBrakeFlat = 351,
+        magneticBrakeDiagFlat = 352,
+        magneticBrakeDown25 = 353,
+        magneticBrakeDiagDown25 = 354,
+
+        count = 355,
 
         none = 65535,
     };

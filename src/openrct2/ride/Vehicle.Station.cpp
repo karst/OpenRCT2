@@ -767,7 +767,7 @@ void Vehicle::UpdateWaitingToDepart()
 
     SetState(Status::departing);
 
-    if (curRide->flags.has(RideFlag::cableLift))
+    if (curRide->flags.hasAny(RideFlag::cableLift, RideFlag::cableLaunch))
     {
         CoordsXYE track;
         int32_t zUnused;
@@ -1688,6 +1688,25 @@ void Vehicle::UpdateArriving()
         if (NumLaps < curRide->numCircuits)
         {
             SetState(Status::departing, 1);
+            return;
+        }
+
+        // This is triggered if train rolls back after cable launch and enters the station backwards; it should relaunch without
+        // unloading passengers
+        if (curRide->flags.has(RideFlag::cableLaunch))
+        {
+            printf("Detected rollback into station ride %d\n", curRide->id.ToUnderlying());
+            velocity = 0;
+
+            SetState(Status::waitingForCableLift, 0);
+            // flags.unset(VehicleFlag::passedDeferredBlock);
+
+            // Recall catch car if it exists
+            Vehicle* cableLift = getGameState().entities.getEntity<Vehicle>(curRide->cableLift);
+            if (cableLift != nullptr)
+            {
+                cableLift->SetState(Status::movingToEndOfStation, 0);
+            }
             return;
         }
 

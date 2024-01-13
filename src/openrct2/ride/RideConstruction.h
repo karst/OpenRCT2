@@ -114,6 +114,7 @@ namespace OpenRCT2
     extern bool _currentTrackHasLiftHill;
     extern SelectedAlternative _currentTrackAlternative;
     extern TrackElemType _selectedTrackType;
+    extern uint8_t _currentTrackType;
 
     extern TrackMetadata::TrackRoll _previousTrackRollEnd;
     extern TrackMetadata::TrackPitch _previousTrackPitchEnd;

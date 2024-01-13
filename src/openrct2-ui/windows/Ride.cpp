@@ -3365,6 +3365,12 @@ namespace OpenRCT2::Ui::Windows
                 case RideMode::stationToStation:
                 case RideMode::dodgems:
                     return;
+                case RideMode::continuousCircuit:
+                case RideMode::continuousCircuitBlockSectioned:
+                    // These modes show the launch speed for rides that support cable launches
+                    if (ride.getRideTypeDescriptor().SupportsTrackGroup(TrackGroup::cableLaunch))
+                        return;
+                    break;
                 default:
                     break;
             }
@@ -3540,7 +3546,8 @@ namespace OpenRCT2::Ui::Windows
             widgets[WIDX_MODE_DROPDOWN].moveTo({ 297, startY + 1 });
             startY += 17;
 
-            const bool poweredLaunch = ride->mode == RideMode::poweredLaunchBlockSectioned;
+            const bool poweredLaunch = ride->mode == RideMode::poweredLaunchBlockSectioned
+                || rtd.SupportsTrackGroup(TrackGroup::cableLaunch);
             if (ride->isBlockSectioned() && !poweredLaunch)
             {
                 startY += 17;
@@ -3633,6 +3640,19 @@ namespace OpenRCT2::Ui::Windows
                     caption = kStringIdEmpty;
                     tooltip = kStringIdEmpty;
                     break;
+                case RideMode::continuousCircuit:
+                case RideMode::continuousCircuitBlockSectioned:
+                    // If the ride type supports cable launches, then show the powered launch speed setting when in continuous
+                    // circuit mode
+                    if (rtd.SupportsTrackGroup(TrackGroup::cableLaunch))
+                    {
+                        tweakValue = ((ride->launchSpeed * 9) / 4);
+                        format = STR_VELOCITY;
+                        caption = STR_LAUNCH_SPEED;
+                        tooltip = STR_LAUNCH_SPEED_TIP;
+                        break;
+                    }
+                    [[fallthrough]];
                 default:
                     format = STR_COMMA16;
                     caption = STR_MAX_PEOPLE_ON_RIDE;
@@ -3841,7 +3861,8 @@ namespace OpenRCT2::Ui::Windows
                 auto ft = Formatter();
                 ft.Add<uint16_t>(ride->numBlockBrakes + ride->numStations);
 
-                bool poweredLaunch = ride->mode == RideMode::poweredLaunchBlockSectioned;
+                bool poweredLaunch = ride->mode == RideMode::poweredLaunchBlockSectioned
+                    || ride->getRideTypeDescriptor().SupportsTrackGroup(TrackGroup::cableLaunch);
                 auto& refWidget = widgets[poweredLaunch ? WIDX_MODE_TWEAK : WIDX_MODE];
                 auto& labelWidget = widgets[WIDX_MODE_TWEAK_LABEL];
                 drawText(

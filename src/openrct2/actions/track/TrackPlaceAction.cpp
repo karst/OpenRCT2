@@ -104,10 +104,11 @@ namespace OpenRCT2::GameActions
                 Status::invalidParameters, STR_RIDE_CONSTRUCTION_CANT_CONSTRUCT_THIS_HERE, STR_ERR_VALUE_OUT_OF_RANGE);
         }
 
-        if (_rideType != ride->type && !gameState.cheats.allowArbitraryRideTypeChanges)
-        {
-            return Result(Status::invalidParameters, STR_RIDE_CONSTRUCTION_CANT_CONSTRUCT_THIS_HERE, kStringIdNone);
-        }
+        // TODO I don't think this is actually necessary
+        // if (_rideType != ride->type && !gameState.cheats.allowArbitraryRideTypeChanges)
+        // {
+        //     return Result(Status::invalidParameters, STR_RIDE_CONSTRUCTION_CANT_CONSTRUCT_THIS_HERE, kStringIdNone);
+        // }
 
         if (_rideType > RIDE_TYPE_COUNT)
         {
@@ -159,7 +160,7 @@ namespace OpenRCT2::GameActions
                         STR_ONLY_ONE_ON_RIDE_PHOTO_PER_RIDE);
                 }
             }
-            else if (_trackType == TrackElemType::cableLiftHill)
+            else if (_trackType == TrackElemType::cableLiftHill || _trackType == TrackElemType::cableLaunch)
             {
                 if (ride->flags.has(RideFlag::cableLiftHillComponentUsed))
                 {
@@ -684,6 +685,7 @@ namespace OpenRCT2::GameActions
                     InvalidateTestResults(*ride);
                     break;
                 case TrackElemType::cableLiftHill:
+                case TrackElemType::cableLaunch:
                     ride->flags.set(RideFlag::cableLiftHillComponentUsed);
                     ride->cableLiftLoc = originLocation;
                     InvalidateTestResults(*ride);
