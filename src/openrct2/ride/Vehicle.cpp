@@ -1134,7 +1134,7 @@ namespace OpenRCT2
                     // printf("progress at disconnect %d\n",track_progress);
                     // printf("acceleration at disconnect %d\n",acceleration);
                     // printf("velocity at disconnect %d\n",velocity);
-                    acceleration = -8 * track_progress * ((acceleration * 26563) / velocity);
+                    acceleration = -8 * (track_progress & 0x1F) * ((acceleration * 26563) / velocity);
                     // printf("final acceleration %d\n",acceleration);
                     SetState(Status::travelling, 1);
                     updateTrackMotionTrain(nullptr);
