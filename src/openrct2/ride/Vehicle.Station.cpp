@@ -1693,7 +1693,7 @@ void Vehicle::UpdateArriving()
 
         // This is triggered if train rolls back after cable launch and enters the station backwards; it should relaunch without
         // unloading passengers
-        if (curRide->flags.has(RideFlag::cableLaunch))
+        if (curRide->flags.has(RideFlag::cableLaunch) && status == Status::travelling)
         {
             printf("Detected rollback into station ride %d\n", curRide->id.ToUnderlying());
             velocity = 0;
@@ -1701,12 +1701,12 @@ void Vehicle::UpdateArriving()
             SetState(Status::waitingForCableLift, 0);
             // flags.unset(VehicleFlag::passedDeferredBlock);
 
-            // Recall catch car if it exists
-            Vehicle* cableLift = getGameState().entities.getEntity<Vehicle>(curRide->cableLift);
-            if (cableLift != nullptr)
-            {
-                cableLift->SetState(Status::movingToEndOfStation, 0);
-            }
+            // Recall catch car if it exists TODO only needed for deferred blocks
+            // Vehicle* cableLift = getGameState().entities.getEntity<Vehicle>(curRide->cableLift);
+            // if (cableLift != nullptr)
+            // {
+            //     cableLift->SetState(Status::movingToEndOfStation, 0);
+            // }
             return;
         }
 

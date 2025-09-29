@@ -87,7 +87,7 @@ constexpr RideTypeDescriptor kLSMLaunchedRollerCoasterRTD =
             { RatingsModifierType::penaltyLateralGs,      0,                24576, 35746, 49648 },
         },
     },
-    .CatchCarParameters = { &kCableLiftVehicle, 5},
+    .CatchCarParameters = { &kCableLiftVehicle, 5, 0, 0},
 };
 } // namespace OpenRCT2
 // clang-format on

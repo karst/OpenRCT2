@@ -187,12 +187,12 @@ namespace OpenRCT2
                 acceleration = 0;
                 NumLaps++;
                 SetState(Status::waitingForCableLift, sub_state);
-                // Recall catch car if it exists
-                Vehicle* cableLift = getGameState().entities.getEntity<Vehicle>(curRide->cableLift);
-                if (cableLift != nullptr)
-                {
-                    cableLift->SetState(Status::movingToEndOfStation, 0);
-                }
+                // Recall catch car if it exists TODO only needed for deferred blocks
+                // Vehicle* cableLift = getGameState().entities.getEntity<Vehicle>(curRide->cableLift);
+                // if (cableLift != nullptr)
+                // {
+                //     cableLift->SetState(Status::movingToEndOfStation, 0);
+                // }
             }
             return;
         }

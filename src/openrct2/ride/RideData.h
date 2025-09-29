@@ -232,8 +232,10 @@ namespace OpenRCT2
 
     struct RideCatchCarParameters
     {
-        const CarEntry* carEntry;
-        uint8_t segments;
+        const CarEntry* Car;
+        uint8_t Segments;
+        uint8_t MaxAcceleration;
+        uint8_t WaitPosition;
     };
 
     struct RideAlternateTrack
@@ -557,7 +559,7 @@ namespace OpenRCT2
 
         RideRatingsDescriptor RatingsData{};
 
-        RideCatchCarParameters CatchCarParameters = { nullptr, 0 };
+        RideCatchCarParameters CatchCarParameters = { nullptr, 0, 0, 0 };
         RideAlternateTrackList AlternateTrackList = { 0, { { 0, 0 }, { 0, 0 }, { 0, 0 } } };
         UpdateRotatingFunction UpdateRotating = UpdateRotatingDefault;
 
@@ -701,7 +703,7 @@ namespace OpenRCT2
                 { RatingsModifierType::noModifier, 0, 0, 0, 0 },
             },
         },
-        .CatchCarParameters = {nullptr,0},
+        .CatchCarParameters = {nullptr,0,0,0},
         .AlternateTrackList = {0,{{0,0}}},
         .UpdateRotating = UpdateRotatingDefault,
         .LightFXAddLightsMagicVehicle = nullptr,
