@@ -83,8 +83,7 @@ namespace OpenRCT2
     using namespace OpenRCT2::TrackMetadata;
     using namespace OpenRCT2::Scripting;
 
-    static constexpr auto kRideModeBlockSectionedCounterpart = std::to_array(
-        {
+static constexpr auto kRideModeBlockSectionedCounterpart = std::to_array({
             RideMode::normal,                          // RideMode::normal,
             RideMode::continuousCircuitBlockSectioned, // RideMode::continuousCircuit,
             RideMode::reverseInclineLaunchedShuttle,   // RideMode::reverseInclineLaunchedShuttle,
@@ -4773,7 +4772,17 @@ namespace OpenRCT2
         { SpriteGroupType::slopes25, SpritePrecision::sprites4, SpriteGroupType::slopes12Banked22, SpritePrecision::sprites4,
           SpriteGroupType::slopes25Banked22, SpritePrecision::sprites4, SpriteGroupType::slopes25Banked45,
           SpritePrecision::sprites4, SpriteGroupType::inlineTwists, SpritePrecision::sprites4, SpriteGroupType::slopeInverted,
-          SpritePrecision::sprites4 } // TrackGroup::zeroGRollBanked,
+          SpritePrecision::sprites4 }, // TrackGroup::zeroGRollBanked,
+        { SpriteGroupType::corkscrews, SpritePrecision::sprites8, SpriteGroupType::slopeInverted,
+          SpritePrecision::sprites8 }, // TrackGroup::diagCorkscrew
+        { SpriteGroupType::corkscrews, SpritePrecision::sprites4, SpriteGroupType::slopeInverted,
+          SpritePrecision::sprites8 }, // TrackGroup::diagLargeCorkscrew
+        { SpriteGroupType::slopes60, SpritePrecision::sprites4, SpriteGroupType::slopes75, SpritePrecision::sprites4,
+          SpriteGroupType::slopes90, SpritePrecision::sprites4, SpriteGroupType::slopesLoop, SpritePrecision::sprites4,
+          SpriteGroupType::slopeInverted, SpritePrecision::sprites4 }, // TrackGroup::diagHalfLoop
+        { SpriteGroupType::slopes60, SpritePrecision::sprites4, SpriteGroupType::slopes75, SpritePrecision::sprites4,
+          SpriteGroupType::slopes90, SpritePrecision::sprites4, SpriteGroupType::slopesLoop, SpritePrecision::sprites4,
+          SpriteGroupType::slopeInverted, SpritePrecision::sprites4 } // TrackGroup::diagVerticalLoop
         };
 
         static_assert(std::size(trackPieceRequiredSprites) == EnumValue(TrackGroup::count));
