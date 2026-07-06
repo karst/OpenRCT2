@@ -83,7 +83,8 @@ namespace OpenRCT2
     using namespace OpenRCT2::TrackMetadata;
     using namespace OpenRCT2::Scripting;
 
-static constexpr auto kRideModeBlockSectionedCounterpart = std::to_array({
+static constexpr auto kRideModeBlockSectionedCounterpart = std::to_array(
+    {
             RideMode::normal,                          // RideMode::normal,
             RideMode::continuousCircuitBlockSectioned, // RideMode::continuousCircuit,
             RideMode::reverseInclineLaunchedShuttle,   // RideMode::reverseInclineLaunchedShuttle,
