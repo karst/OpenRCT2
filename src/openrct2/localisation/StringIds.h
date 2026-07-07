@@ -1807,6 +1807,13 @@ enum : StringId
     STR_CANT_CHANGE_MUSIC_STYLE = 7117,
     STR_CANT_CHANGE_RIDE_TYPE = 7118,
 
+    STR_BANKED_IN_LINE_TWIST_LEFT = 7119,
+    STR_BANKED_IN_LINE_TWIST_RIGHT = 7120,
+    STR_BANKED_BARREL_ROLL_LEFT = 7121,
+    STR_BANKED_BARREL_ROLL_RIGHT = 7122,
+    STR_BANKED_ZERO_G_ROLL_LEFT = 7123,
+    STR_BANKED_ZERO_G_ROLL_RIGHT = 7124,
+
     // Have to include resource strings (from scenarios and objects) for the time being now that language is partially working
     /* MAX_STR_COUNT = 32768 */ // MAX_STR_COUNT - upper limit for number of strings, not the current count strings
 };
