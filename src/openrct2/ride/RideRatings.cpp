@@ -663,7 +663,9 @@ namespace OpenRCT2
                     {
                         proximity_score_increment(state, PROXIMITY_TRACK_THROUGH_VERTICAL_LOOP);
                         if (tileElement->asTrack()->getTrackType() == TrackElemType::leftVerticalLoop
-                            || tileElement->asTrack()->getTrackType() == TrackElemType::rightVerticalLoop)
+                        || tileElement->asTrack()->GetTrackType() == TrackElemType::rightVerticalLoop
+                        || tileElement->asTrack()->GetTrackType() == TrackElemType::diagLeftVerticalLoop
+                        || tileElement->asTrack()->GetTrackType() == TrackElemType::diagRightVerticalLoop)
                         {
                             proximity_score_increment(state, PROXIMITY_INTERSECTING_VERTICAL_LOOP);
                         }
@@ -680,7 +682,8 @@ namespace OpenRCT2
     static void ride_ratings_score_close_proximity_loops(RideRating::UpdateState& state, TileElement* inputTileElement)
     {
         auto trackType = inputTileElement->asTrack()->getTrackType();
-        if (trackType == TrackElemType::leftVerticalLoop || trackType == TrackElemType::rightVerticalLoop)
+    if (trackType == TrackElemType::leftVerticalLoop || trackType == TrackElemType::rightVerticalLoop
+        || trackType == TrackElemType::diagLeftVerticalLoop || trackType == TrackElemType::diagRightVerticalLoop)
         {
             ride_ratings_score_close_proximity_loops_helper(state, { state.Proximity, inputTileElement });
 
@@ -774,7 +777,8 @@ namespace OpenRCT2
                 case TileElementType::track:
                 {
                     auto trackType = tileElement->asTrack()->getTrackType();
-                    if (trackType == TrackElemType::leftVerticalLoop || trackType == TrackElemType::rightVerticalLoop)
+                if (trackType == TrackElemType::leftVerticalLoop || trackType == TrackElemType::rightVerticalLoop
+                    || trackType == TrackElemType::diagLeftVerticalLoop || trackType == TrackElemType::diagRightVerticalLoop)
                     {
                         int32_t sequence = tileElement->asTrack()->getSequenceIndex();
                         if (sequence == 3 || sequence == 6)
