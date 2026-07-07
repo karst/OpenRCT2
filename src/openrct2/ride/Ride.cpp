@@ -4742,8 +4742,10 @@ static constexpr auto kRideModeBlockSectionedCounterpart = std::to_array(
               SpriteGroupType::slopes50, SpritePrecision::sprites4 }, // TrackGroup::diagSlopeSteepUp
             { SpriteGroupType::slopes25, SpritePrecision::sprites8, SpriteGroupType::slopes42, SpritePrecision::sprites8,
               SpriteGroupType::slopes50, SpritePrecision::sprites4 }, // TrackGroup::diagSlopeSteepDown
-        { SpriteGroupType::slopeFlat, SpritePrecision::sprites16 }, // TrackGroup::sBend //TODO fix
-        { SpriteGroupType::slopes60, SpritePrecision::sprites4 },   // TrackGroup::steepToBank //TODO fix
+        { SpriteGroupType::slopeFlat, SpritePrecision::sprites16, SpriteGroupType::flatBanked22, SpritePrecision::sprites4,
+          SpriteGroupType::flatBanked45, SpritePrecision::sprites4 }, // TrackGroup::sBend
+        { SpriteGroupType::slopes60, SpritePrecision::sprites4, SpriteGroupType::slopes25Banked45,
+          SpritePrecision::sprites4 },                             // TrackGroup::steepToBank
         { SpriteGroupType::slopes60, SpritePrecision::sprites16 },  // TrackGroup::slopeCurveSteepLarge,
         { SpriteGroupType::flatBanked22, SpritePrecision::sprites4, SpriteGroupType::flatBanked45, SpritePrecision::sprites4,
           SpriteGroupType::inlineTwists, SpritePrecision::sprites4, SpriteGroupType::slopeInverted,
@@ -4759,12 +4761,12 @@ static constexpr auto kRideModeBlockSectionedCounterpart = std::to_array(
           SpritePrecision::sprites8 }, // TrackGroup::diagCorkscrew
         { SpriteGroupType::corkscrews, SpritePrecision::sprites4, SpriteGroupType::slopeInverted,
           SpritePrecision::sprites8 }, // TrackGroup::diagLargeCorkscrew
-        { SpriteGroupType::slopes60, SpritePrecision::sprites4, SpriteGroupType::slopes75, SpritePrecision::sprites4,
-          SpriteGroupType::slopes90, SpritePrecision::sprites4, SpriteGroupType::slopesLoop, SpritePrecision::sprites4,
-          SpriteGroupType::slopeInverted, SpritePrecision::sprites4 }, // TrackGroup::diagHalfLoop
-        { SpriteGroupType::slopes60, SpritePrecision::sprites4, SpriteGroupType::slopes75, SpritePrecision::sprites4,
-          SpriteGroupType::slopes90, SpritePrecision::sprites4, SpriteGroupType::slopesLoop, SpritePrecision::sprites4,
-          SpriteGroupType::slopeInverted, SpritePrecision::sprites4 } // TrackGroup::diagVerticalLoop
+        { SpriteGroupType::slopes60, SpritePrecision::sprites8, SpriteGroupType::slopes75, SpritePrecision::sprites8,
+          SpriteGroupType::slopes90, SpritePrecision::sprites8, SpriteGroupType::slopesLoop, SpritePrecision::sprites8,
+          SpriteGroupType::slopeInverted, SpritePrecision::sprites8 }, // TrackGroup::diagHalfLoop
+        { SpriteGroupType::slopes60, SpritePrecision::sprites8, SpriteGroupType::slopes75, SpritePrecision::sprites8,
+          SpriteGroupType::slopes90, SpritePrecision::sprites8, SpriteGroupType::slopesLoop, SpritePrecision::sprites8,
+          SpriteGroupType::slopeInverted, SpritePrecision::sprites8 } // TrackGroup::diagVerticalLoop
         };
 
         static_assert(std::size(trackPieceRequiredSprites) == EnumValue(TrackGroup::count));
