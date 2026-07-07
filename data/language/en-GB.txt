@@ -3887,3 +3887,9 @@ STR_7109    :Cheats/debug windows
 STR_7110    :Multiplayer windows
 STR_7111    :Editor windows
 STR_7112    :Prompt windows
+STR_7113    :Banked In-line Twist (left)
+STR_7114    :Banked In-line Twist (right)
+STR_7115    :Banked Barrel Roll (left)
+STR_7116    :Banked Barrel Roll (right)
+STR_7117    :Banked Zero G Roll (left)
+STR_7118    :Banked Zero G Roll (right)

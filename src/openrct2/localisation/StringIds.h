@@ -1800,6 +1800,13 @@ enum : StringId
     STR_TRACK_DESIGN_INSTALLED_SUCCESSFULLY = 7082,
     STR_TRACK_DESIGN_ALREADY_INSTALLED = 7083,
 
+    STR_BANKED_IN_LINE_TWIST_LEFT = 7113,
+    STR_BANKED_IN_LINE_TWIST_RIGHT = 7114,
+    STR_BANKED_BARREL_ROLL_LEFT = 7115,
+    STR_BANKED_BARREL_ROLL_RIGHT = 7116,
+    STR_BANKED_ZERO_G_ROLL_LEFT = 7117,
+    STR_BANKED_ZERO_G_ROLL_RIGHT = 7118,
+
     // Have to include resource strings (from scenarios and objects) for the time being now that language is partially working
     /* MAX_STR_COUNT = 32768 */ // MAX_STR_COUNT - upper limit for number of strings, not the current count strings
 };
