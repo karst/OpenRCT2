@@ -777,17 +777,14 @@ namespace OpenRCT2
                 case TileElementType::track:
                 {
                     auto trackType = tileElement->asTrack()->getTrackType();
-                if (trackType == TrackElemType::leftVerticalLoop || trackType == TrackElemType::rightVerticalLoop
-                    || trackType == TrackElemType::diagLeftVerticalLoop || trackType == TrackElemType::diagRightVerticalLoop)
-                    {
                         int32_t sequence = tileElement->asTrack()->getSequenceIndex();
-                        if (sequence == 3 || sequence == 6)
-                        {
-                            if (tileElement->baseHeight - inputTileElement->clearanceHeight <= 10)
+                if ((((trackType == TrackElemType::leftVerticalLoop || trackType == TrackElemType::rightVerticalLoop)
+                      && (sequence == 3 || sequence == 6))
+                     || ((trackType == TrackElemType::diagLeftVerticalLoop || trackType == TrackElemType::diagRightVerticalLoop)
+                         && (sequence == 7 || sequence == 8)))
+                    && tileElement->baseHeight - inputTileElement->clearanceHeight <= 10)
                             {
                                 proximity_score_increment(state, PROXIMITY_THROUGH_VERTICAL_LOOP);
-                            }
-                        }
                     }
                     if (inputTileElement->asTrack()->getRideIndex() != tileElement->asTrack()->getRideIndex())
                     {
