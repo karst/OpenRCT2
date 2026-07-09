@@ -146,6 +146,7 @@ namespace OpenRCT2
 
         bool isStation() const;
         bool isBlockStart() const;
+        bool isVerticalLoop() const;
     };
     static_assert(sizeof(TrackElement) == kTileElementSize);
 

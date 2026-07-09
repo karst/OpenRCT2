@@ -662,10 +662,7 @@ namespace OpenRCT2
                     if (zDiff >= 0 && zDiff <= 16)
                     {
                         proximity_score_increment(state, PROXIMITY_TRACK_THROUGH_VERTICAL_LOOP);
-                        if (tileElement->asTrack()->getTrackType() == TrackElemType::leftVerticalLoop
-                        || tileElement->asTrack()->GetTrackType() == TrackElemType::rightVerticalLoop
-                        || tileElement->asTrack()->GetTrackType() == TrackElemType::diagLeftVerticalLoop
-                        || tileElement->asTrack()->GetTrackType() == TrackElemType::diagRightVerticalLoop)
+                    if (tileElement->asTrack()->isVerticalLoop())
                         {
                             proximity_score_increment(state, PROXIMITY_INTERSECTING_VERTICAL_LOOP);
                         }
@@ -681,9 +678,7 @@ namespace OpenRCT2
      */
     static void ride_ratings_score_close_proximity_loops(RideRating::UpdateState& state, TileElement* inputTileElement)
     {
-        auto trackType = inputTileElement->asTrack()->getTrackType();
-    if (trackType == TrackElemType::leftVerticalLoop || trackType == TrackElemType::rightVerticalLoop
-        || trackType == TrackElemType::diagLeftVerticalLoop || trackType == TrackElemType::diagRightVerticalLoop)
+    if (inputTileElement->asTrack()->isVerticalLoop())
         {
             ride_ratings_score_close_proximity_loops_helper(state, { state.Proximity, inputTileElement });
 

@@ -48,6 +48,20 @@ namespace OpenRCT2
         }
     }
 
+    bool TrackElement::isVerticalLoop() const
+    {
+        switch (getTrackType())
+        {
+            case TrackElemType::leftVerticalLoop:
+            case TrackElemType::rightVerticalLoop:
+            case TrackElemType::diagLeftVerticalLoop:
+            case TrackElemType::diagRightVerticalLoop:
+                return true;
+            default:
+                return false;
+        }
+    }
+
     bool TrackElement::isStation() const
     {
         return trackTypeIsStation(getTrackType());
