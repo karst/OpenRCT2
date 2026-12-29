@@ -31,6 +31,7 @@ namespace OpenRCT2
         hasGreenLight,
         brakeClosed,
         isIndestructible,
+        clearsLaunchBlock,
     };
     using TrackTileElementFlags = FlagHolder<uint8_t, TrackTileElementFlag>;
 
@@ -117,6 +118,9 @@ namespace OpenRCT2
 
         uint8_t getBrakeBoosterSpeed() const;
         void setBrakeBoosterSpeed(uint8_t speed);
+
+        bool clearsLaunchBlock() const;
+        void setClearsLaunchBlock(bool on);
 
         bool getCableLaunchIsBrakeSection() const;
         void setCableLaunchIsBrakeSection(bool isBrake);

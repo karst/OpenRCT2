@@ -186,6 +186,7 @@ void Vehicle::CableLaunchUpdateDeparting()
         return;
 
     SetState(Status::travelling);
+    passengerVehicle->flags.set(VehicleFlag::launchBlockNotCleared);
     passengerVehicle->SetState(Status::travellingCableLift, passengerVehicle->sub_state);
 }
 

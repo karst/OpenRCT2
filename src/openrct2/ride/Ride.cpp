@@ -3636,6 +3636,52 @@ namespace OpenRCT2
      * appropriate track.
      *  rct2: 0x006D31A6
      */
+    /**
+     * Marks the last piece that starts at the highest point between the launch and the next block. Once a train has passed it,
+     * it can no longer roll back.
+     */
+    static void RideInitialiseLaunchBlockClearance(const CoordsXYE& launchCoords)
+    {
+        TrackElement* highestElement = nullptr;
+        int32_t highestZ = 0;
+
+        TrackCircuitIterator it;
+        trackCircuitIteratorBegin(&it, launchCoords);
+        while (trackCircuitIteratorNext(&it))
+        {
+            auto* trackElement = it.current.element->asTrack();
+            if (trackElement->isBlockStart())
+                break;
+
+            const auto trackType = trackElement->getTrackType();
+            const auto& ted = GetTrackElementDescriptor(trackType);
+            const auto& sequences = ted.sequenceData.sequences;
+            const auto originZ = trackElement->getBaseZ() - sequences[trackElement->getSequenceIndex()].clearance.z;
+            int32_t pieceZ = originZ + ted.coordinates.zBegin;
+            for (uint8_t i = 0; i < ted.sequenceData.numSequences; i++)
+                pieceZ = std::max<int32_t>(pieceZ, originZ + sequences[i].clearance.z);
+
+            const CoordsXYZD location = { it.current, trackElement->getBaseZ(), trackElement->getDirection() };
+            auto origin = GetTrackElementOriginAndApplyChanges(location, trackType, 0, nullptr, {});
+            if (!origin.has_value())
+                continue;
+
+            auto* originElement = MapGetTrackElementAtOfTypeSeq(*origin, trackType, 0);
+            if (originElement == nullptr)
+                continue;
+
+            originElement->setClearsLaunchBlock(false);
+            if (highestElement == nullptr || pieceZ >= highestZ)
+            {
+                highestElement = originElement;
+                highestZ = pieceZ;
+            }
+        }
+
+        if (highestElement != nullptr)
+            highestElement->setClearsLaunchBlock(true);
+    }
+
     ResultWithMessage RideInitialiseCableLiftTrack(const Ride& ride, bool applyVehicle, bool applyTrack)
     {
         // Despawn existing cable lift tiles
@@ -3758,6 +3804,8 @@ namespace OpenRCT2
             MapInvalidateElement(it.current, it.current.element);
             brakeTiles--;
         }
+
+        RideInitialiseLaunchBlockClearance(cableLiftCoords);
 
         return { true };
     }

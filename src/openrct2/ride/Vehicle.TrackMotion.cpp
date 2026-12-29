@@ -341,6 +341,24 @@ namespace OpenRCT2
         }
     }
 
+    static void clearLaunchBlock(const Ride& ride, const CoordsXYZ& vehicleTrackLocation, TileElement* tileElement)
+    {
+        CoordsXYZ location = vehicleTrackLocation;
+        TrackElement* trackElement = trackGetPreviousBlock(location, tileElement);
+        if (trackElement == nullptr)
+            return;
+
+        SetBrakeClosedMultiTile(*trackElement, location, true);
+        MapInvalidateElement(location, trackElement->as<TileElement>());
+        Play3D(SoundId::blockBrakeRelease, location);
+        if (trackTypeIsBlockBrakes(trackElement->getTrackType()))
+        {
+            BlockBrakeSetLinkedBrakesClosed(location, *trackElement, true);
+        }
+
+        blockBrakesOpenPreviousSection(ride, location, trackElement->as<TileElement>());
+    }
+
     void Vehicle::goKartAttemptLaneSwitch()
     {
         uint16_t probability = 0x8000;
@@ -596,7 +614,18 @@ namespace OpenRCT2
             _vehicleMotionTrackFlags |= VEHICLE_UPDATE_MOTION_TRACK_FLAG_11;
         }
 
-        if (trackElement->isBlockStart())
+        auto* head = next_vehicle_on_train.IsNull() ? TrainHead() : nullptr;
+        const bool launchBlockNotCleared = curRide.isBlockSectioned() && head != nullptr
+            && head->flags.has(VehicleFlag::launchBlockNotCleared);
+        const bool isLeavingLaunchBlock = trackElement->isBlockStart() && trackElement->hasCableLift();
+        if (launchBlockNotCleared && !isLeavingLaunchBlock
+            && (trackElement->clearsLaunchBlock() || trackElement->isBlockStart()))
+        {
+            clearLaunchBlock(curRide, TrackLocation, trackElement->as<TileElement>());
+            head->flags.unset(VehicleFlag::launchBlockNotCleared);
+        }
+
+        if (trackElement->isBlockStart() && !(launchBlockNotCleared && isLeavingLaunchBlock))
         {
             if (next_vehicle_on_train.IsNull())
             {

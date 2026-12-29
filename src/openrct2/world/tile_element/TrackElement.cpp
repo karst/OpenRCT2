@@ -247,6 +247,16 @@ namespace OpenRCT2
         uRide.brakeBoosterSpeed = (speed >> 1);
     }
 
+    bool TrackElement::clearsLaunchBlock() const
+    {
+        return flags2.has(TrackTileElementFlag::clearsLaunchBlock);
+    }
+
+    void TrackElement::setClearsLaunchBlock(bool on)
+    {
+        flags2.set(TrackTileElementFlag::clearsLaunchBlock, on);
+    }
+
     bool TrackElement::getCableLaunchIsBrakeSection() const
     {
         return uRide.brakeBoosterSpeed & kCableLaunchBrakeSectionMask;
