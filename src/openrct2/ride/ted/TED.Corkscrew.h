@@ -846,6 +846,4 @@ namespace OpenRCT2::TrackMetadata
                             kDiagRightCorkscrewDownSeq6, kDiagRightCorkscrewDownSeq7 } }
     };
 
-
-
 } // namespace OpenRCT2::TrackMetadata

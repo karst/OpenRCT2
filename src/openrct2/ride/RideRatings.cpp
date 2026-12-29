@@ -775,7 +775,8 @@ namespace OpenRCT2
                         int32_t sequence = tileElement->asTrack()->getSequenceIndex();
                 if ((((trackType == TrackElemType::leftVerticalLoop || trackType == TrackElemType::rightVerticalLoop)
                       && (sequence == 3 || sequence == 6))
-                     || ((trackType == TrackElemType::diagLeftVerticalLoop || trackType == TrackElemType::diagRightVerticalLoop)
+                         || ((trackType == TrackElemType::diagLeftVerticalLoop
+                              || trackType == TrackElemType::diagRightVerticalLoop)
                          && (sequence == 7 || sequence == 8)))
                     && tileElement->baseHeight - inputTileElement->clearanceHeight <= 10)
                             {
