@@ -57,6 +57,7 @@
 #include "../world/tile_element/EntranceElement.h"
 #include "../world/tile_element/PathElement.h"
 #include "../world/tile_element/TrackElement.h"
+#include "CableLaunch.h"
 #include "CableLift.h"
 #include "RideAudio.h"
 #include "RideBreakdownMap.h"
@@ -617,6 +618,11 @@ namespace OpenRCT2
         for (int32_t i = 0; i < numStations; i++)
             totalTime += stations[i].segmentTime;
         return totalTime;
+    }
+
+    bool Ride::hasCableLaunch() const
+    {
+        return getRideTypeDescriptor().flags.has(RtdFlag::allowCableLaunch) && flags.has(RideFlag::cableLiftHillComponentUsed);
     }
 
     bool Ride::canHaveMultipleCircuits() const
@@ -3630,14 +3636,14 @@ namespace OpenRCT2
      * appropriate track.
      *  rct2: 0x006D31A6
      */
-    static ResultWithMessage RideInitialiseCableLiftTrack(const Ride& ride, bool isApplying)
+    ResultWithMessage RideInitialiseCableLiftTrack(const Ride& ride, bool applyVehicle, bool applyTrack)
     {
         // Despawn existing cable lift tiles
         CoordsXYE stationTile;
         if (!RideGetStationTile(ride, &stationTile))
             return { false, STR_CABLE_LIFT_HILL_MUST_START_IMMEDIATELY_AFTER_STATION_OR_BLOCK_BRAKE };
 
-        if (isApplying)
+        if (applyTrack)
         {
             // In case circuit is incomplete, find the start of the track in order to ensure all tiles connected
             // to the station are cleared
@@ -3660,9 +3666,13 @@ namespace OpenRCT2
         if (cableLiftTileElement == nullptr)
             return { false };
 
+        const auto& rtd = ride.getRideTypeDescriptor();
+        const bool isLaunch = rtd.flags.has(RtdFlag::allowCableLaunch);
+        int32_t numTiles = 2;
+        bool success = false;
         TrackCircuitIterator it;
         trackCircuitIteratorBegin(&it, cableLiftCoords);
-        while (trackCircuitIteratorPrevious(&it))
+        while (trackCircuitIteratorPrevious(&it) && !success)
         {
             TileElement* tileElement = it.current.element;
             auto trackType = tileElement->asTrack()->getTrackType();
@@ -3675,22 +3685,81 @@ namespace OpenRCT2
                 case TrackElemType::up25ToUp60:
                 case TrackElemType::up60ToUp25:
                 case TrackElemType::flatToUp60LongBase:
+                    if (isLaunch)
+                        return { false, STR_CABLE_LIFT_HILL_MUST_START_IMMEDIATELY_AFTER_STATION_OR_BLOCK_BRAKE };
+                    [[fallthrough]];
                 case TrackElemType::flat:
-                    if (isApplying)
+                    if (applyTrack)
                     {
                         GetTrackElementOriginAndApplyChanges(
                             { { it.current, tileElement->getBaseZ() }, tileElement->getDirection() }, trackType, 0,
                             &tileElement, { TrackElementSetFlag::cableLiftOn });
                     }
+                    numTiles++;
                     break;
                 case TrackElemType::endStation:
                 case TrackElemType::blockBrakes:
-                    return { true };
+                    success = true;
+                    break;
                 default:
                     return { false, STR_CABLE_LIFT_HILL_MUST_START_IMMEDIATELY_AFTER_STATION_OR_BLOCK_BRAKE };
             }
         }
-        return { false, STR_CABLE_LIFT_HILL_MUST_START_IMMEDIATELY_AFTER_STATION_OR_BLOCK_BRAKE };
+
+        if (!success)
+            return { false, STR_CABLE_LIFT_HILL_MUST_START_IMMEDIATELY_AFTER_STATION_OR_BLOCK_BRAKE };
+
+        if (!isLaunch || (!applyVehicle && !applyTrack))
+            return { true };
+
+        // Empirical: the catch car needs about a third of the run to brake, slightly more on short launches.
+        int32_t brakeTiles = numTiles <= 7 ? numTiles / 2 : (numTiles + 10) / 4;
+
+        auto* catchCar = getGameState().entities.getEntity<Vehicle>(ride.cableLift);
+        if (catchCar == nullptr)
+            return { false };
+
+        const int32_t launchAcceleration = (6 * ride.launchSpeed * ride.launchSpeed) / (4 * (numTiles - brakeTiles));
+        catchCar->powered_acceleration = std::min<int32_t>(launchAcceleration, rtd.CatchCarParameters.MaxAcceleration);
+
+        if (!applyTrack)
+            return { true };
+
+        const auto finState = ride.mode == RideMode::poweredLaunchPassthrough ? CableLaunchFinState::none
+                                                                              : CableLaunchFinState::raised;
+        const auto initialiseTile = [finState](TrackElement& trackElement, bool isBrakeSection) {
+            trackElement.setHasCableLift(true);
+            trackElement.setCableLaunchIsBrakeSection(isBrakeSection);
+            trackElement.setCableLaunchFinState(finState);
+        };
+
+        initialiseTile(*cableLiftTileElement, brakeTiles >= 2);
+
+        const auto rotation = cableLiftTileElement->getDirection();
+        CoordsXYZD secondTileLoc = { ride.cableLiftLoc, rotation };
+        secondTileLoc += CoordsXY{ -kCoordsXYStep, 0 }.rotate(rotation);
+        auto* secondTile = MapGetTrackElementAtOfTypeSeq(secondTileLoc, cableLiftTileElement->getTrackType(), 1);
+        if (secondTile != nullptr)
+            initialiseTile(*secondTile, true);
+
+        brakeTiles -= 2;
+        trackCircuitIteratorBegin(&it, cableLiftCoords);
+        while (trackCircuitIteratorPrevious(&it))
+        {
+            auto* trackElement = it.current.element->asTrack();
+            const auto trackType = trackElement->getTrackType();
+            if (trackType == TrackElemType::endStation || trackType == TrackElemType::blockBrakes)
+            {
+                trackElement->setHasCableLift(true);
+                break;
+            }
+
+            initialiseTile(*trackElement, brakeTiles > 0);
+            MapInvalidateElement(it.current, it.current.element);
+            brakeTiles--;
+        }
+
+        return { true };
     }
 
     /**
@@ -3703,7 +3772,9 @@ namespace OpenRCT2
         if (ride == nullptr)
             return { false };
 
-        if (ride->mode != RideMode::continuousCircuitBlockSectioned && ride->mode != RideMode::continuousCircuit)
+        const auto& rtd = ride->getRideTypeDescriptor();
+        const bool isLaunch = rtd.flags.has(RtdFlag::allowCableLaunch);
+        if (!isLaunch && ride->mode != RideMode::continuousCircuitBlockSectioned && ride->mode != RideMode::continuousCircuit)
         {
             return { false, STR_CABLE_LIFT_UNABLE_TO_WORK_IN_THIS_OPERATING_MODE };
         }
@@ -3713,24 +3784,23 @@ namespace OpenRCT2
             return { false, STR_MULTICIRCUIT_NOT_POSSIBLE_WITH_CABLE_LIFT_HILL };
         }
 
-        if (count_free_misc_sprite_slots() <= ride->getRideTypeDescriptor().CatchCarParameters.Segments)
+        if (count_free_misc_sprite_slots() <= rtd.CatchCarParameters.Segments)
         {
             return { false, STR_UNABLE_TO_CREATE_ENOUGH_VEHICLES };
         }
 
-        auto cableLiftInitialiseResult = RideInitialiseCableLiftTrack(*ride, isApplying);
+        if (isApplying)
+        {
+            RideCreateCatchCar(*ride);
+            ride->flags.set(isLaunch ? RideFlag::cableLaunch : RideFlag::cableLift);
+        }
+
+        auto cableLiftInitialiseResult = RideInitialiseCableLiftTrack(*ride, isApplying, isApplying);
         if (!cableLiftInitialiseResult.Successful)
         {
             return { false, cableLiftInitialiseResult.Message };
         }
 
-        if (!isApplying)
-        {
-            return { true };
-        }
-
-        ride->flags.set(RideFlag::cableLift);
-        RideCreateCatchCar(*ride);
         return { true };
     }
 
@@ -4747,7 +4817,8 @@ namespace OpenRCT2
             { SpriteGroupType::slopes25, SpritePrecision::sprites8, SpriteGroupType::slopes42, SpritePrecision::sprites8,
               SpriteGroupType::slopes50, SpritePrecision::sprites4 }, // TrackGroup::diagSlopeSteepUp
             { SpriteGroupType::slopes25, SpritePrecision::sprites8, SpriteGroupType::slopes42, SpritePrecision::sprites8,
-              SpriteGroupType::slopes50, SpritePrecision::sprites4 }, // TrackGroup::diagSlopeSteepDown
+              SpriteGroupType::slopes50, SpritePrecision::sprites4 },  // TrackGroup::diagSlopeSteepDown
+            { SpriteGroupType::slopeFlat, SpritePrecision::sprites4 }, // TrackGroup::cableLaunch
         };
 
         static_assert(std::size(trackPieceRequiredSprites) == EnumValue(TrackGroup::count));
@@ -5802,8 +5873,8 @@ namespace OpenRCT2
             }
         }
 
-        if (rtd.flags.has(RtdFlag::allowCableLiftHill) && flags.has(RideFlag::cableLiftHillComponentUsed)
-            && !flags.has(RideFlag::cableLift))
+        if (rtd.flags.hasAny(RtdFlag::allowCableLiftHill, RtdFlag::allowCableLaunch)
+            && flags.has(RideFlag::cableLiftHillComponentUsed) && !flags.hasAny(RideFlag::cableLift, RideFlag::cableLaunch))
         {
             const auto createCableLiftResult = RideCreateCableLift(id, isApplying);
             if (!createCableLiftResult.Successful)

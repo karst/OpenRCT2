@@ -30319,6 +30319,69 @@ CREATE_VEHICLE_INFO(TrackVehicleInfoRightEighthDiveLoopDownToOrthogonal3, {
     { -14, -78, -109, 28,   down50, unbanked }, { -15, -79, -110, 28,   down50, unbanked }, { -15, -79, -111, 28,   down50, unbanked }, { -16, -80, -112, 28,   down50, unbanked },
 })
 
+CREATE_VEHICLE_INFO(TrackVehicleInfoCableLaunch0, {
+    {   31,   16,   0,   0, flat, unbanked}, {   30,   16,   0,   0, flat, unbanked}, {   29,   16,   0,   0, flat, unbanked}, {   28,   16,   0,   0, flat, unbanked}, {   27,   16,   0,   0, flat, unbanked},
+    {   26,   16,   0,   0, flat, unbanked}, {   25,   16,   0,   0, flat, unbanked}, {   24,   16,   0,   0, flat, unbanked}, {   23,   16,   0,   0, flat, unbanked}, {   22,   16,   0,   0, flat, unbanked},
+    {   21,   16,   0,   0, flat, unbanked}, {   20,   16,   0,   0, flat, unbanked}, {   19,   16,   0,   0, flat, unbanked}, {   18,   16,   0,   0, flat, unbanked}, {   17,   16,   0,   0, flat, unbanked},
+    {   16,   16,   0,   0, flat, unbanked}, {   15,   16,   0,   0, flat, unbanked}, {   14,   16,   0,   0, flat, unbanked}, {   13,   16,   0,   0, flat, unbanked}, {   12,   16,   0,   0, flat, unbanked},
+    {   11,   16,   0,   0, flat, unbanked}, {   10,   16,   0,   0, flat, unbanked}, {    9,   16,   0,   0, flat, unbanked}, {    8,   16,   0,   0, flat, unbanked}, {    7,   16,   0,   0, flat, unbanked},
+    {    6,   16,   0,   0, flat, unbanked}, {    5,   16,   0,   0, flat, unbanked}, {    4,   16,   0,   0, flat, unbanked}, {    3,   16,   0,   0, flat, unbanked}, {    2,   16,   0,   0, flat, unbanked},
+    {    1,   16,   0,   0, flat, unbanked}, {    0,   16,   0,   0, flat, unbanked}, {   -1,   16,   0,   0, flat, unbanked}, {   -2,   16,   0,   0, flat, unbanked}, {   -3,   16,   0,   0, flat, unbanked},
+    {   -4,   16,   0,   0, flat, unbanked}, {   -5,   16,   0,   0, flat, unbanked}, {   -6,   16,   0,   0, flat, unbanked}, {   -7,   16,   0,   0, flat, unbanked}, {   -8,   16,   0,   0, flat, unbanked},
+    {   -9,   16,   0,   0, flat, unbanked}, {  -10,   16,   0,   0, flat, unbanked}, {  -11,   16,   0,   0, flat, unbanked}, {  -12,   16,   0,   0, flat, unbanked}, {  -13,   16,   0,   0, flat, unbanked},
+    {  -14,   16,   0,   0, flat, unbanked}, {  -15,   16,   0,   0, flat, unbanked}, {  -16,   16,   0,   0, flat, unbanked}, {  -17,   16,   0,   0, flat, unbanked}, {  -18,   16,   0,   0, flat, unbanked},
+    {  -19,   16,   0,   0, flat, unbanked}, {  -20,   16,   0,   0, flat, unbanked}, {  -21,   16,   0,   0, flat, unbanked}, {  -22,   16,   0,   0, flat, unbanked}, {  -23,   16,   0,   0, flat, unbanked},
+    {  -24,   16,   0,   0, flat, unbanked}, {  -25,   16,   0,   0, flat, unbanked}, {  -26,   16,   0,   0, flat, unbanked}, {  -27,   16,   0,   0, flat, unbanked}, {  -28,   16,   0,   0, flat, unbanked},
+    {  -29,   16,   0,   0, flat, unbanked}, {  -30,   16,   0,   0, flat, unbanked}, {  -31,   16,   0,   0, flat, unbanked}, {  -32,   16,   0,   0, flat, unbanked},
+})
+
+CREATE_VEHICLE_INFO(TrackVehicleInfoCableLaunch1, {
+    {   16,    0,   0,   8, flat, unbanked}, {   16,    1,   0,   8, flat, unbanked}, {   16,    2,   0,   8, flat, unbanked}, {   16,    3,   0,   8, flat, unbanked}, {   16,    4,   0,   8, flat, unbanked},
+    {   16,    5,   0,   8, flat, unbanked}, {   16,    6,   0,   8, flat, unbanked}, {   16,    7,   0,   8, flat, unbanked}, {   16,    8,   0,   8, flat, unbanked}, {   16,    9,   0,   8, flat, unbanked},
+    {   16,   10,   0,   8, flat, unbanked}, {   16,   11,   0,   8, flat, unbanked}, {   16,   12,   0,   8, flat, unbanked}, {   16,   13,   0,   8, flat, unbanked}, {   16,   14,   0,   8, flat, unbanked},
+    {   16,   15,   0,   8, flat, unbanked}, {   16,   16,   0,   8, flat, unbanked}, {   16,   17,   0,   8, flat, unbanked}, {   16,   18,   0,   8, flat, unbanked}, {   16,   19,   0,   8, flat, unbanked},
+    {   16,   20,   0,   8, flat, unbanked}, {   16,   21,   0,   8, flat, unbanked}, {   16,   22,   0,   8, flat, unbanked}, {   16,   23,   0,   8, flat, unbanked}, {   16,   24,   0,   8, flat, unbanked},
+    {   16,   25,   0,   8, flat, unbanked}, {   16,   26,   0,   8, flat, unbanked}, {   16,   27,   0,   8, flat, unbanked}, {   16,   28,   0,   8, flat, unbanked}, {   16,   29,   0,   8, flat, unbanked},
+    {   16,   30,   0,   8, flat, unbanked}, {   16,   31,   0,   8, flat, unbanked}, {   16,   32,   0,   8, flat, unbanked}, {   16,   33,   0,   8, flat, unbanked}, {   16,   34,   0,   8, flat, unbanked},
+    {   16,   35,   0,   8, flat, unbanked}, {   16,   36,   0,   8, flat, unbanked}, {   16,   37,   0,   8, flat, unbanked}, {   16,   38,   0,   8, flat, unbanked}, {   16,   39,   0,   8, flat, unbanked},
+    {   16,   40,   0,   8, flat, unbanked}, {   16,   41,   0,   8, flat, unbanked}, {   16,   42,   0,   8, flat, unbanked}, {   16,   43,   0,   8, flat, unbanked}, {   16,   44,   0,   8, flat, unbanked},
+    {   16,   45,   0,   8, flat, unbanked}, {   16,   46,   0,   8, flat, unbanked}, {   16,   47,   0,   8, flat, unbanked}, {   16,   48,   0,   8, flat, unbanked}, {   16,   49,   0,   8, flat, unbanked},
+    {   16,   50,   0,   8, flat, unbanked}, {   16,   51,   0,   8, flat, unbanked}, {   16,   52,   0,   8, flat, unbanked}, {   16,   53,   0,   8, flat, unbanked}, {   16,   54,   0,   8, flat, unbanked},
+    {   16,   55,   0,   8, flat, unbanked}, {   16,   56,   0,   8, flat, unbanked}, {   16,   57,   0,   8, flat, unbanked}, {   16,   58,   0,   8, flat, unbanked}, {   16,   59,   0,   8, flat, unbanked},
+    {   16,   60,   0,   8, flat, unbanked}, {   16,   61,   0,   8, flat, unbanked}, {   16,   62,   0,   8, flat, unbanked}, {   16,   63,   0,   8, flat, unbanked},
+})
+
+CREATE_VEHICLE_INFO(TrackVehicleInfoCableLaunch2, {
+    {    0,   16,   0,  16, flat, unbanked}, {    1,   16,   0,  16, flat, unbanked}, {    2,   16,   0,  16, flat, unbanked}, {    3,   16,   0,  16, flat, unbanked}, {    4,   16,   0,  16, flat, unbanked},
+    {    5,   16,   0,  16, flat, unbanked}, {    6,   16,   0,  16, flat, unbanked}, {    7,   16,   0,  16, flat, unbanked}, {    8,   16,   0,  16, flat, unbanked}, {    9,   16,   0,  16, flat, unbanked},
+    {   10,   16,   0,  16, flat, unbanked}, {   11,   16,   0,  16, flat, unbanked}, {   12,   16,   0,  16, flat, unbanked}, {   13,   16,   0,  16, flat, unbanked}, {   14,   16,   0,  16, flat, unbanked},
+    {   15,   16,   0,  16, flat, unbanked}, {   16,   16,   0,  16, flat, unbanked}, {   17,   16,   0,  16, flat, unbanked}, {   18,   16,   0,  16, flat, unbanked}, {   19,   16,   0,  16, flat, unbanked},
+    {   20,   16,   0,  16, flat, unbanked}, {   21,   16,   0,  16, flat, unbanked}, {   22,   16,   0,  16, flat, unbanked}, {   23,   16,   0,  16, flat, unbanked}, {   24,   16,   0,  16, flat, unbanked},
+    {   25,   16,   0,  16, flat, unbanked}, {   26,   16,   0,  16, flat, unbanked}, {   27,   16,   0,  16, flat, unbanked}, {   28,   16,   0,  16, flat, unbanked}, {   29,   16,   0,  16, flat, unbanked},
+    {   30,   16,   0,  16, flat, unbanked}, {   31,   16,   0,  16, flat, unbanked}, {   32,   16,   0,  16, flat, unbanked}, {   33,   16,   0,  16, flat, unbanked}, {   34,   16,   0,  16, flat, unbanked},
+    {   35,   16,   0,  16, flat, unbanked}, {   36,   16,   0,  16, flat, unbanked}, {   37,   16,   0,  16, flat, unbanked}, {   38,   16,   0,  16, flat, unbanked}, {   39,   16,   0,  16, flat, unbanked},
+    {   40,   16,   0,  16, flat, unbanked}, {   41,   16,   0,  16, flat, unbanked}, {   42,   16,   0,  16, flat, unbanked}, {   43,   16,   0,  16, flat, unbanked}, {   44,   16,   0,  16, flat, unbanked},
+    {   45,   16,   0,  16, flat, unbanked}, {   46,   16,   0,  16, flat, unbanked}, {   47,   16,   0,  16, flat, unbanked}, {   48,   16,   0,  16, flat, unbanked}, {   49,   16,   0,  16, flat, unbanked},
+    {   50,   16,   0,  16, flat, unbanked}, {   51,   16,   0,  16, flat, unbanked}, {   52,   16,   0,  16, flat, unbanked}, {   53,   16,   0,  16, flat, unbanked}, {   54,   16,   0,  16, flat, unbanked},
+    {   55,   16,   0,  16, flat, unbanked}, {   56,   16,   0,  16, flat, unbanked}, {   57,   16,   0,  16, flat, unbanked}, {   58,   16,   0,  16, flat, unbanked}, {   59,   16,   0,  16, flat, unbanked},
+    {   60,   16,   0,  16, flat, unbanked}, {   61,   16,   0,  16, flat, unbanked}, {   62,   16,   0,  16, flat, unbanked}, {   63,   16,   0,  16, flat, unbanked},
+})
+
+CREATE_VEHICLE_INFO(TrackVehicleInfoCableLaunch3, {
+    {   16,   31,   0,  24, flat, unbanked}, {   16,   30,   0,  24, flat, unbanked}, {   16,   29,   0,  24, flat, unbanked}, {   16,   28,   0,  24, flat, unbanked}, {   16,   27,   0,  24, flat, unbanked},
+    {   16,   26,   0,  24, flat, unbanked}, {   16,   25,   0,  24, flat, unbanked}, {   16,   24,   0,  24, flat, unbanked}, {   16,   23,   0,  24, flat, unbanked}, {   16,   22,   0,  24, flat, unbanked},
+    {   16,   21,   0,  24, flat, unbanked}, {   16,   20,   0,  24, flat, unbanked}, {   16,   19,   0,  24, flat, unbanked}, {   16,   18,   0,  24, flat, unbanked}, {   16,   17,   0,  24, flat, unbanked},
+    {   16,   16,   0,  24, flat, unbanked}, {   16,   15,   0,  24, flat, unbanked}, {   16,   14,   0,  24, flat, unbanked}, {   16,   13,   0,  24, flat, unbanked}, {   16,   12,   0,  24, flat, unbanked},
+    {   16,   11,   0,  24, flat, unbanked}, {   16,   10,   0,  24, flat, unbanked}, {   16,    9,   0,  24, flat, unbanked}, {   16,    8,   0,  24, flat, unbanked}, {   16,    7,   0,  24, flat, unbanked},
+    {   16,    6,   0,  24, flat, unbanked}, {   16,    5,   0,  24, flat, unbanked}, {   16,    4,   0,  24, flat, unbanked}, {   16,    3,   0,  24, flat, unbanked}, {   16,    2,   0,  24, flat, unbanked},
+    {   16,    1,   0,  24, flat, unbanked}, {   16,    0,   0,  24, flat, unbanked}, {   16,   -1,   0,  24, flat, unbanked}, {   16,   -2,   0,  24, flat, unbanked}, {   16,   -3,   0,  24, flat, unbanked},
+    {   16,   -4,   0,  24, flat, unbanked}, {   16,   -5,   0,  24, flat, unbanked}, {   16,   -6,   0,  24, flat, unbanked}, {   16,   -7,   0,  24, flat, unbanked}, {   16,   -8,   0,  24, flat, unbanked},
+    {   16,   -9,   0,  24, flat, unbanked}, {   16,  -10,   0,  24, flat, unbanked}, {   16,  -11,   0,  24, flat, unbanked}, {   16,  -12,   0,  24, flat, unbanked}, {   16,  -13,   0,  24, flat, unbanked},
+    {   16,  -14,   0,  24, flat, unbanked}, {   16,  -15,   0,  24, flat, unbanked}, {   16,  -16,   0,  24, flat, unbanked}, {   16,  -17,   0,  24, flat, unbanked}, {   16,  -18,   0,  24, flat, unbanked},
+    {   16,  -19,   0,  24, flat, unbanked}, {   16,  -20,   0,  24, flat, unbanked}, {   16,  -21,   0,  24, flat, unbanked}, {   16,  -22,   0,  24, flat, unbanked}, {   16,  -23,   0,  24, flat, unbanked},
+    {   16,  -24,   0,  24, flat, unbanked}, {   16,  -25,   0,  24, flat, unbanked}, {   16,  -26,   0,  24, flat, unbanked}, {   16,  -27,   0,  24, flat, unbanked}, {   16,  -28,   0,  24, flat, unbanked},
+    {   16,  -29,   0,  24, flat, unbanked}, {   16,  -30,   0,  24, flat, unbanked}, {   16,  -31,   0,  24, flat, unbanked}, {   16,  -32,   0,  24, flat, unbanked},
+})
 
 namespace OpenRCT2::LeftLane
 {
@@ -39684,6 +39747,7 @@ static constexpr const VehicleInfoList *TrackVehicleInfoListDefault[] = {
     &TrackVehicleInfoLeftEighthDiveLoopDownToOrthogonal0 , &TrackVehicleInfoLeftEighthDiveLoopDownToOrthogonal1 , &TrackVehicleInfoLeftEighthDiveLoopDownToOrthogonal2 , &TrackVehicleInfoLeftEighthDiveLoopDownToOrthogonal3 ,  //TrackElemType::leftEighthDiveLoopDownToOrthogonal
     &TrackVehicleInfoRightEighthDiveLoopDownToOrthogonal0, &TrackVehicleInfoRightEighthDiveLoopDownToOrthogonal1, &TrackVehicleInfoRightEighthDiveLoopDownToOrthogonal2, &TrackVehicleInfoRightEighthDiveLoopDownToOrthogonal3,  //TrackElemType::rightEighthDiveLoopDownToOrthogonal
     &TrackVehicleInfo_916BF6, &TrackVehicleInfo_916D18, &TrackVehicleInfo_916E3A, &TrackVehicleInfo_916F5C,  // DiagDown25Brakes
+    &TrackVehicleInfoCableLaunch0, &TrackVehicleInfoCableLaunch1, &TrackVehicleInfoCableLaunch2, &TrackVehicleInfoCableLaunch3,  // TrackElemType::cableLaunch
 };
 static_assert(std::size(TrackVehicleInfoListDefault) == VehicleTrackSubpositionSizeDefault);
 

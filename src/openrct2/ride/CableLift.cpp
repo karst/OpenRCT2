@@ -76,9 +76,10 @@ Vehicle* CableLiftSegmentCreate(
     z += ride.getRideTypeDescriptor().Heights.VehicleZOffset;
 
     current->moveTo({ 16, 16, z });
-    current->SetTrackType(TrackElemType::cableLiftHill);
+    const bool isLaunch = ride.getRideTypeDescriptor().flags.has(RtdFlag::allowCableLaunch);
+    current->SetTrackType(isLaunch ? TrackElemType::cableLaunch : TrackElemType::cableLiftHill);
     current->SetTrackDirection(current->orientation >> 3);
-    current->track_progress = 164;
+    current->track_progress = isLaunch ? 80 : 164;
     current->flags = { VehicleFlag::collisionDisabled };
     current->SetState(Vehicle::Status::movingToEndOfStation, 0);
     current->num_peeps = 0;
@@ -243,7 +244,8 @@ bool Vehicle::CableLiftUpdateTrackMotionForwards()
     for (; remaining_distance >= 13962; _vehicleSubpositionsMoved++)
     {
         auto trackType = GetTrackType();
-        if (trackType == TrackElemType::cableLiftHill && track_progress == 160)
+        if ((trackType == TrackElemType::cableLiftHill && track_progress == 160)
+            || (trackType == TrackElemType::cableLaunch && track_progress == 56))
         {
             _vehicleMotionTrackFlags |= VEHICLE_UPDATE_MOTION_TRACK_FLAG_1;
         }
@@ -270,6 +272,7 @@ bool Vehicle::CableLiftUpdateTrackMotionForwards()
             TrackLocation = { output, outputZ };
             SetTrackDirection(outputDirection);
             SetTrackType(output.element->asTrack()->getTrackType());
+            brake_speed = output.element->asTrack()->getBrakeBoosterSpeed();
             trackProgress = 0;
         }
 

@@ -767,7 +767,7 @@ void Vehicle::UpdateWaitingToDepart()
 
     SetState(Status::departing);
 
-    if (curRide->flags.has(RideFlag::cableLift))
+    if (curRide->flags.hasAny(RideFlag::cableLift, RideFlag::cableLaunch))
     {
         CoordsXYE track;
         int32_t zUnused;
@@ -1688,6 +1688,17 @@ void Vehicle::UpdateArriving()
         if (NumLaps < curRide->numCircuits)
         {
             SetState(Status::departing, 1);
+            return;
+        }
+
+        // Trains that roll back after a cable launch should relaunch without unloading
+        if (curRide->flags.has(RideFlag::cableLaunch)
+            && (curRide->mode == RideMode::continuousCircuit || curRide->mode == RideMode::continuousCircuitBlockSectioned))
+        {
+            velocity = 0;
+            acceleration = 0;
+            NumLaps = 0;
+            SetState(Status::waitingForCableLift);
             return;
         }
 

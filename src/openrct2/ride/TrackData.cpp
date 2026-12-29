@@ -976,6 +976,24 @@ namespace OpenRCT2::TrackMetadata
         .blockedSegments = kFlatStraightBlockedSegments,
     };
 
+    static constexpr SequenceDescriptor kCableLaunchSeq0 = {
+        .clearance = { 0, 0, 0, 0, { 0b1111, 0 }, {} },
+        .allowedWallEdges = 0b1010,
+        .flags = { SequenceFlag::hasHeightMarker },
+        .woodenSupports = { WoodenSupportSubType::neSw },
+        .metalSupports = { MetalSupportPlace::centre, true },
+        .blockedSegments = kFlatStraightBlockedSegments,
+    };
+
+    static constexpr SequenceDescriptor kCableLaunchSeq1 = {
+        .clearance = { -32, 0, 0, 0, { 0b1111, 0 }, {} },
+        .allowedWallEdges = 0b1010,
+        .flags = { SequenceFlag::hasHeightMarker },
+        .woodenSupports = { WoodenSupportSubType::neSw },
+        .metalSupports = { MetalSupportPlace::centre, true },
+        .blockedSegments = kFlatStraightBlockedSegments,
+    };
+
     static constexpr SequenceDescriptor kReverseFreefallSlopeSeq0 = {
         .clearance = { 0, 0, 0, 16, { 0b1111, 0 }, {} },
         .allowedWallEdges = 0b1010,
@@ -6928,6 +6946,18 @@ namespace OpenRCT2::TrackMetadata
         .sequenceData = { 4, { kDiagDown25Seq0, kDiagDown25Seq1, kDiagDown25Seq2, kDiagDown25Seq3 } },
     };
 
+    constexpr auto kTEDCableLaunch = TrackElementDescriptor{
+        .description = STR_CABLE_LAUNCH,
+        .coordinates = { 0, 0, 0, 0, -32, 0 },
+        .pieceLength = 96,
+        .curveChain = { TrackCurve::none, TrackCurve::none },
+        .priceModifier = 90112,
+        .mirrorElement = TrackElemType::cableLaunch,
+        .flags = {},
+        .definition = { TrackGroup::cableLaunch, TrackPitch::none, TrackPitch::none, TrackRoll::none, TrackRoll::none, 0 },
+        .sequenceData = { 2, { kCableLaunchSeq0, kCableLaunchSeq1 } },
+    };
+
     static constexpr auto kTrackElementDescriptors = std::to_array<TrackElementDescriptor>({
         kTEDFlat,
         kTEDEndStation,
@@ -7279,6 +7309,7 @@ namespace OpenRCT2::TrackMetadata
         kTEDLeftEighthDiveLoopDownToDiag,
         kTEDRightEighthDiveLoopDownToDiag,
         kTEDDiagDown25Brakes,
+        kTEDCableLaunch,
     });
     static_assert(kTrackElementDescriptors.size() == EnumValue(TrackElemType::count));
 

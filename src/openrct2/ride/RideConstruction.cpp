@@ -356,9 +356,9 @@ namespace OpenRCT2
      */
     static void ride_remove_cable_lift(Ride& ride)
     {
-        if (ride.flags.has(RideFlag::cableLift))
+        if (ride.flags.hasAny(RideFlag::cableLift, RideFlag::cableLaunch))
         {
-            ride.flags.unset(RideFlag::cableLift);
+            ride.flags.unset(RideFlag::cableLift, RideFlag::cableLaunch);
             auto spriteIndex = ride.cableLift;
             do
             {

@@ -419,6 +419,7 @@ namespace OpenRCT2::GameActions
                     ride->flags.unset(RideFlag::onRidePhoto);
                     break;
                 case TrackElemType::cableLiftHill:
+                case TrackElemType::cableLaunch:
                     ride->flags.unset(RideFlag::cableLiftHillComponentUsed);
                     break;
                 case TrackElemType::blockBrakes:

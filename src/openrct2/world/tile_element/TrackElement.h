@@ -19,6 +19,7 @@ enum class RideColourScheme : uint8_t;
 namespace OpenRCT2
 {
     enum class TrackElemType : uint16_t;
+    enum class CableLaunchFinState : uint8_t;
 
     enum class TrackTileElementFlag : uint8_t
     {
@@ -116,6 +117,11 @@ namespace OpenRCT2
 
         uint8_t getBrakeBoosterSpeed() const;
         void setBrakeBoosterSpeed(uint8_t speed);
+
+        bool getCableLaunchIsBrakeSection() const;
+        void setCableLaunchIsBrakeSection(bool isBrake);
+        CableLaunchFinState getCableLaunchFinState() const;
+        void setCableLaunchFinState(CableLaunchFinState state);
 
         bool hasGreenLight() const;
         void setHasGreenLight(bool on);

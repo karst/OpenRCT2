@@ -310,6 +310,12 @@ namespace OpenRCT2
         void CableLiftUpdateDeparting();
         void CableLiftUpdateTravelling();
         void CableLiftUpdateArriving();
+        void CableLaunchUpdate();
+        void CableLaunchUpdateMovingToEndOfStation();
+        void CableLaunchUpdateWaitingToDepart();
+        void CableLaunchUpdateDeparting();
+        void CableLaunchUpdateTravelling();
+        void CableLaunchUpdateArriving();
         void findStationStopPoint();
         void UpdateMeasurements();
         void UpdateMovingToEndOfStation();

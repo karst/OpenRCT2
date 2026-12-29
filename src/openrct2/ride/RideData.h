@@ -234,6 +234,8 @@ namespace OpenRCT2
     {
         const CarEntry* Car = nullptr;
         uint8_t Segments = 0;
+        uint8_t MaxAcceleration = 0;
+        uint8_t WaitPosition = 0;
     };
 
     struct RatingsModifier
@@ -454,6 +456,8 @@ namespace OpenRCT2
         reverseInclineLaunchAffectsReliability,
 
         isDummyType,
+
+        allowCableLaunch,
     };
     using RtdFlags = FlagHolder<uint64_t, RtdFlag>;
 

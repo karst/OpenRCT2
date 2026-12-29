@@ -20,6 +20,7 @@
 #include "../world/MapAnimation.h"
 #include "../world/tile_element/TileElement.h"
 #include "../world/tile_element/TrackElement.h"
+#include "CableLaunch.h"
 #include "Ride.h"
 #include "RideData.h"
 #include "Track.h"
@@ -174,6 +175,19 @@ namespace OpenRCT2
         if (status == Status::travellingCableLift)
             return;
 
+        // Trains that roll back after a cable launch should relaunch
+        auto curRide = GetRide();
+        if (curRide != nullptr && curRide->flags.has(RideFlag::cableLaunch) && velocity < 0)
+        {
+            if (track_progress <= 18)
+            {
+                velocity = 0;
+                acceleration = 0;
+                SetState(Status::waitingForCableLift, sub_state);
+            }
+            return;
+        }
+
         // Slow down if travelling faster than 4mph
         if (velocity > kBlockBrakeBaseSpeed)
         {
@@ -230,8 +244,8 @@ namespace OpenRCT2
         switch (trackType)
         {
             case TrackElemType::blockBrakes:
-                // Check if this brake is the start of a cable lift
-                if (curRide->flags.has(RideFlag::cableLift))
+                // Check if this brake is the start of a cable lift or cable launch
+                if (curRide->flags.hasAny(RideFlag::cableLift, RideFlag::cableLaunch))
                 {
                     CoordsXYE track;
                     int32_t zUnused;
@@ -577,7 +591,7 @@ namespace OpenRCT2
             return false;
         }
 
-        if (trackType == TrackElemType::cableLiftHill && this == gCurrentVehicle)
+        if ((trackType == TrackElemType::cableLiftHill || trackType == TrackElemType::cableLaunch) && this == gCurrentVehicle)
         {
             _vehicleMotionTrackFlags |= VEHICLE_UPDATE_MOTION_TRACK_FLAG_11;
         }
@@ -1182,6 +1196,17 @@ namespace OpenRCT2
                 if (-(brakeSpeed << kTrackSpeedShiftAmount) > _vehicleVelocity)
                 {
                     acceleration = _vehicleVelocity * -16;
+                }
+            }
+
+            if (curRide.flags.has(RideFlag::cableLaunch)
+                && (trackType == TrackElemType::cableLaunch || trackType == TrackElemType::flat))
+            {
+                TrackElement* trackElement = MapGetTrackElementAtOfTypeSeq(TrackLocation, trackType, 0);
+                if (trackElement != nullptr && trackElement->hasCableLift()
+                    && trackElement->getCableLaunchFinState() == CableLaunchFinState::raised)
+                {
+                    acceleration = -350000 - (_vehicleVelocity * 3);
                 }
             }
 

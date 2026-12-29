@@ -9,6 +9,7 @@
 
 #include "TrackElement.h"
 
+#include "../../ride/CableLaunch.h"
 #include "../../ride/RideData.h"
 #include "../../ride/Track.h"
 
@@ -244,6 +245,29 @@ namespace OpenRCT2
     void TrackElement::setBrakeBoosterSpeed(uint8_t speed)
     {
         uRide.brakeBoosterSpeed = (speed >> 1);
+    }
+
+    bool TrackElement::getCableLaunchIsBrakeSection() const
+    {
+        return uRide.brakeBoosterSpeed & kCableLaunchBrakeSectionMask;
+    }
+
+    void TrackElement::setCableLaunchIsBrakeSection(bool isBrake)
+    {
+        uRide.brakeBoosterSpeed &= ~kCableLaunchBrakeSectionMask;
+        if (isBrake)
+            uRide.brakeBoosterSpeed |= kCableLaunchBrakeSectionMask;
+    }
+
+    CableLaunchFinState TrackElement::getCableLaunchFinState() const
+    {
+        return static_cast<CableLaunchFinState>(uRide.brakeBoosterSpeed & kCableLaunchFinStateMask);
+    }
+
+    void TrackElement::setCableLaunchFinState(CableLaunchFinState state)
+    {
+        uRide.brakeBoosterSpeed &= ~kCableLaunchFinStateMask;
+        uRide.brakeBoosterSpeed |= EnumValue(state);
     }
 
     bool TrackElement::hasGreenLight() const

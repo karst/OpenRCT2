@@ -159,7 +159,7 @@ namespace OpenRCT2::GameActions
                         STR_ONLY_ONE_ON_RIDE_PHOTO_PER_RIDE);
                 }
             }
-            else if (_trackType == TrackElemType::cableLiftHill)
+            else if (_trackType == TrackElemType::cableLiftHill || _trackType == TrackElemType::cableLaunch)
             {
                 if (ride->flags.has(RideFlag::cableLiftHillComponentUsed))
                 {
@@ -684,6 +684,7 @@ namespace OpenRCT2::GameActions
                     InvalidateTestResults(*ride);
                     break;
                 case TrackElemType::cableLiftHill:
+                case TrackElemType::cableLaunch:
                     ride->flags.set(RideFlag::cableLiftHillComponentUsed);
                     ride->cableLiftLoc = originLocation;
                     InvalidateTestResults(*ride);

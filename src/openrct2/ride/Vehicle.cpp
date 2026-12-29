@@ -28,6 +28,7 @@
 #include "../world/tile_element/SurfaceElement.h"
 #include "../world/tile_element/TileElement.h"
 #include "../world/tile_element/TrackElement.h"
+#include "CableLaunch.h"
 #include "Ride.h"
 #include "RideData.h"
 #include "Track.h"
@@ -757,7 +758,11 @@ namespace OpenRCT2
     {
         if (IsCableLift())
         {
-            CableLiftUpdate();
+            auto curRide = GetRide();
+            if (curRide->flags.has(RideFlag::cableLaunch))
+                CableLaunchUpdate();
+            else
+                CableLiftUpdate();
             return;
         }
 
@@ -1056,7 +1061,7 @@ namespace OpenRCT2
         if (cableLift->status != Status::waitingForPassengers)
             return;
 
-        cableLift->SetState(Status::waitingToDepart, sub_state);
+        cableLift->SetState(Status::waitingToDepart, 0);
         cableLift->cable_lift_target = id;
     }
 
@@ -1112,7 +1117,29 @@ namespace OpenRCT2
             }
         }
 
-        if (velocity <= 439800)
+        if (curRide->flags.has(RideFlag::cableLaunch))
+        {
+            const auto* catchCar = getGameState().entities.getEntity<Vehicle>(curRide->cableLift);
+            if (catchCar != nullptr)
+            {
+                acceleration = (425 * catchCar->powered_acceleration) / 2;
+
+                const auto trackType = GetTrackType();
+                const bool isInBrakeSection = trackType != TrackElemType::blockBrakes
+                    && ((trackType == TrackElemType::cableLaunch && track_progress > 32)
+                        || ((brake_speed >> 1) & kCableLaunchBrakeSectionMask));
+                if (isInBrakeSection && velocity > 0)
+                {
+                    // Correct for the distance the train has advanced past the end of the launch run
+                    acceleration = -8 * (track_progress & 0x1F) * ((acceleration * 26563) / velocity);
+                    SetState(Status::travelling, 1);
+                    updateTrackMotionTrain(nullptr);
+                    lost_time_out = 0;
+                    return;
+                }
+            }
+        }
+        else if (velocity <= 439800)
         {
             acceleration = 4398;
         }
