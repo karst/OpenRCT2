@@ -104,7 +104,8 @@ namespace OpenRCT2::GameActions
                 Status::invalidParameters, STR_RIDE_CONSTRUCTION_CANT_CONSTRUCT_THIS_HERE, STR_ERR_VALUE_OUT_OF_RANGE);
         }
 
-        if (_rideType != ride->type && !gameState.cheats.allowArbitraryRideTypeChanges)
+        if (_rideType != ride->type && !ride->getRideTypeDescriptor().HasAlternateTrackType(_rideType)
+            && !gameState.cheats.allowArbitraryRideTypeChanges)
         {
             return Result(Status::invalidParameters, STR_RIDE_CONSTRUCTION_CANT_CONSTRUCT_THIS_HERE, kStringIdNone);
         }

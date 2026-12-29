@@ -274,6 +274,7 @@ namespace OpenRCT2
     bool _currentTrackHasLiftHill;
     SelectedAlternative _currentTrackAlternative{};
     TrackElemType _selectedTrackType;
+    ride_type_t _currentTrackRideType;
 
     TrackRoll _previousTrackRollEnd;
     TrackPitch _previousTrackPitchEnd;
@@ -1295,6 +1296,8 @@ namespace OpenRCT2
         if (ride.getRideTypeDescriptor().flags.has(RtdFlag::startConstructionInverted))
             _currentTrackAlternative.set(AlternativeTrackFlag::inverted);
 
+        _currentTrackRideType = ride.type;
+
         _previousTrackRollEnd = TrackRoll::none;
         _previousTrackPitchEnd = TrackPitch::none;
 
@@ -1714,6 +1717,11 @@ namespace OpenRCT2
             }
         }
         return { true };
+    }
+
+    ride_type_t getCurrentTrackRideType(const Ride& ride)
+    {
+        return ride.getRideTypeDescriptor().HasAlternateTrackType(_currentTrackRideType) ? _currentTrackRideType : ride.type;
     }
 
     TrackDrawerDescriptor getCurrentTrackDrawerDescriptor(const RideTypeDescriptor& rtd)

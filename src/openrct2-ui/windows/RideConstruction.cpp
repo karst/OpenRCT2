@@ -138,6 +138,9 @@ namespace OpenRCT2::Ui::Windows
         WIDX_ROTATE,
         WIDX_U_TRACK,
         WIDX_O_TRACK,
+        WIDX_TRACK_1,
+        WIDX_TRACK_2,
+        WIDX_TRACK_3,
         WIDX_SEAT_ROTATION_GROUPBOX,
         WIDX_SEAT_ROTATION_ANGLE_SPINNER,
         WIDX_SEAT_ROTATION_ANGLE_SPINNER_UP,
@@ -191,6 +194,9 @@ namespace OpenRCT2::Ui::Windows
         makeWidget        ({ 94, 338}, {              24,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_ROTATE_ARROW),                        STR_ROTATE_90_TIP                                   ),
         makeWidget        ({ 41, 132}, {              24,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_RIDE_CONSTRUCTION_U_SHAPED_TRACK),    STR_RIDE_CONSTRUCTION_U_SHAPED_OPEN_TRACK_TIP       ),
         makeWidget        ({144, 132}, {              24,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_RIDE_CONSTRUCTION_O_SHAPED_TRACK),    STR_RIDE_CONSTRUCTION_O_SHAPED_ENCLOSED_TRACK_TIP   ),
+        makeWidget        ({ 84, 132}, {              24,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_RIDE_CONSTRUCTION_O_SHAPED_TRACK),    STR_RIDE_CONSTRUCTION_O_SHAPED_ENCLOSED_TRACK_TIP   ),
+        makeWidget        ({108, 132}, {              24,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_RIDE_CONSTRUCTION_O_SHAPED_TRACK),    STR_RIDE_CONSTRUCTION_O_SHAPED_ENCLOSED_TRACK_TIP   ),
+        makeWidget        ({132, 132}, {              24,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_RIDE_CONSTRUCTION_O_SHAPED_TRACK),    STR_RIDE_CONSTRUCTION_O_SHAPED_ENCLOSED_TRACK_TIP   ),
         makeWidget        ({118, 120}, {              89,  41}, WidgetType::groupbox, WindowColour::primary,   STR_RIDE_CONSTRUCTION_SEAT_ROT                                                                        ),
         makeSpinnerWidgets({123, 136}, {              58,  14}, WidgetType::spinner,  WindowColour::secondary, 0,                                                STR_RIDE_CONSTRUCTION_SELECT_SEAT_ROTATION_ANGLE_TIP),
         makeWidget        ({161, 338}, {              24,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_G2_SIMULATE),                         STR_SIMULATE_RIDE_TIP                               ),
@@ -282,6 +288,8 @@ namespace OpenRCT2::Ui::Windows
 
             if (currentRide->getRideTypeDescriptor().flags.has(RtdFlag::startConstructionInverted))
                 _currentTrackAlternative.set(AlternativeTrackFlag::inverted);
+
+            _currentTrackRideType = currentRide->type;
 
             _previousTrackRollEnd = TrackRoll::none;
             _previousTrackPitchEnd = TrackPitch::none;
@@ -1532,6 +1540,16 @@ namespace OpenRCT2::Ui::Windows
                     _currentTrackPrice = kMoney64Undefined;
                     WindowRideConstructionUpdateActiveElements();
                     break;
+                case WIDX_TRACK_1:
+                case WIDX_TRACK_2:
+                case WIDX_TRACK_3:
+                    RideConstructionInvalidateCurrentTrack();
+                    _currentTrackRideType = currentRide->getRideTypeDescriptor()
+                                                .AlternateTrackList.list[widgetIndex - WIDX_TRACK_1]
+                                                .type;
+                    _currentTrackPrice = kMoney64Undefined;
+                    WindowRideConstructionUpdateActiveElements();
+                    break;
                 case WIDX_SEAT_ROTATION_ANGLE_SPINNER_UP:
                     if (_currentSeatRotationAngle < 15)
                     {
@@ -1755,7 +1773,7 @@ namespace OpenRCT2::Ui::Windows
                 return;
             }
 
-            const auto& rtd = GetRideTypeDescriptor(currentRide->type);
+            const auto& rtd = GetRideTypeDescriptor(getCurrentTrackRideType(*currentRide));
             const auto trackDrawerDescriptor = getCurrentTrackDrawerDescriptor(rtd);
 
             widgetsSetHoldable(*this, { WIDX_CONSTRUCT, WIDX_DEMOLISH, WIDX_NEXT_SECTION, WIDX_PREVIOUS_SECTION });
@@ -1935,6 +1953,9 @@ namespace OpenRCT2::Ui::Windows
             widgets[WIDX_O_TRACK].setHidden();
 
             widgets[WIDX_SPEED_GROUPBOX].setHidden();
+            widgets[WIDX_TRACK_1].setHidden();
+            widgets[WIDX_TRACK_2].setHidden();
+            widgets[WIDX_TRACK_3].setHidden();
             widgets[WIDX_SPEED_SETTING_SPINNER].setHidden();
             widgets[WIDX_SPEED_SETTING_SPINNER_UP].setHidden();
             widgets[WIDX_SPEED_SETTING_SPINNER_DOWN].setHidden();
@@ -1984,6 +2005,27 @@ namespace OpenRCT2::Ui::Windows
                     widgets[WIDX_SPEED_SETTING_SPINNER].tooltip = STR_RIDE_CONSTRUCTION_BOOSTER_SPEED_LIMIT_TIP;
                     widgets[WIDX_SPEED_SETTING_SPINNER_UP].tooltip = STR_RIDE_CONSTRUCTION_BOOSTER_SPEED_LIMIT_TIP;
                     widgets[WIDX_SPEED_SETTING_SPINNER_DOWN].tooltip = STR_RIDE_CONSTRUCTION_BOOSTER_SPEED_LIMIT_TIP;
+                }
+            }
+
+            const auto& alternateTrackList = currentRide->getRideTypeDescriptor().AlternateTrackList;
+            if (rtd.flags.has(RtdFlag::hasAlternateTrack))
+            {
+                if (trackHasSpeedSetting)
+                {
+                    auto spinnerStart = 123 + widgets[WIDX_TITLE].bottom;
+                    resizeSpinner(WIDX_SPEED_SETTING_SPINNER, { 12, spinnerStart }, { 85 - 17, kSpinnerHeight });
+                }
+                else
+                {
+                    widgets[WIDX_BANK_LEFT].moveToX(10);
+                    widgets[WIDX_BANK_STRAIGHT].moveToX(34);
+                    widgets[WIDX_BANK_RIGHT].moveToX(58);
+                }
+                for (int32_t i = 0; i < alternateTrackList.count; i++)
+                {
+                    widgets[WIDX_TRACK_1 + i].setVisible();
+                    widgets[WIDX_TRACK_1 + i].image = ImageId(alternateTrackList.list[i].icon);
                 }
             }
 
@@ -2174,6 +2216,15 @@ namespace OpenRCT2::Ui::Windows
                 newPressedWidgets |= (1uLL << widgetIndex);
             }
 
+            if (rtd.flags.has(RtdFlag::hasAlternateTrack))
+            {
+                for (int32_t i = 0; i < alternateTrackList.count; i++)
+                {
+                    if (getCurrentTrackRideType(*currentRide) == alternateTrackList.list[i].type)
+                        newPressedWidgets |= (1uLL << (WIDX_TRACK_1 + i));
+                }
+            }
+
             if (_currentTrackHasLiftHill)
                 newPressedWidgets |= (1uLL << WIDX_CHAIN_LIFT);
 
@@ -2289,8 +2340,8 @@ namespace OpenRCT2::Ui::Windows
             }
 
             auto trackPlaceAction = GameActions::TrackPlaceAction(
-                rideIndex, trackType, currentRide->type, { trackPos, static_cast<uint8_t>(trackDirection) }, properties & 0xFF,
-                (properties >> 8) & 0x0F, (properties >> 12) & 0x0F, liftHillAndAlternativeState, false);
+                rideIndex, trackType, getCurrentTrackRideType(*currentRide), { trackPos, static_cast<uint8_t>(trackDirection) },
+                properties & 0xFF, (properties >> 8) & 0x0F, (properties >> 12) & 0x0F, liftHillAndAlternativeState, false);
             if (_rideConstructionState == RideConstructionState::back)
             {
                 trackPlaceAction.SetCallback(RideConstructPlacedBackwardGameActionCallback);
@@ -2735,7 +2786,7 @@ namespace OpenRCT2::Ui::Windows
             tempTrackTileElement.asTrack()->setHasChain(liftHillAndInvertedState.has(LiftHillAndInverted::liftHill));
             tempTrackTileElement.setLastForTile(true);
             tempTrackTileElement.asTrack()->setTrackType(trackType);
-            tempTrackTileElement.asTrack()->setRideType(currentRide->type);
+            tempTrackTileElement.asTrack()->setRideType(getCurrentTrackRideType(*currentRide));
             tempTrackTileElement.asTrack()->setHasCableLift(false);
             tempTrackTileElement.asTrack()->setInverted(liftHillAndInvertedState.has(LiftHillAndInverted::inverted));
             tempTrackTileElement.asTrack()->setColourScheme(_currentColourScheme);
@@ -4681,7 +4732,7 @@ namespace OpenRCT2::Ui::Windows
         }
 
         auto trackPlaceAction = GameActions::TrackPlaceAction(
-            rideIndex, trackType, ride->type, { trackPos, static_cast<uint8_t>(trackDirection) }, 0, 0, 0,
+            rideIndex, trackType, getCurrentTrackRideType(*ride), { trackPos, static_cast<uint8_t>(trackDirection) }, 0, 0, 0,
             liftHillAndAlternativeState, false);
         trackPlaceAction.SetFlags({ CommandFlag::allowDuringPaused, CommandFlag::noSpend, CommandFlag::ghost });
         // This command must not be sent over the network

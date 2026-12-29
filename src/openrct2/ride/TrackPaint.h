@@ -666,4 +666,6 @@ TrackPaintFunction GetTrackPaintFunctionClassicWoodenTwisterRC(OpenRCT2::TrackEl
 namespace OpenRCT2::HydraulicLaunchedRC
 {
     TrackPaintFunction GetTrackPaintFunction(OpenRCT2::TrackElemType trackType);
+    TrackPaintFunction GetTrackPaintFunctionAlt1(OpenRCT2::TrackElemType trackType);
+    TrackPaintFunction GetTrackPaintFunctionAlt2(OpenRCT2::TrackElemType trackType);
 } // namespace OpenRCT2::HydraulicLaunchedRC

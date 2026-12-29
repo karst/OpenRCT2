@@ -245,6 +245,18 @@ namespace OpenRCT2
         CableLaunchAttachment Attachment = CableLaunchAttachment::front;
     };
 
+    struct RideAlternateTrack
+    {
+        ride_type_t type;
+        uint32_t icon;
+    };
+
+    struct RideAlternateTrackList
+    {
+        uint8_t count;
+        RideAlternateTrack list[4];
+    };
+
     struct RatingsModifier
     {
         RatingsModifierType type;
@@ -465,6 +477,7 @@ namespace OpenRCT2
         isDummyType,
 
         allowCableLaunch,
+        hasAlternateTrack,
     };
     using RtdFlags = FlagHolder<uint64_t, RtdFlag>;
 
@@ -554,6 +567,7 @@ namespace OpenRCT2
         RideRatingsDescriptor RatingsData{};
 
         RideCatchCarParameters CatchCarParameters{};
+        RideAlternateTrackList AlternateTrackList{};
         UpdateRotatingFunction UpdateRotating = UpdateRotatingDefault;
 
         LightFXAddLightsMagicVehicleFunction LightFXAddLightsMagicVehicle = nullptr;
@@ -585,6 +599,7 @@ namespace OpenRCT2
         bool SupportsTrackGroup(TrackGroup trackGroup) const;
         ResearchCategory GetResearchCategory() const;
         bool SupportsRideMode(RideMode rideMode) const;
+        bool HasAlternateTrackType(ride_type_t rideType) const;
         /**
          * Converts booster speed from the ride type's speed regime (Junior, Default, Giga) to to the unified values used by the
          * vehicle. See https://github.com/OpenRCT2/OpenRCT2/discussions/23119 for more information about unified speed.

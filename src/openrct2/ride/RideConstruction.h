@@ -13,6 +13,7 @@
 #include "../actions/CommandFlag.h"
 #include "../core/FlagHolder.hpp"
 #include "../core/Money.hpp"
+#include "RideTypes.h"
 
 #include <cstdint>
 #include <optional>
@@ -114,6 +115,7 @@ namespace OpenRCT2
     extern bool _currentTrackHasLiftHill;
     extern SelectedAlternative _currentTrackAlternative;
     extern TrackElemType _selectedTrackType;
+    extern ride_type_t _currentTrackRideType;
 
     extern TrackMetadata::TrackRoll _previousTrackRollEnd;
     extern TrackMetadata::TrackPitch _previousTrackPitchEnd;
@@ -156,6 +158,7 @@ namespace OpenRCT2
     void RideConstructionStart(Ride& ride);
 
     TrackDrawerDescriptor getCurrentTrackDrawerDescriptor(const RideTypeDescriptor& rtd);
+    ride_type_t getCurrentTrackRideType(const Ride& ride);
     TrackDrawerEntry getCurrentTrackDrawerEntry(const RideTypeDescriptor& rtd);
     TrackElemType GetTrackTypeFromCurve(
         TrackMetadata::TrackCurve curve, bool startsDiagonal, TrackMetadata::TrackPitch startSlope,

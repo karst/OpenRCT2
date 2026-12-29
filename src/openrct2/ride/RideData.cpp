@@ -518,6 +518,8 @@ namespace OpenRCT2
         /* RIDE_TYPE_LSM_LAUNCHED_ROLLER_COASTER        */ kLSMLaunchedRollerCoasterRTD,
         /* RIDE_TYPE_CLASSIC_WOODEN_TWISTER_ROLLER_COASTER */ kClassicWoodenTwisterRollerCoasterRTD,
         /* RIDE_TYPE_HYDRAULIC_LAUNCHED_COASTER         */ kHydraulicLaunchedRollerCoasterRTD,
+        /* RIDE_TYPE_HYDRAULIC_LAUNCHED_COASTER_ALT1    */ kHydraulicLaunchedRollerCoasterAlt1RTD,
+        /* RIDE_TYPE_HYDRAULIC_LAUNCHED_COASTER_ALT2    */ kHydraulicLaunchedRollerCoasterAlt2RTD,
     };
 
     bool RideTypeDescriptor::SupportsTrackGroup(const TrackGroup trackGroup) const
@@ -551,6 +553,16 @@ namespace OpenRCT2
     bool RideTypeDescriptor::SupportsRideMode(RideMode rideMode) const
     {
         return rideModes.has(rideMode);
+    }
+
+    bool RideTypeDescriptor::HasAlternateTrackType(ride_type_t rideType) const
+    {
+        for (uint8_t i = 0; i < AlternateTrackList.count; i++)
+        {
+            if (AlternateTrackList.list[i].type == rideType)
+                return true;
+        }
+        return false;
     }
 
     static RideTrackGroups _enabledRideGroups = {};
