@@ -3585,6 +3585,46 @@ namespace OpenRCT2
         return false;
     }
 
+    static void RideCreateCatchCar(Ride& ride)
+    {
+        auto cableLiftLoc = ride.cableLiftLoc;
+        auto tileElement = MapGetTrackElementAt(cableLiftLoc);
+        int32_t direction = tileElement->getDirection();
+
+        const auto segments = ride.getRideTypeDescriptor().CatchCarParameters.Segments;
+
+        Vehicle* head = nullptr;
+        Vehicle* tail = nullptr;
+        uint32_t ebx = 0;
+        for (int32_t i = 0; i < segments; i++)
+        {
+            uint32_t edx = Numerics::ror32(0x15478, 10);
+            uint16_t var_44 = edx & 0xFFFF;
+            edx = Numerics::rol32(edx, 10) >> 1;
+            ebx -= edx;
+            int32_t remaining_distance = ebx;
+            ebx -= edx;
+
+            Vehicle* current = CableLiftSegmentCreate(
+                ride, cableLiftLoc.x, cableLiftLoc.y, cableLiftLoc.z / 8, direction, var_44, remaining_distance, i == 0);
+            current->next_vehicle_on_train = EntityId::GetNull();
+            if (i == 0)
+            {
+                head = current;
+            }
+            else
+            {
+                tail->next_vehicle_on_train = current->id;
+                tail->next_vehicle_on_ride = current->id;
+                current->prev_vehicle_on_ride = tail->id;
+            }
+            tail = current;
+        }
+        head->prev_vehicle_on_ride = tail->id;
+        tail->next_vehicle_on_ride = head->id;
+        head->CableLiftUpdateTrackMotion();
+    }
+
     /**
      * Checks and initialises the cable lift track returns false if unable to find
      * appropriate track.
@@ -3673,7 +3713,7 @@ namespace OpenRCT2
             return { false, STR_MULTICIRCUIT_NOT_POSSIBLE_WITH_CABLE_LIFT_HILL };
         }
 
-        if (count_free_misc_sprite_slots() <= 5)
+        if (count_free_misc_sprite_slots() <= ride->getRideTypeDescriptor().CatchCarParameters.Segments)
         {
             return { false, STR_UNABLE_TO_CREATE_ENOUGH_VEHICLES };
         }
@@ -3689,42 +3729,8 @@ namespace OpenRCT2
             return { true };
         }
 
-        auto cableLiftLoc = ride->cableLiftLoc;
-        auto tileElement = MapGetTrackElementAt(cableLiftLoc);
-        int32_t direction = tileElement->getDirection();
-
-        Vehicle* head = nullptr;
-        Vehicle* tail = nullptr;
-        uint32_t ebx = 0;
-        for (int32_t i = 0; i < 5; i++)
-        {
-            uint32_t edx = Numerics::ror32(0x15478, 10);
-            uint16_t var_44 = edx & 0xFFFF;
-            edx = Numerics::rol32(edx, 10) >> 1;
-            ebx -= edx;
-            int32_t remaining_distance = ebx;
-            ebx -= edx;
-
-            Vehicle* current = CableLiftSegmentCreate(
-                *ride, cableLiftLoc.x, cableLiftLoc.y, cableLiftLoc.z / 8, direction, var_44, remaining_distance, i == 0);
-            current->next_vehicle_on_train = EntityId::GetNull();
-            if (i == 0)
-            {
-                head = current;
-            }
-            else
-            {
-                tail->next_vehicle_on_train = current->id;
-                tail->next_vehicle_on_ride = current->id;
-                current->prev_vehicle_on_ride = tail->id;
-            }
-            tail = current;
-        }
-        head->prev_vehicle_on_ride = tail->id;
-        tail->next_vehicle_on_ride = head->id;
-
         ride->flags.set(RideFlag::cableLift);
-        head->CableLiftUpdateTrackMotion();
+        RideCreateCatchCar(*ride);
         return { true };
     }
 

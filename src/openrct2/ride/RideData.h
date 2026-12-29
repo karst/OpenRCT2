@@ -230,6 +230,12 @@ namespace OpenRCT2
                                        // multiplier.
     };
 
+    struct RideCatchCarParameters
+    {
+        const CarEntry* Car = nullptr;
+        uint8_t Segments = 0;
+    };
+
     struct RatingsModifier
     {
         RatingsModifierType type;
@@ -536,6 +542,7 @@ namespace OpenRCT2
 
         RideRatingsDescriptor RatingsData{};
 
+        RideCatchCarParameters CatchCarParameters{};
         UpdateRotatingFunction UpdateRotating = UpdateRotatingDefault;
 
         LightFXAddLightsMagicVehicleFunction LightFXAddLightsMagicVehicle = nullptr;

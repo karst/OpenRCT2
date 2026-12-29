@@ -31,7 +31,9 @@ void PaintVehicle(PaintSession& session, const Vehicle& vehicle, int32_t imageDi
     int32_t zOffset = 0;
     if (vehicle.IsCableLift())
     {
-        carEntry = &kCableLiftVehicle;
+        carEntry = vehicle.GetRide()->getRideTypeDescriptor().CatchCarParameters.Car;
+        if (carEntry == nullptr)
+            carEntry = &kCableLiftVehicle;
     }
     else
     {
