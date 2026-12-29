@@ -382,8 +382,12 @@ namespace OpenRCT2
         diagDown25Brakes = 349,
 
         cableLaunch = 350,
+        magneticBrakeFlat = 351,
+        magneticBrakeDiagFlat = 352,
+        magneticBrakeDown25 = 353,
+        magneticBrakeDiagDown25 = 354,
 
-        count = 351,
+        count = 355,
 
         none = 65535,
     };
@@ -393,6 +397,7 @@ namespace OpenRCT2
     bool trackTypeIsStation(TrackElemType trackType);
     bool trackTypeIsBrakes(TrackElemType trackType);
     bool trackTypeIsBlockBrakes(TrackElemType trackType);
+    bool trackTypeIsMagneticBrakes(TrackElemType trackType);
     bool trackTypeIsBooster(TrackElemType trackType);
     bool trackTypeIsReverser(TrackElemType trackType);
     bool trackTypeHasSpeedSetting(TrackElemType trackType);

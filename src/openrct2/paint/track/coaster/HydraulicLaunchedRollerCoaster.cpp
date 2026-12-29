@@ -18473,6 +18473,177 @@ namespace OpenRCT2::HydraulicLaunchedRC
         PaintUtilSetGeneralSupportHeight(session, height + 32);
     }
 
+    static void TrackMagneticBrakeFlat(
+        PaintSession& session, const Ride& ride, uint8_t trackSequence, uint8_t direction, int32_t height,
+        const TrackElement& trackElement, SupportType supportType)
+    {
+        switch (direction)
+        {
+            case 0:
+            case 2:
+                PaintAddImageAsParentRotated(
+                    session, direction,
+                    session.TrackColours.WithIndex((SPR_TRACKS_HYDRAULIC_LAUNCHED_TRACK_MAGNETIC_BRAKE + 0)), { 0, 0, height },
+                    { { 0, 6, height }, { 32, 20, 3 } });
+                break;
+            case 1:
+            case 3:
+                PaintAddImageAsParentRotated(
+                    session, direction,
+                    session.TrackColours.WithIndex((SPR_TRACKS_HYDRAULIC_LAUNCHED_TRACK_MAGNETIC_BRAKE + 1)), { 0, 0, height },
+                    { { 0, 6, height }, { 32, 20, 3 } });
+                break;
+        }
+        if (TrackPaintUtilShouldPaintSupports(session.MapPosition))
+        {
+            MetalASupportsPaintSetup(
+                session, MetalSupportType::tubes, MetalSupportPlace::centre, 0, height, session.SupportColours);
+        }
+        PaintUtilPushTunnelRotated(session, direction, height, TunnelType::standardFlat);
+        PaintUtilSetSegmentSupportHeight(
+            session, PaintUtilRotateSegments(BlockedSegments::kStraightFlat, direction), 0xFFFF, 0);
+        PaintUtilSetGeneralSupportHeight(session, height + 32);
+    }
+
+    static void TrackMagneticBrakeDiagFlat(
+        PaintSession& session, const Ride& ride, uint8_t trackSequence, uint8_t direction, int32_t height,
+        const TrackElement& trackElement, SupportType supportType)
+    {
+        constexpr ImageIndex images[kNumOrthogonalDirections] = {
+            SPR_TRACKS_HYDRAULIC_LAUNCHED_TRACK_MAGNETIC_BRAKE_DIAGONAL + 0,
+            SPR_TRACKS_HYDRAULIC_LAUNCHED_TRACK_MAGNETIC_BRAKE_DIAGONAL + 1,
+            SPR_TRACKS_HYDRAULIC_LAUNCHED_TRACK_MAGNETIC_BRAKE_DIAGONAL + 0,
+            SPR_TRACKS_HYDRAULIC_LAUNCHED_TRACK_MAGNETIC_BRAKE_DIAGONAL + 1
+        };
+
+        TrackPaintUtilDiagTilesPaintExtra(session, 3, height, direction, trackSequence, images, kSupportType);
+    }
+
+    static void TrackMagneticBrakeDown25(
+        PaintSession& session, const Ride& ride, uint8_t trackSequence, uint8_t direction, int32_t height,
+        const TrackElement& trackElement, SupportType supportType)
+    {
+        switch (direction)
+        {
+            case 0:
+                PaintAddImageAsParentRotated(
+                    session, direction,
+                    session.TrackColours.WithIndex((SPR_TRACKS_HYDRAULIC_LAUNCHED_TRACK_MAGNETIC_BRAKE_GENTLE + 2)),
+                    { 0, 0, height }, { { 0, 6, height }, { 32, 20, 3 } });
+                break;
+            case 1:
+                PaintAddImageAsParentRotated(
+                    session, direction,
+                    session.TrackColours.WithIndex((SPR_TRACKS_HYDRAULIC_LAUNCHED_TRACK_MAGNETIC_BRAKE_GENTLE + 3)),
+                    { 0, 0, height }, { { 0, 6, height }, { 32, 20, 3 } });
+                break;
+            case 2:
+                PaintAddImageAsParentRotated(
+                    session, direction,
+                    session.TrackColours.WithIndex((SPR_TRACKS_HYDRAULIC_LAUNCHED_TRACK_MAGNETIC_BRAKE_GENTLE)),
+                    { 0, 0, height }, { { 0, 6, height }, { 32, 20, 3 } });
+                break;
+            case 3:
+                PaintAddImageAsParentRotated(
+                    session, direction,
+                    session.TrackColours.WithIndex((SPR_TRACKS_HYDRAULIC_LAUNCHED_TRACK_MAGNETIC_BRAKE_GENTLE + 1)),
+                    { 0, 0, height }, { { 0, 6, height }, { 32, 20, 3 } });
+                break;
+        }
+        if (TrackPaintUtilShouldPaintSupports(session.MapPosition))
+        {
+            MetalASupportsPaintSetup(
+                session, MetalSupportType::tubes, MetalSupportPlace::centre, 8, height, session.SupportColours);
+        }
+        if (direction == 0 || direction == 3)
+        {
+            PaintUtilPushTunnelRotated(session, direction, height - 8, TunnelType::standardSlopeEnd);
+        }
+        else
+        {
+            PaintUtilPushTunnelRotated(session, direction, height + 8, TunnelType::standardSlopeStart);
+        }
+        PaintUtilSetSegmentSupportHeight(
+            session, PaintUtilRotateSegments(BlockedSegments::kStraightFlat, direction), 0xFFFF, 0);
+        PaintUtilSetGeneralSupportHeight(session, height + 56);
+    }
+
+    static void TrackMagneticBrakeDiagDown25(
+        PaintSession& session, const Ride& ride, uint8_t trackSequence, uint8_t direction, int32_t height,
+        const TrackElement& trackElement, SupportType supportType)
+    {
+        switch (trackSequence)
+        {
+            case 0:
+                switch (direction)
+                {
+                    case 3:
+                        PaintAddImageAsParentRotated(
+                            session, direction,
+                            session.TrackColours.WithIndex(
+                                (SPR_TRACKS_HYDRAULIC_LAUNCHED_TRACK_MAGNETIC_BRAKE_GENTLE_DIAGONAL + 1)),
+                            { -16, -16, height }, { { -16, -16, height }, { 32, 32, 3 } });
+                        break;
+                }
+                break;
+            case 1:
+                switch (direction)
+                {
+                    case 0:
+                        PaintAddImageAsParentRotated(
+                            session, direction,
+                            session.TrackColours.WithIndex(
+                                (SPR_TRACKS_HYDRAULIC_LAUNCHED_TRACK_MAGNETIC_BRAKE_GENTLE_DIAGONAL + 2)),
+                            { -16, -16, height }, { { -16, -16, height }, { 32, 32, 3 } });
+                        break;
+                }
+                break;
+            case 2:
+                switch (direction)
+                {
+                    case 2:
+                        PaintAddImageAsParentRotated(
+                            session, direction,
+                            session.TrackColours.WithIndex(
+                                (SPR_TRACKS_HYDRAULIC_LAUNCHED_TRACK_MAGNETIC_BRAKE_GENTLE_DIAGONAL)),
+                            { -16, -16, height }, { { -16, -16, height }, { 32, 32, 3 } });
+                        break;
+                }
+                break;
+            case 3:
+                switch (direction)
+                {
+                    case 0:
+                        MetalBSupportsPaintSetup(
+                            session, MetalSupportType::tubes, MetalSupportPlace::leftCorner, 8, height, session.SupportColours);
+                        break;
+                    case 1:
+                        PaintAddImageAsParentRotated(
+                            session, direction,
+                            session.TrackColours.WithIndex(
+                                (SPR_TRACKS_HYDRAULIC_LAUNCHED_TRACK_MAGNETIC_BRAKE_GENTLE_DIAGONAL + 3)),
+                            { -16, -16, height }, { { -16, -16, height }, { 32, 32, 3 } });
+                        MetalBSupportsPaintSetup(
+                            session, MetalSupportType::tubes, MetalSupportPlace::topCorner, 8, height, session.SupportColours);
+                        break;
+                    case 2:
+                        MetalBSupportsPaintSetup(
+                            session, MetalSupportType::tubes, MetalSupportPlace::rightCorner, 8, height,
+                            session.SupportColours);
+                        break;
+                    case 3:
+                        MetalBSupportsPaintSetup(
+                            session, MetalSupportType::tubes, MetalSupportPlace::bottomCorner, 8, height,
+                            session.SupportColours);
+                        break;
+                }
+                break;
+        }
+        PaintUtilSetSegmentSupportHeight(
+            session, PaintUtilRotateSegments(BlockedSegments::kDiagStraightFlat[trackSequence], direction), 0xFFFF, 0);
+        PaintUtilSetGeneralSupportHeight(session, height + 56);
+    }
+
     TrackPaintFunction GetTrackPaintFunction(OpenRCT2::TrackElemType trackType)
     {
         switch (trackType)
@@ -18972,6 +19143,14 @@ namespace OpenRCT2::HydraulicLaunchedRC
                 return TrackRightEighthBankToOrthogonalDown25;
             case TrackElemType::cableLaunch:
                 return TrackCableLaunch;
+            case TrackElemType::magneticBrakeFlat:
+                return TrackMagneticBrakeFlat;
+            case TrackElemType::magneticBrakeDiagFlat:
+                return TrackMagneticBrakeDiagFlat;
+            case TrackElemType::magneticBrakeDown25:
+                return TrackMagneticBrakeDown25;
+            case TrackElemType::magneticBrakeDiagDown25:
+                return TrackMagneticBrakeDiagDown25;
             default:
                 return TrackPaintFunctionDummy;
         }

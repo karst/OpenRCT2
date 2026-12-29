@@ -1802,6 +1802,7 @@ enum : StringId
 
     STR_CABLE_LAUNCH = 7113,
     STR_CABLE_LAUNCH_NEEDS_STRAIGHT_TRACK = 7114,
+    STR_MAGNETIC_BRAKE = 7115,
 
     // Have to include resource strings (from scenarios and objects) for the time being now that language is partially working
     /* MAX_STR_COUNT = 32768 */ // MAX_STR_COUNT - upper limit for number of strings, not the current count strings

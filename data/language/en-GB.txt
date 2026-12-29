@@ -3891,3 +3891,4 @@ STR_7111    :Editor windows
 STR_7112    :Prompt windows
 STR_7113    :Cable Launch
 STR_7114    :Track behind the launch must be straight and flat for the length of the train
+STR_7115    :Magnetic Brake

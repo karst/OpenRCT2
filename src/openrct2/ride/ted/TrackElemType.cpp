@@ -119,6 +119,20 @@ namespace OpenRCT2
         return (trackType == TrackElemType::blockBrakes) || (trackType == TrackElemType::diagBlockBrakes);
     }
 
+    bool trackTypeIsMagneticBrakes(TrackElemType trackType)
+    {
+        switch (trackType)
+        {
+            case TrackElemType::magneticBrakeFlat:
+            case TrackElemType::magneticBrakeDiagFlat:
+            case TrackElemType::magneticBrakeDown25:
+            case TrackElemType::magneticBrakeDiagDown25:
+                return true;
+            default:
+                return false;
+        }
+    }
+
     bool trackTypeIsBooster(TrackElemType trackType)
     {
         switch (trackType)

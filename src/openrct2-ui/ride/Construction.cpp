@@ -45,6 +45,10 @@ namespace OpenRCT2
         TrackElemType::diagDown25Brakes,
         TrackElemType::blockBrakes,
         TrackElemType::diagBlockBrakes,
+        TrackElemType::magneticBrakeFlat,
+        TrackElemType::magneticBrakeDiagFlat,
+        TrackElemType::magneticBrakeDown25,
+        TrackElemType::magneticBrakeDiagDown25,
 
         // Boosters
         TrackElemType::booster,
@@ -224,7 +228,7 @@ namespace OpenRCT2
     };
 
     // Update the magic number with the current number of track elements to silence
-    static_assert(EnumValue(TrackElemType::count) == 351, "Reminder to add new track element to special dropdown list");
+    static_assert(EnumValue(TrackElemType::count) == 355, "Reminder to add new track element to special dropdown list");
 
     /**
      *

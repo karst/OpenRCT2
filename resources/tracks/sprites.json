@@ -57779,5 +57779,77 @@
         "x": -22,
         "y": -4,
         "palette": "keep"
+    },
+    {
+        "path": "track/intamin_quad/magnetic_brake_1.png",
+        "x": -22,
+        "y": -5,
+        "palette": "keep"
+    },
+    {
+        "path": "track/intamin_quad/magnetic_brake_2.png",
+        "x": -22,
+        "y": -5,
+        "palette": "keep"
+    },
+    {
+        "path": "track/intamin_quad/magnetic_brake_gentle_1.png",
+        "x": -22,
+        "y": -20,
+        "palette": "keep"
+    },
+    {
+        "path": "track/intamin_quad/magnetic_brake_gentle_2.png",
+        "x": -22,
+        "y": -5,
+        "palette": "keep"
+    },
+    {
+        "path": "track/intamin_quad/magnetic_brake_gentle_3.png",
+        "x": -25,
+        "y": -5,
+        "palette": "keep"
+    },
+    {
+        "path": "track/intamin_quad/magnetic_brake_gentle_4.png",
+        "x": -25,
+        "y": -20,
+        "palette": "keep"
+    },
+    {
+        "path": "track/intamin_quad/magnetic_brake_diag_1.png",
+        "x": -32,
+        "y": 2,
+        "palette": "keep"
+    },
+    {
+        "path": "track/intamin_quad/magnetic_brake_diag_2.png",
+        "x": -8,
+        "y": -10,
+        "palette": "keep"
+    },
+    {
+        "path": "track/intamin_quad/magnetic_brake_gentle_diag_1.png",
+        "x": -32,
+        "y": -13,
+        "palette": "keep"
+    },
+    {
+        "path": "track/intamin_quad/magnetic_brake_gentle_diag_2.png",
+        "x": -8,
+        "y": -10,
+        "palette": "keep"
+    },
+    {
+        "path": "track/intamin_quad/magnetic_brake_gentle_diag_3.png",
+        "x": -32,
+        "y": -13,
+        "palette": "keep"
+    },
+    {
+        "path": "track/intamin_quad/magnetic_brake_gentle_diag_4.png",
+        "x": -8,
+        "y": -25,
+        "palette": "keep"
     }
 ]

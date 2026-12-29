@@ -4921,6 +4921,7 @@ namespace OpenRCT2
             { SpriteGroupType::slopes25, SpritePrecision::sprites8, SpriteGroupType::slopes42, SpritePrecision::sprites8,
               SpriteGroupType::slopes50, SpritePrecision::sprites4 },  // TrackGroup::diagSlopeSteepDown
             { SpriteGroupType::slopeFlat, SpritePrecision::sprites4 }, // TrackGroup::cableLaunch
+            { SpriteGroupType::slopes25, SpritePrecision::sprites8 },  // TrackGroup::magneticBrake
         };
 
         static_assert(std::size(trackPieceRequiredSprites) == EnumValue(TrackGroup::count));

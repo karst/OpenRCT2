@@ -863,6 +863,10 @@ namespace OpenRCT2
             {
                 acceleration += CalculateRiderBraking();
             }
+            else if (trackTypeIsMagneticBrakes(trackType))
+            {
+                acceleration -= std::min(3 * _vehicleVelocity / 2, 825000);
+            }
 
             if ((trackType == TrackElemType::flat && curRide.getRideTypeDescriptor().flags.has(RtdFlag::hasLsmBehaviourOnFlat))
                 || (trackType == TrackElemType::poweredLift))
