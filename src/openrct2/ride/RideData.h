@@ -649,6 +649,7 @@ namespace OpenRCT2
 
     extern const CarEntry kCableLiftVehicle;
     extern const CarEntry kLoopingCatchCarVehicle;
+    extern const CarEntry kCableLaunchVehicle;
 
     extern const uint16_t kRideFilmLength[3];
 

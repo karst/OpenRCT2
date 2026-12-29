@@ -1078,6 +1078,7 @@
     <ClCompile Include="paint\track\coaster\LatticeTriangleTrackAlt.cpp" />
     <ClCompile Include="paint\track\coaster\HeartlineTwisterCoaster.cpp" />
     <ClCompile Include="paint\track\coaster\HybridCoaster.cpp" />
+    <ClCompile Include="paint\track\coaster\HydraulicLaunchedRollerCoaster.cpp" />
     <ClCompile Include="paint\track\coaster\InvertedHairpinCoaster.cpp" />
     <ClCompile Include="paint\track\coaster\InvertedImpulseCoaster.cpp" />
     <ClCompile Include="paint\track\coaster\InvertedRollerCoaster.cpp" />

@@ -40,6 +40,7 @@
 #include "rtd/coaster/GigaCoaster.h"
 #include "rtd/coaster/HeartlineTwisterCoaster.h"
 #include "rtd/coaster/HybridCoaster.h"
+#include "rtd/coaster/HydraulicLaunchedRollerCoaster.h"
 #include "rtd/coaster/HyperTwister.h"
 #include "rtd/coaster/Hypercoaster.h"
 #include "rtd/coaster/InvertedHairpinCoaster.h"
@@ -285,6 +286,85 @@ namespace OpenRCT2
         .spinningNumFrames = 0,
     };
 
+    const CarEntry kCableLaunchVehicle = {
+        .tabRotationMask = 31,
+        .spacing = 0,
+        .carMass = 0,
+        .tabHeight = 0,
+        .numSeats = 0,
+        .spriteWidth = 0,
+        .spriteHeightNegative = 0,
+        .spriteHeightPositive = 0,
+        .animation = CarEntryAnimation::none,
+        .flags = {},
+        .baseNumFrames = 1,
+        .baseImageId = SPR_TRACKS_CATCH_CAR_BEGIN,
+        .spriteGroups = {
+            /* SpriteGroupType::slopeFlat */            { SPR_TRACKS_CATCH_CAR_BEGIN, SpritePrecision::sprites4},
+            /* SpriteGroupType::slopes12 */             { 0, SpritePrecision::none},
+            /* SpriteGroupType::slopes25 */             { 0, SpritePrecision::none},
+            /* SpriteGroupType::slopes42 */             { 0, SpritePrecision::none},
+            /* SpriteGroupType::slopes60 */             { 0, SpritePrecision::none},
+            /* SpriteGroupType::slopes75 */             { 0, SpritePrecision::none},
+            /* SpriteGroupType::slopes90 */             { 0, SpritePrecision::none},
+            /* SpriteGroupType::slopesLoop */           { 0, SpritePrecision::none},
+            /* SpriteGroupType::slopeInverted */        { 0, SpritePrecision::none},
+            /* SpriteGroupType::slopes8 */              { 0, SpritePrecision::none},
+            /* SpriteGroupType::slopes16 */             { 0, SpritePrecision::none},
+            /* SpriteGroupType::slopes50 */             { 0, SpritePrecision::none},
+            /* SpriteGroupType::flatBanked22 */         { 0, SpritePrecision::none},
+            /* SpriteGroupType::flatBanked45 */         { 0, SpritePrecision::none},
+            /* SpriteGroupType::flatBanked67 */         { 0, SpritePrecision::none},
+            /* SpriteGroupType::flatBanked90 */         { 0, SpritePrecision::none},
+            /* SpriteGroupType::inlineTwists */         { 0, SpritePrecision::none},
+            /* SpriteGroupType::slopes12Banked22 */     { 0, SpritePrecision::none},
+            /* SpriteGroupType::slopes8Banked22 */      { 0, SpritePrecision::none},
+            /* SpriteGroupType::slopes25Banked22 */     { 0, SpritePrecision::none},
+            /* SpriteGroupType::slopes8Banked22 */      { 0, SpritePrecision::none},
+            /* SpriteGroupType::slopes16Banked22 */     { 0, SpritePrecision::none},
+            /* SpriteGroupType::slopes16Banked45 */     { 0, SpritePrecision::none},
+            /* SpriteGroupType::slopes25Banked45 */     { 0, SpritePrecision::none},
+            /* SpriteGroupType::slopes12Banked45 */     { 0, SpritePrecision::none},
+            /* SpriteGroupType::slopes25Banked67 */     { 0, SpritePrecision::none},
+            /* SpriteGroupType::slopes25Banked90 */     { 0, SpritePrecision::none},
+            /* SpriteGroupType::slopes25InlineTwists */ { 0, SpritePrecision::none},
+            /* SpriteGroupType::slopes42Banked22 */     { 0, SpritePrecision::none},
+            /* SpriteGroupType::slopes42Banked45 */     { 0, SpritePrecision::none},
+            /* SpriteGroupType::slopes42Banked67 */     { 0, SpritePrecision::none},
+            /* SpriteGroupType::slopes42Banked90 */     { 0, SpritePrecision::none},
+            /* SpriteGroupType::slopes60Banked22 */     { 0, SpritePrecision::none},
+            /* SpriteGroupType::slopes60Banked45 */     { 0, SpritePrecision::none},
+            /* SpriteGroupType::slopes60Banked67 */     { 0, SpritePrecision::none},
+            /* SpriteGroupType::slopes60Banked90 */     { 0, SpritePrecision::none},
+            /* SpriteGroupType::corkscrews */           { 0, SpritePrecision::none},
+            /* SpriteGroupType::restraintAnimation */   { 0, SpritePrecision::none},
+            /* SpriteGroupType::curvedLiftHillUp */     { 0, SpritePrecision::none},
+            /* SpriteGroupType::curvedLiftHillDown */   { 0, SpritePrecision::none},
+        },
+        .numCarImages = 0,
+        .numSeatingRows = 0,
+        .spinningInertia = 0,
+        .spinningFriction = 255,
+        .frictionSoundId = Audio::SoundId::liftClassic,
+        .reversedCarIndex = 0,
+        .soundRange = SoundRange::screamsMisc,
+        .doubleSoundFrequency = 0,
+        .poweredAcceleration = 0,
+        .poweredMaxSpeed = 0,
+        .paintStyle = VehiclePaintStyle::standard,
+        .effectVisual = EffectVisual::unknown1,
+        .drawOrder = 14,
+        .numVerticalFramesOverride = 0,
+        .guestLoadingWaypointSegments = 0,
+        .animationSpeed = 0,
+        .animationFrames = 0,
+        .steamEffect = {
+            .longitudinal = 0,
+            .vertical = 0,
+        },
+        .spinningNumFrames = 0,
+    };
+
     /* rct2: 0x009A0AA0 */
     const uint16_t kRideFilmLength[3] = {
         5000, // MOUSE_TAILS
@@ -437,6 +517,7 @@ namespace OpenRCT2
         /* RIDE_TYPE_CLASSIC_STAND_UP_ROLLER_COASTER    */ kClassicStandUpRollerCoasterRTD,
         /* RIDE_TYPE_LSM_LAUNCHED_ROLLER_COASTER        */ kLSMLaunchedRollerCoasterRTD,
         /* RIDE_TYPE_CLASSIC_WOODEN_TWISTER_ROLLER_COASTER */ kClassicWoodenTwisterRollerCoasterRTD,
+        /* RIDE_TYPE_HYDRAULIC_LAUNCHED_COASTER         */ kHydraulicLaunchedRollerCoasterRTD,
     };
 
     bool RideTypeDescriptor::SupportsTrackGroup(const TrackGroup trackGroup) const
