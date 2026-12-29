@@ -19629,7 +19629,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::right, PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottomLeft,
-                            PaintSegment::bottomRight },
+                          PaintSegment::bottomRight },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + kDefaultGeneralSupportHeight);
@@ -19682,7 +19682,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::right, PaintSegment::bottom, PaintSegment::centre, PaintSegment::topRight,
-                            PaintSegment::bottomLeft, PaintSegment::bottomRight },
+                          PaintSegment::bottomLeft, PaintSegment::bottomRight },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 48);
@@ -19744,7 +19744,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::bottom, PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottomLeft,
-                            PaintSegment::bottomRight },
+                          PaintSegment::bottomRight },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 48);
@@ -19818,7 +19818,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::top, PaintSegment::centre, PaintSegment::topLeft, PaintSegment::topRight,
-                            PaintSegment::bottomLeft },
+                          PaintSegment::bottomLeft },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + kDefaultGeneralSupportHeight);
@@ -19871,7 +19871,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::top, PaintSegment::left, PaintSegment::centre, PaintSegment::topLeft,
-                            PaintSegment::topRight, PaintSegment::bottomLeft },
+                          PaintSegment::topRight, PaintSegment::bottomLeft },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 48);
@@ -19933,7 +19933,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::left, PaintSegment::centre, PaintSegment::topLeft, PaintSegment::topRight,
-                            PaintSegment::bottomLeft },
+                          PaintSegment::bottomLeft },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 48);
@@ -20048,7 +20048,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft,
-                            PaintSegment::centre, PaintSegment::topRight },
+                          PaintSegment::centre, PaintSegment::topRight },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 48);
@@ -20102,7 +20102,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft,
-                            PaintSegment::centre, PaintSegment::topRight },
+                          PaintSegment::centre, PaintSegment::topRight },
                         direction),
                     0xFFFF, 0);
                 MetalASupportsPaintSetup(
@@ -20202,7 +20202,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::bottom, PaintSegment::bottomRight, PaintSegment::right, PaintSegment::bottomLeft,
-                            PaintSegment::centre, PaintSegment::topRight },
+                          PaintSegment::centre, PaintSegment::topRight },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 48);
@@ -20256,7 +20256,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::bottom, PaintSegment::bottomRight, PaintSegment::right, PaintSegment::bottomLeft,
-                            PaintSegment::centre, PaintSegment::topRight },
+                          PaintSegment::centre, PaintSegment::topRight },
                         direction),
                     0xFFFF, 0);
                 MetalASupportsPaintSetup(
@@ -20352,7 +20352,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft,
-                            PaintSegment::centre, PaintSegment::topRight },
+                          PaintSegment::centre, PaintSegment::topRight },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 32);
@@ -20377,7 +20377,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottom,
-                            PaintSegment::bottomRight, PaintSegment::right },
+                          PaintSegment::bottomRight, PaintSegment::right },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 32);
@@ -20479,7 +20479,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottom,
-                            PaintSegment::bottomRight, PaintSegment::right },
+                          PaintSegment::bottomRight, PaintSegment::right },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 32);
@@ -20504,7 +20504,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft,
-                            PaintSegment::centre, PaintSegment::topRight },
+                          PaintSegment::centre, PaintSegment::topRight },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 32);
@@ -20602,8 +20602,7 @@ namespace OpenRCT2::SingleRailRC
         }
         PaintUtilSetSegmentSupportHeight(
             session,
-            PaintUtilRotateSegments(
-                { PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight }, direction),
+            PaintUtilRotateSegments({ PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight }, direction),
             0xFFFF, 0);
         PaintUtilSetGeneralSupportHeight(session, height + 72);
     }
@@ -20660,8 +20659,7 @@ namespace OpenRCT2::SingleRailRC
         }
         PaintUtilSetSegmentSupportHeight(
             session,
-            PaintUtilRotateSegments(
-                { PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight }, direction),
+            PaintUtilRotateSegments({ PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight }, direction),
             0xFFFF, 0);
         PaintUtilSetGeneralSupportHeight(session, height + 72);
     }
@@ -20718,8 +20716,7 @@ namespace OpenRCT2::SingleRailRC
         }
         PaintUtilSetSegmentSupportHeight(
             session,
-            PaintUtilRotateSegments(
-                { PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight }, direction),
+            PaintUtilRotateSegments({ PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight }, direction),
             0xFFFF, 0);
         PaintUtilSetGeneralSupportHeight(session, height + 72);
     }
@@ -20776,8 +20773,7 @@ namespace OpenRCT2::SingleRailRC
         }
         PaintUtilSetSegmentSupportHeight(
             session,
-            PaintUtilRotateSegments(
-                { PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight }, direction),
+            PaintUtilRotateSegments({ PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight }, direction),
             0xFFFF, 0);
         PaintUtilSetGeneralSupportHeight(session, height + 72);
     }
@@ -20848,8 +20844,7 @@ namespace OpenRCT2::SingleRailRC
                 PaintUtilSetSegmentSupportHeight(
                     session,
                     PaintUtilRotateSegments(
-                        { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight },
-                        direction),
+                        { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight }, direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 72);
                 break;
@@ -20929,8 +20924,7 @@ namespace OpenRCT2::SingleRailRC
                 PaintUtilSetSegmentSupportHeight(
                     session,
                     PaintUtilRotateSegments(
-                        { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight },
-                        direction),
+                        { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight }, direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 72);
                 break;
@@ -21018,8 +21012,7 @@ namespace OpenRCT2::SingleRailRC
                 PaintUtilSetSegmentSupportHeight(
                     session,
                     PaintUtilRotateSegments(
-                        { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight },
-                        direction),
+                        { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight }, direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 72);
                 break;
@@ -21095,8 +21088,7 @@ namespace OpenRCT2::SingleRailRC
                 PaintUtilSetSegmentSupportHeight(
                     session,
                     PaintUtilRotateSegments(
-                        { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight },
-                        direction),
+                        { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight }, direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 72);
                 break;
@@ -21179,8 +21171,7 @@ namespace OpenRCT2::SingleRailRC
                 PaintUtilSetSegmentSupportHeight(
                     session,
                     PaintUtilRotateSegments(
-                        { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight },
-                        direction),
+                        { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight }, direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 72);
                 break;
@@ -21267,8 +21258,7 @@ namespace OpenRCT2::SingleRailRC
                 PaintUtilSetSegmentSupportHeight(
                     session,
                     PaintUtilRotateSegments(
-                        { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight },
-                        direction),
+                        { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight }, direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 72);
                 break;
@@ -21343,8 +21333,7 @@ namespace OpenRCT2::SingleRailRC
                 PaintUtilSetSegmentSupportHeight(
                     session,
                     PaintUtilRotateSegments(
-                        { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight },
-                        direction),
+                        { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight }, direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 72);
                 break;
@@ -21427,8 +21416,7 @@ namespace OpenRCT2::SingleRailRC
                 PaintUtilSetSegmentSupportHeight(
                     session,
                     PaintUtilRotateSegments(
-                        { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight },
-                        direction),
+                        { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight }, direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 72);
                 break;
@@ -21757,7 +21745,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft,
-                            PaintSegment::centre, PaintSegment::topRight },
+                          PaintSegment::centre, PaintSegment::topRight },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 120);
@@ -21771,7 +21759,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottom, PaintSegment::bottomRight,
-                            PaintSegment::right },
+                          PaintSegment::right },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 120);
@@ -21797,7 +21785,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight,
-                            PaintSegment::bottom, PaintSegment::bottomRight },
+                          PaintSegment::bottom, PaintSegment::bottomRight },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 104);
@@ -21846,7 +21834,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottom,
-                            PaintSegment::bottomRight, PaintSegment::right },
+                          PaintSegment::bottomRight, PaintSegment::right },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 120);
@@ -21860,7 +21848,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre,
-                            PaintSegment::topRight },
+                          PaintSegment::topRight },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 120);
@@ -21886,7 +21874,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre,
-                            PaintSegment::topRight, PaintSegment::bottomRight },
+                          PaintSegment::topRight, PaintSegment::bottomRight },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 104);
@@ -21921,7 +21909,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight,
-                            PaintSegment::bottomRight, PaintSegment::right },
+                          PaintSegment::bottomRight, PaintSegment::right },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 72);
@@ -21935,7 +21923,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::bottom, PaintSegment::bottomRight,
-                            PaintSegment::right },
+                          PaintSegment::right },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 136);
@@ -21944,8 +21932,7 @@ namespace OpenRCT2::SingleRailRC
                 PaintUtilSetSegmentSupportHeight(
                     session,
                     PaintUtilRotateSegments(
-                        { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight },
-                        direction),
+                        { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight }, direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 72);
                 break;
@@ -21958,7 +21945,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft,
-                            PaintSegment::centre, PaintSegment::topRight },
+                          PaintSegment::centre, PaintSegment::topRight },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 104);
@@ -22012,7 +21999,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight,
-                            PaintSegment::bottomRight, PaintSegment::right },
+                          PaintSegment::bottomRight, PaintSegment::right },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 72);
@@ -22026,7 +22013,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight,
-                            PaintSegment::right },
+                          PaintSegment::right },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 136);
@@ -22049,7 +22036,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre,
-                            PaintSegment::bottom, PaintSegment::bottomRight },
+                          PaintSegment::bottom, PaintSegment::bottomRight },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 104);
@@ -22126,7 +22113,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight,
-                            PaintSegment::bottomRight, PaintSegment::right },
+                          PaintSegment::bottomRight, PaintSegment::right },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 40);
@@ -22155,8 +22142,7 @@ namespace OpenRCT2::SingleRailRC
                         session.TrackColours.WithIndex((SPR_TRACKS_SINGLE_RAIL_TRACK_CORKSCREW_DIAGONAL + 0)),
                         { -16, -16, height }, { { -16, -16, height + 0 }, { 32, 32, 3 } });
                 }
-                PaintUtilSetSegmentSupportHeight(
-                    session, PaintUtilRotateSegments({ PaintSegment::top }, direction), 0xFFFF, 0);
+                PaintUtilSetSegmentSupportHeight(session, PaintUtilRotateSegments({ PaintSegment::top }, direction), 0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 40);
                 break;
             case 3:
@@ -22198,7 +22184,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft,
-                            PaintSegment::centre, PaintSegment::topRight },
+                          PaintSegment::centre, PaintSegment::topRight },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 72);
@@ -22207,8 +22193,7 @@ namespace OpenRCT2::SingleRailRC
                 PaintUtilSetSegmentSupportHeight(
                     session,
                     PaintUtilRotateSegments(
-                        { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre },
-                        direction),
+                        { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre }, direction),
                     0xFFFF, 0);
                 switch (direction)
                 {
@@ -22286,7 +22271,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight,
-                            PaintSegment::bottom, PaintSegment::bottomRight },
+                          PaintSegment::bottom, PaintSegment::bottomRight },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 48);
@@ -22312,7 +22297,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight,
-                            PaintSegment::bottomRight, PaintSegment::right },
+                          PaintSegment::bottomRight, PaintSegment::right },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 40);
@@ -22328,8 +22313,7 @@ namespace OpenRCT2::SingleRailRC
                 PaintUtilSetSegmentSupportHeight(
                     session,
                     PaintUtilRotateSegments(
-                        { PaintSegment::topLeft, PaintSegment::top, PaintSegment::topRight, PaintSegment::right },
-                        direction),
+                        { PaintSegment::topLeft, PaintSegment::top, PaintSegment::topRight, PaintSegment::right }, direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 40);
                 break;
@@ -22384,7 +22368,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre,
-                            PaintSegment::bottom, PaintSegment::bottomRight },
+                          PaintSegment::bottom, PaintSegment::bottomRight },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 72);
@@ -22472,7 +22456,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft, PaintSegment::centre,
-                            PaintSegment::topRight, PaintSegment::bottomRight },
+                          PaintSegment::topRight, PaintSegment::bottomRight },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 48);
@@ -22520,7 +22504,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight,
-                            PaintSegment::bottomRight, PaintSegment::right },
+                          PaintSegment::bottomRight, PaintSegment::right },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 40);
@@ -22549,8 +22533,7 @@ namespace OpenRCT2::SingleRailRC
                         session.TrackColours.WithIndex((SPR_TRACKS_SINGLE_RAIL_TRACK_LARGE_CORKSCREW_DIAGONAL + 0)),
                         { -16, -16, height }, { { -16, -16, height + 0 }, { 32, 32, 3 } });
                 }
-                PaintUtilSetSegmentSupportHeight(
-                    session, PaintUtilRotateSegments({ PaintSegment::top }, direction), 0xFFFF, 0);
+                PaintUtilSetSegmentSupportHeight(session, PaintUtilRotateSegments({ PaintSegment::top }, direction), 0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 40);
                 break;
             case 3:
@@ -22589,7 +22572,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft,
-                            PaintSegment::centre, PaintSegment::topRight, PaintSegment::right },
+                          PaintSegment::centre, PaintSegment::topRight, PaintSegment::right },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 72);
@@ -22606,8 +22589,8 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft,
-                            PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottom, PaintSegment::bottomRight,
-                            PaintSegment::right },
+                          PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottom, PaintSegment::bottomRight,
+                          PaintSegment::right },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 96);
@@ -22617,7 +22600,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft,
-                            PaintSegment::bottom },
+                          PaintSegment::bottom },
                         direction),
                     0xFFFF, 0);
                 switch (direction)
@@ -22696,7 +22679,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight,
-                            PaintSegment::bottom, PaintSegment::bottomRight },
+                          PaintSegment::bottom, PaintSegment::bottomRight },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 48);
@@ -22730,7 +22713,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight,
-                            PaintSegment::bottomRight, PaintSegment::right },
+                          PaintSegment::bottomRight, PaintSegment::right },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 40);
@@ -22746,8 +22729,7 @@ namespace OpenRCT2::SingleRailRC
                 PaintUtilSetSegmentSupportHeight(
                     session,
                     PaintUtilRotateSegments(
-                        { PaintSegment::topLeft, PaintSegment::top, PaintSegment::topRight, PaintSegment::right },
-                        direction),
+                        { PaintSegment::topLeft, PaintSegment::top, PaintSegment::topRight, PaintSegment::right }, direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 40);
                 break;
@@ -22799,7 +22781,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre,
-                            PaintSegment::bottom, PaintSegment::bottomRight, PaintSegment::right },
+                          PaintSegment::bottom, PaintSegment::bottomRight, PaintSegment::right },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 72);
@@ -22817,8 +22799,8 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft,
-                            PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottom, PaintSegment::bottomRight,
-                            PaintSegment::right },
+                          PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottom, PaintSegment::bottomRight,
+                          PaintSegment::right },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 96);
@@ -22828,7 +22810,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft,
-                            PaintSegment::bottom },
+                          PaintSegment::bottom },
                         direction),
                     0xFFFF, 0);
                 switch (direction)
@@ -22907,7 +22889,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft, PaintSegment::centre,
-                            PaintSegment::topRight, PaintSegment::bottomRight },
+                          PaintSegment::topRight, PaintSegment::bottomRight },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 48);
@@ -22964,8 +22946,7 @@ namespace OpenRCT2::SingleRailRC
                 PaintUtilSetSegmentSupportHeight(
                     session,
                     PaintUtilRotateSegments(
-                        { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight },
-                        direction),
+                        { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight }, direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 56);
                 break;
@@ -23018,7 +22999,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre,
-                            PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
+                          PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 80);
@@ -23027,8 +23008,7 @@ namespace OpenRCT2::SingleRailRC
                 PaintUtilSetSegmentSupportHeight(
                     session,
                     PaintUtilRotateSegments(
-                        { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight },
-                        direction),
+                        { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight }, direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 56);
                 break;
@@ -23076,7 +23056,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre,
-                            PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
+                          PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 120);
@@ -23092,8 +23072,7 @@ namespace OpenRCT2::SingleRailRC
                 PaintUtilSetSegmentSupportHeight(
                     session,
                     PaintUtilRotateSegments(
-                        { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight },
-                        direction),
+                        { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight }, direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 64);
                 break;
@@ -23137,7 +23116,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre,
-                            PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
+                          PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 48);
@@ -23194,8 +23173,7 @@ namespace OpenRCT2::SingleRailRC
                 PaintUtilSetSegmentSupportHeight(
                     session,
                     PaintUtilRotateSegments(
-                        { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight },
-                        direction),
+                        { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight }, direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 56);
                 break;
@@ -23226,8 +23204,8 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft,
-                            PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottom, PaintSegment::bottomRight,
-                            PaintSegment::right },
+                          PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottom, PaintSegment::bottomRight,
+                          PaintSegment::right },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 80);
@@ -23243,8 +23221,7 @@ namespace OpenRCT2::SingleRailRC
                 PaintUtilSetSegmentSupportHeight(
                     session,
                     PaintUtilRotateSegments(
-                        { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight },
-                        direction),
+                        { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight }, direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 56);
                 break;
@@ -23279,7 +23256,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre,
-                            PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
+                          PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 120);
@@ -23344,7 +23321,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre,
-                            PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
+                          PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 48);
@@ -23385,7 +23362,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre,
-                            PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
+                          PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 48);
@@ -23409,8 +23386,7 @@ namespace OpenRCT2::SingleRailRC
                 PaintUtilSetSegmentSupportHeight(
                     session,
                     PaintUtilRotateSegments(
-                        { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight },
-                        direction),
+                        { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight }, direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 48);
                 break;
@@ -23429,7 +23405,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre,
-                            PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
+                          PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 120);
@@ -23445,8 +23421,7 @@ namespace OpenRCT2::SingleRailRC
                 PaintUtilSetSegmentSupportHeight(
                     session,
                     PaintUtilRotateSegments(
-                        { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight },
-                        direction),
+                        { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight }, direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 104);
                 break;
@@ -23493,8 +23468,8 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft,
-                            PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottom, PaintSegment::bottomRight,
-                            PaintSegment::right },
+                          PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottom, PaintSegment::bottomRight,
+                          PaintSegment::right },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 80);
@@ -23616,8 +23591,8 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft,
-                            PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottom, PaintSegment::bottomRight,
-                            PaintSegment::right },
+                          PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottom, PaintSegment::bottomRight,
+                          PaintSegment::right },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 80);
@@ -23649,8 +23624,7 @@ namespace OpenRCT2::SingleRailRC
                 PaintUtilSetSegmentSupportHeight(
                     session,
                     PaintUtilRotateSegments(
-                        { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight },
-                        direction),
+                        { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight }, direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 104);
                 break;
@@ -23669,7 +23643,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre,
-                            PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
+                          PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 120);
@@ -23693,8 +23667,7 @@ namespace OpenRCT2::SingleRailRC
                 PaintUtilSetSegmentSupportHeight(
                     session,
                     PaintUtilRotateSegments(
-                        { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight },
-                        direction),
+                        { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight }, direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 48);
                 break;
@@ -23734,7 +23707,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre,
-                            PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
+                          PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 48);
@@ -23775,7 +23748,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre,
-                            PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
+                          PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 48);
@@ -23819,7 +23792,7 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre,
-                            PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
+                          PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 120);
@@ -23851,8 +23824,7 @@ namespace OpenRCT2::SingleRailRC
                 PaintUtilSetSegmentSupportHeight(
                     session,
                     PaintUtilRotateSegments(
-                        { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight },
-                        direction),
+                        { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight }, direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 56);
                 break;
@@ -23883,8 +23855,8 @@ namespace OpenRCT2::SingleRailRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft,
-                            PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottom, PaintSegment::bottomRight,
-                            PaintSegment::right },
+                          PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottom, PaintSegment::bottomRight,
+                          PaintSegment::right },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 80);
@@ -23908,8 +23880,7 @@ namespace OpenRCT2::SingleRailRC
                 PaintUtilSetSegmentSupportHeight(
                     session,
                     PaintUtilRotateSegments(
-                        { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight },
-                        direction),
+                        { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight }, direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 56);
                 break;

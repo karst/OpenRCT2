@@ -383,8 +383,8 @@ namespace OpenRCT2::Ui::Windows
             if ((_previousTrackPitchEnd != TrackPitch::none || _currentTrackPitchEnd != TrackPitch::none))
             {
                 if ((!IsTrackEnabled(TrackGroup::slopeCurveLarge)
-                    || !(_previousTrackPitchEnd == TrackPitch::up25 || _previousTrackPitchEnd == TrackPitch::down25)
-                    || !(_currentTrackPitchEnd == TrackPitch::up25 || _currentTrackPitchEnd == TrackPitch::down25))
+                     || !(_previousTrackPitchEnd == TrackPitch::up25 || _previousTrackPitchEnd == TrackPitch::down25)
+                     || !(_currentTrackPitchEnd == TrackPitch::up25 || _currentTrackPitchEnd == TrackPitch::down25))
                     && (!IsTrackEnabled(TrackGroup::slopeCurveSteepLarge)
                         || !(_previousTrackPitchEnd == TrackPitch::up60 || _previousTrackPitchEnd == TrackPitch::down60)
                         || !(_currentTrackPitchEnd == TrackPitch::up60 || _currentTrackPitchEnd == TrackPitch::down60)))

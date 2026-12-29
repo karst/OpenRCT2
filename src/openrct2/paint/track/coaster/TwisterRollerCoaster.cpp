@@ -19769,7 +19769,7 @@ static void TwisterRCTrackLeftBarrelRollUpToDownBanked(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::right, PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottomLeft,
-                        PaintSegment::bottomRight },
+                      PaintSegment::bottomRight },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + kDefaultGeneralSupportHeight);
@@ -19814,7 +19814,7 @@ static void TwisterRCTrackLeftBarrelRollUpToDownBanked(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::right, PaintSegment::bottom, PaintSegment::centre, PaintSegment::topRight,
-                        PaintSegment::bottomLeft, PaintSegment::bottomRight },
+                      PaintSegment::bottomLeft, PaintSegment::bottomRight },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 48);
@@ -19868,7 +19868,7 @@ static void TwisterRCTrackLeftBarrelRollUpToDownBanked(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::bottom, PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottomLeft,
-                        PaintSegment::bottomRight },
+                      PaintSegment::bottomRight },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 48);
@@ -19934,7 +19934,7 @@ static void TwisterRCTrackRightBarrelRollUpToDownBanked(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::top, PaintSegment::centre, PaintSegment::topLeft, PaintSegment::topRight,
-                        PaintSegment::bottomLeft },
+                      PaintSegment::bottomLeft },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + kDefaultGeneralSupportHeight);
@@ -19979,7 +19979,7 @@ static void TwisterRCTrackRightBarrelRollUpToDownBanked(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::top, PaintSegment::left, PaintSegment::centre, PaintSegment::topLeft,
-                        PaintSegment::topRight, PaintSegment::bottomLeft },
+                      PaintSegment::topRight, PaintSegment::bottomLeft },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 48);
@@ -20033,7 +20033,7 @@ static void TwisterRCTrackRightBarrelRollUpToDownBanked(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::centre, PaintSegment::topLeft, PaintSegment::topRight,
-                        PaintSegment::bottomLeft },
+                      PaintSegment::bottomLeft },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 48);
@@ -20138,7 +20138,7 @@ static void TwisterRCTrackLeftZeroGRollUpBanked(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft,
-                        PaintSegment::centre, PaintSegment::topRight },
+                      PaintSegment::centre, PaintSegment::topRight },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 48);
@@ -20186,7 +20186,7 @@ static void TwisterRCTrackLeftZeroGRollUpBanked(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft,
-                        PaintSegment::centre, PaintSegment::topRight },
+                      PaintSegment::centre, PaintSegment::topRight },
                     direction),
                 0xFFFF, 0);
             MetalASupportsPaintSetup(
@@ -20276,7 +20276,7 @@ static void TwisterRCTrackRightZeroGRollUpBanked(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::bottom, PaintSegment::bottomRight, PaintSegment::right, PaintSegment::bottomLeft,
-                        PaintSegment::centre, PaintSegment::topRight },
+                      PaintSegment::centre, PaintSegment::topRight },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 48);
@@ -20324,7 +20324,7 @@ static void TwisterRCTrackRightZeroGRollUpBanked(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::bottom, PaintSegment::bottomRight, PaintSegment::right, PaintSegment::bottomLeft,
-                        PaintSegment::centre, PaintSegment::topRight },
+                      PaintSegment::centre, PaintSegment::topRight },
                     direction),
                 0xFFFF, 0);
             MetalASupportsPaintSetup(
@@ -20390,8 +20390,7 @@ static void TwisterRCTrackBankedSBendLeft(
             PaintUtilSetSegmentSupportHeight(
                 session,
                 PaintUtilRotateSegments(
-                    { PaintSegment::top, PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight },
-                    direction),
+                    { PaintSegment::top, PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight }, direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 32);
             break;
@@ -20415,7 +20414,7 @@ static void TwisterRCTrackBankedSBendLeft(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft,
-                        PaintSegment::centre, PaintSegment::topRight },
+                      PaintSegment::centre, PaintSegment::topRight },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 32);
@@ -20438,7 +20437,7 @@ static void TwisterRCTrackBankedSBendLeft(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottom,
-                        PaintSegment::bottomRight, PaintSegment::right },
+                      PaintSegment::bottomRight, PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 32);
@@ -20508,8 +20507,7 @@ static void TwisterRCTrackBankedSBendRight(
             PaintUtilSetSegmentSupportHeight(
                 session,
                 PaintUtilRotateSegments(
-                    { PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight, PaintSegment::right },
-                    direction),
+                    { PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight, PaintSegment::right }, direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 32);
             break;
@@ -20534,7 +20532,7 @@ static void TwisterRCTrackBankedSBendRight(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottom,
-                        PaintSegment::bottomRight, PaintSegment::right },
+                      PaintSegment::bottomRight, PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 32);
@@ -20557,7 +20555,7 @@ static void TwisterRCTrackBankedSBendRight(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft,
-                        PaintSegment::centre, PaintSegment::topRight },
+                      PaintSegment::centre, PaintSegment::topRight },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 32);
@@ -20591,8 +20589,7 @@ static void TwisterRCTrackBankedSBendRight(
             PaintUtilSetSegmentSupportHeight(
                 session,
                 PaintUtilRotateSegments(
-                    { PaintSegment::left, PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight },
-                    direction),
+                    { PaintSegment::left, PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight }, direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 32);
             break;
@@ -20645,9 +20642,7 @@ static void TwisterRCTrackLeftBankedUp25ToUp60(
         PaintUtilPushTunnelRotated(session, direction, height + 24, kTunnelGroup, TunnelSubType::slopeEnd);
     }
     PaintUtilSetSegmentSupportHeight(
-        session,
-        PaintUtilRotateSegments(
-            { PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight }, direction),
+        session, PaintUtilRotateSegments({ PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight }, direction),
         0xFFFF, 0);
     PaintUtilSetGeneralSupportHeight(session, height + 72);
 }
@@ -20698,9 +20693,7 @@ static void TwisterRCTrackRightBankedUp25ToUp60(
         PaintUtilPushTunnelRotated(session, direction, height + 24, kTunnelGroup, TunnelSubType::slopeEnd);
     }
     PaintUtilSetSegmentSupportHeight(
-        session,
-        PaintUtilRotateSegments(
-            { PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight }, direction),
+        session, PaintUtilRotateSegments({ PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight }, direction),
         0xFFFF, 0);
     PaintUtilSetGeneralSupportHeight(session, height + 72);
 }
@@ -20751,9 +20744,7 @@ static void TwisterRCTrackUp60ToLeftBankedUp25(
         PaintUtilPushTunnelRotated(session, direction, height + 24, kTunnelGroup, TunnelSubType::slopeEnd);
     }
     PaintUtilSetSegmentSupportHeight(
-        session,
-        PaintUtilRotateSegments(
-            { PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight }, direction),
+        session, PaintUtilRotateSegments({ PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight }, direction),
         0xFFFF, 0);
     PaintUtilSetGeneralSupportHeight(session, height + 72);
 }
@@ -20804,9 +20795,7 @@ static void TwisterRCTrackUp60ToRightBankedUp25(
         PaintUtilPushTunnelRotated(session, direction, height + 24, kTunnelGroup, TunnelSubType::slopeEnd);
     }
     PaintUtilSetSegmentSupportHeight(
-        session,
-        PaintUtilRotateSegments(
-            { PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight }, direction),
+        session, PaintUtilRotateSegments({ PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight }, direction),
         0xFFFF, 0);
     PaintUtilSetGeneralSupportHeight(session, height + 72);
 }
@@ -20874,8 +20863,7 @@ static void TwisterRCTrackDiagLeftBankedUp25ToUp60(
             PaintUtilSetSegmentSupportHeight(
                 session,
                 PaintUtilRotateSegments(
-                    { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight },
-                    direction),
+                    { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight }, direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 72);
             break;
@@ -20910,8 +20898,7 @@ static void TwisterRCTrackDiagLeftBankedUp25ToUp60(
             PaintUtilSetSegmentSupportHeight(
                 session,
                 PaintUtilRotateSegments(
-                    { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre },
-                    direction),
+                    { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre }, direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 72);
             break;
@@ -20950,8 +20937,7 @@ static void TwisterRCTrackDiagRightBankedUp25ToUp60(
             PaintUtilSetSegmentSupportHeight(
                 session,
                 PaintUtilRotateSegments(
-                    { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight },
-                    direction),
+                    { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight }, direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 72);
             break;
@@ -20989,8 +20975,7 @@ static void TwisterRCTrackDiagRightBankedUp25ToUp60(
             PaintUtilSetSegmentSupportHeight(
                 session,
                 PaintUtilRotateSegments(
-                    { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre },
-                    direction),
+                    { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre }, direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 72);
             break;
@@ -21032,8 +21017,7 @@ static void TwisterRCTrackDiagUp60ToLeftBankedUp25(
             PaintUtilSetSegmentSupportHeight(
                 session,
                 PaintUtilRotateSegments(
-                    { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight },
-                    direction),
+                    { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight }, direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 72);
             break;
@@ -21065,8 +21049,7 @@ static void TwisterRCTrackDiagUp60ToLeftBankedUp25(
             PaintUtilSetSegmentSupportHeight(
                 session,
                 PaintUtilRotateSegments(
-                    { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre },
-                    direction),
+                    { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre }, direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 72);
             break;
@@ -21105,8 +21088,7 @@ static void TwisterRCTrackDiagUp60ToRightBankedUp25(
             PaintUtilSetSegmentSupportHeight(
                 session,
                 PaintUtilRotateSegments(
-                    { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight },
-                    direction),
+                    { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight }, direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 72);
             break;
@@ -21141,8 +21123,7 @@ static void TwisterRCTrackDiagUp60ToRightBankedUp25(
             PaintUtilSetSegmentSupportHeight(
                 session,
                 PaintUtilRotateSegments(
-                    { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre },
-                    direction),
+                    { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre }, direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 72);
             break;
@@ -21183,8 +21164,7 @@ static void TwisterRCTrackDiagDown60ToRightBankedDown25(
             PaintUtilSetSegmentSupportHeight(
                 session,
                 PaintUtilRotateSegments(
-                    { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight },
-                    direction),
+                    { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight }, direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 72);
             break;
@@ -21218,8 +21198,7 @@ static void TwisterRCTrackDiagDown60ToRightBankedDown25(
             PaintUtilSetSegmentSupportHeight(
                 session,
                 PaintUtilRotateSegments(
-                    { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre },
-                    direction),
+                    { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre }, direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 72);
             break;
@@ -21263,8 +21242,7 @@ static void TwisterRCTrackDiagDown60ToLeftBankedDown25(
             PaintUtilSetSegmentSupportHeight(
                 session,
                 PaintUtilRotateSegments(
-                    { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight },
-                    direction),
+                    { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight }, direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 72);
             break;
@@ -21295,8 +21273,7 @@ static void TwisterRCTrackDiagDown60ToLeftBankedDown25(
             PaintUtilSetSegmentSupportHeight(
                 session,
                 PaintUtilRotateSegments(
-                    { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre },
-                    direction),
+                    { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre }, direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 72);
             break;
@@ -21334,8 +21311,7 @@ static void TwisterRCTrackDiagRightBankedDown25ToDown60(
             PaintUtilSetSegmentSupportHeight(
                 session,
                 PaintUtilRotateSegments(
-                    { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight },
-                    direction),
+                    { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight }, direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 72);
             break;
@@ -21369,8 +21345,7 @@ static void TwisterRCTrackDiagRightBankedDown25ToDown60(
             PaintUtilSetSegmentSupportHeight(
                 session,
                 PaintUtilRotateSegments(
-                    { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre },
-                    direction),
+                    { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre }, direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 72);
             break;
@@ -21411,8 +21386,7 @@ static void TwisterRCTrackDiagLeftBankedDown25ToDown60(
             PaintUtilSetSegmentSupportHeight(
                 session,
                 PaintUtilRotateSegments(
-                    { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight },
-                    direction),
+                    { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight }, direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 72);
             break;
@@ -21443,8 +21417,7 @@ static void TwisterRCTrackDiagLeftBankedDown25ToDown60(
             PaintUtilSetSegmentSupportHeight(
                 session,
                 PaintUtilRotateSegments(
-                    { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre },
-                    direction),
+                    { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre }, direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 72);
             break;
@@ -21494,8 +21467,7 @@ static void TwisterRCTrackLeftQuarterTurn3TilesUp60(
             PaintUtilSetSegmentSupportHeight(
                 session,
                 PaintUtilRotateSegments(
-                    { PaintSegment::top, PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight },
-                    direction),
+                    { PaintSegment::top, PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight }, direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 104);
             break;
@@ -21506,8 +21478,7 @@ static void TwisterRCTrackLeftQuarterTurn3TilesUp60(
             PaintUtilSetSegmentSupportHeight(
                 session,
                 PaintUtilRotateSegments(
-                    { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre },
-                    direction),
+                    { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre }, direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 88);
             break;
@@ -21599,8 +21570,7 @@ static void TwisterRCTrackRightQuarterTurn3TilesUp60(
             PaintUtilSetSegmentSupportHeight(
                 session,
                 PaintUtilRotateSegments(
-                    { PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight, PaintSegment::right },
-                    direction),
+                    { PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight, PaintSegment::right }, direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 104);
             break;
@@ -21653,8 +21623,7 @@ static void TwisterRCTrackRightQuarterTurn3TilesUp60(
             PaintUtilSetSegmentSupportHeight(
                 session,
                 PaintUtilRotateSegments(
-                    { PaintSegment::left, PaintSegment::topLeft, PaintSegment::centre, PaintSegment::bottomRight },
-                    direction),
+                    { PaintSegment::left, PaintSegment::topLeft, PaintSegment::centre, PaintSegment::bottomRight }, direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 120);
             break;
@@ -21705,8 +21674,7 @@ static void TwisterRCTrackLeftEighthToDiagUp60(
             }
             PaintUtilSetSegmentSupportHeight(
                 session,
-                PaintUtilRotateSegments(
-                    { PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight }, direction),
+                PaintUtilRotateSegments({ PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight }, direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 104);
             break;
@@ -21718,7 +21686,7 @@ static void TwisterRCTrackLeftEighthToDiagUp60(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft,
-                        PaintSegment::centre, PaintSegment::topRight },
+                      PaintSegment::centre, PaintSegment::topRight },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 120);
@@ -21731,7 +21699,7 @@ static void TwisterRCTrackLeftEighthToDiagUp60(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottom, PaintSegment::bottomRight,
-                        PaintSegment::right },
+                      PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 120);
@@ -21740,8 +21708,7 @@ static void TwisterRCTrackLeftEighthToDiagUp60(
             PaintUtilSetSegmentSupportHeight(
                 session,
                 PaintUtilRotateSegments(
-                    { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre },
-                    direction),
+                    { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre }, direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 104);
             break;
@@ -21755,7 +21722,7 @@ static void TwisterRCTrackLeftEighthToDiagUp60(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight,
-                        PaintSegment::bottom, PaintSegment::bottomRight },
+                      PaintSegment::bottom, PaintSegment::bottomRight },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 104);
@@ -21790,8 +21757,7 @@ static void TwisterRCTrackRightEighthToDiagUp60(
             }
             PaintUtilSetSegmentSupportHeight(
                 session,
-                PaintUtilRotateSegments(
-                    { PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight }, direction),
+                PaintUtilRotateSegments({ PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight }, direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 104);
             break;
@@ -21804,7 +21770,7 @@ static void TwisterRCTrackRightEighthToDiagUp60(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottom,
-                        PaintSegment::bottomRight, PaintSegment::right },
+                      PaintSegment::bottomRight, PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 120);
@@ -21818,7 +21784,7 @@ static void TwisterRCTrackRightEighthToDiagUp60(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre,
-                        PaintSegment::topRight },
+                      PaintSegment::topRight },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 120);
@@ -21843,7 +21809,7 @@ static void TwisterRCTrackRightEighthToDiagUp60(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre,
-                        PaintSegment::topRight, PaintSegment::bottomRight },
+                      PaintSegment::topRight, PaintSegment::bottomRight },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 104);
@@ -21877,7 +21843,7 @@ static void TwisterRCTrackLeftEighthToOrthogonalUp60(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight,
-                        PaintSegment::bottomRight, PaintSegment::right },
+                      PaintSegment::bottomRight, PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 72);
@@ -21891,7 +21857,7 @@ static void TwisterRCTrackLeftEighthToOrthogonalUp60(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::bottom, PaintSegment::bottomRight,
-                        PaintSegment::right },
+                      PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 136);
@@ -21900,8 +21866,7 @@ static void TwisterRCTrackLeftEighthToOrthogonalUp60(
             PaintUtilSetSegmentSupportHeight(
                 session,
                 PaintUtilRotateSegments(
-                    { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight },
-                    direction),
+                    { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight }, direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 72);
             break;
@@ -21914,7 +21879,7 @@ static void TwisterRCTrackLeftEighthToOrthogonalUp60(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft,
-                        PaintSegment::centre, PaintSegment::topRight },
+                      PaintSegment::centre, PaintSegment::topRight },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 104);
@@ -21933,8 +21898,7 @@ static void TwisterRCTrackLeftEighthToOrthogonalUp60(
             }
             PaintUtilSetSegmentSupportHeight(
                 session,
-                PaintUtilRotateSegments(
-                    { PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight }, direction),
+                PaintUtilRotateSegments({ PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight }, direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 104);
             break;
@@ -21967,7 +21931,7 @@ static void TwisterRCTrackRightEighthToOrthogonalUp60(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight,
-                        PaintSegment::bottomRight, PaintSegment::right },
+                      PaintSegment::bottomRight, PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 72);
@@ -21981,7 +21945,7 @@ static void TwisterRCTrackRightEighthToOrthogonalUp60(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight,
-                        PaintSegment::right },
+                      PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 136);
@@ -22004,7 +21968,7 @@ static void TwisterRCTrackRightEighthToOrthogonalUp60(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre,
-                        PaintSegment::bottom, PaintSegment::bottomRight },
+                      PaintSegment::bottom, PaintSegment::bottomRight },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 104);
@@ -22023,8 +21987,7 @@ static void TwisterRCTrackRightEighthToOrthogonalUp60(
             }
             PaintUtilSetSegmentSupportHeight(
                 session,
-                PaintUtilRotateSegments(
-                    { PaintSegment::topLeft, PaintSegment::centre, PaintSegment::bottomRight }, direction),
+                PaintUtilRotateSegments({ PaintSegment::topLeft, PaintSegment::centre, PaintSegment::bottomRight }, direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 104);
             break;
@@ -22082,7 +22045,7 @@ static void TwisterRCTrackDiagLeftCorkscrewUp(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight,
-                        PaintSegment::bottomRight, PaintSegment::right },
+                      PaintSegment::bottomRight, PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 40);
@@ -22109,8 +22072,7 @@ static void TwisterRCTrackDiagLeftCorkscrewUp(
                     session, direction, session.TrackColours.WithIndex((SPR_TRACKS_BM_TRACK_CORKSCREW_DIAGONAL + 0)),
                     { -16, -16, height }, { { -16, -16, height + 0 }, { 32, 32, 3 } });
             }
-            PaintUtilSetSegmentSupportHeight(
-                session, PaintUtilRotateSegments({ PaintSegment::top }, direction), 0xFFFF, 0);
+            PaintUtilSetSegmentSupportHeight(session, PaintUtilRotateSegments({ PaintSegment::top }, direction), 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 40);
             break;
         case 3:
@@ -22146,7 +22108,7 @@ static void TwisterRCTrackDiagLeftCorkscrewUp(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft,
-                        PaintSegment::centre, PaintSegment::topRight },
+                      PaintSegment::centre, PaintSegment::topRight },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 72);
@@ -22155,8 +22117,7 @@ static void TwisterRCTrackDiagLeftCorkscrewUp(
             PaintUtilSetSegmentSupportHeight(
                 session,
                 PaintUtilRotateSegments(
-                    { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre },
-                    direction),
+                    { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre }, direction),
                 0xFFFF, 0);
             switch (direction)
             {
@@ -22195,8 +22156,7 @@ static void TwisterRCTrackDiagLeftCorkscrewUp(
                     session, direction, session.TrackColours.WithIndex((SPR_TRACKS_BM_TRACK_CORKSCREW_DIAGONAL + 7)),
                     { -16, -16, height }, { { -16, -16, height + 26 }, { 40, 32, 1 } });
             }
-            PaintUtilSetSegmentSupportHeight(
-                session, PaintUtilRotateSegments({ PaintSegment::left }, direction), 0xFFFF, 0);
+            PaintUtilSetSegmentSupportHeight(session, PaintUtilRotateSegments({ PaintSegment::left }, direction), 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 48);
             break;
         case 6:
@@ -22225,7 +22185,7 @@ static void TwisterRCTrackDiagLeftCorkscrewUp(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight,
-                        PaintSegment::bottom, PaintSegment::bottomRight },
+                      PaintSegment::bottom, PaintSegment::bottomRight },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 48);
@@ -22250,7 +22210,7 @@ static void TwisterRCTrackDiagRightCorkscrewUp(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight,
-                        PaintSegment::bottomRight, PaintSegment::right },
+                      PaintSegment::bottomRight, PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 40);
@@ -22265,8 +22225,7 @@ static void TwisterRCTrackDiagRightCorkscrewUp(
             PaintUtilSetSegmentSupportHeight(
                 session,
                 PaintUtilRotateSegments(
-                    { PaintSegment::topLeft, PaintSegment::top, PaintSegment::topRight, PaintSegment::right },
-                    direction),
+                    { PaintSegment::topLeft, PaintSegment::top, PaintSegment::topRight, PaintSegment::right }, direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 40);
             break;
@@ -22277,8 +22236,7 @@ static void TwisterRCTrackDiagRightCorkscrewUp(
                     session, direction, session.TrackColours.WithIndex((SPR_TRACKS_BM_TRACK_CORKSCREW_DIAGONAL + 24)),
                     { -16, -16, height }, { { -16, -16, height + 0 }, { 32, 32, 3 } });
             }
-            PaintUtilSetSegmentSupportHeight(
-                session, PaintUtilRotateSegments({ PaintSegment::bottom }, direction), 0xFFFF, 0);
+            PaintUtilSetSegmentSupportHeight(session, PaintUtilRotateSegments({ PaintSegment::bottom }, direction), 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 40);
             break;
         case 3:
@@ -22314,7 +22272,7 @@ static void TwisterRCTrackDiagRightCorkscrewUp(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre,
-                        PaintSegment::bottom, PaintSegment::bottomRight },
+                      PaintSegment::bottom, PaintSegment::bottomRight },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 72);
@@ -22323,8 +22281,7 @@ static void TwisterRCTrackDiagRightCorkscrewUp(
             PaintUtilSetSegmentSupportHeight(
                 session,
                 PaintUtilRotateSegments(
-                    { PaintSegment::left, PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::bottom },
-                    direction),
+                    { PaintSegment::left, PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::bottom }, direction),
                 0xFFFF, 0);
             switch (direction)
             {
@@ -22363,8 +22320,7 @@ static void TwisterRCTrackDiagRightCorkscrewUp(
                     session, direction, session.TrackColours.WithIndex((SPR_TRACKS_BM_TRACK_CORKSCREW_DIAGONAL + 23)),
                     { -16, -16, height }, { { -16, -16, height + 26 }, { 32, 40, 1 } });
             }
-            PaintUtilSetSegmentSupportHeight(
-                session, PaintUtilRotateSegments({ PaintSegment::left }, direction), 0xFFFF, 0);
+            PaintUtilSetSegmentSupportHeight(session, PaintUtilRotateSegments({ PaintSegment::left }, direction), 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 48);
             break;
         case 6:
@@ -22377,8 +22333,7 @@ static void TwisterRCTrackDiagRightCorkscrewUp(
             PaintUtilSetSegmentSupportHeight(
                 session,
                 PaintUtilRotateSegments(
-                    { PaintSegment::top, PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
-                    direction),
+                    { PaintSegment::top, PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right }, direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 48);
             break;
@@ -22393,7 +22348,7 @@ static void TwisterRCTrackDiagRightCorkscrewUp(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft, PaintSegment::centre,
-                        PaintSegment::topRight, PaintSegment::bottomRight },
+                      PaintSegment::topRight, PaintSegment::bottomRight },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 48);
@@ -22439,7 +22394,7 @@ static void TwisterRCTrackDiagLeftLargeCorkscrewUp(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight,
-                        PaintSegment::bottomRight, PaintSegment::right },
+                      PaintSegment::bottomRight, PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 40);
@@ -22466,8 +22421,7 @@ static void TwisterRCTrackDiagLeftLargeCorkscrewUp(
                     session, direction, session.TrackColours.WithIndex((SPR_TRACKS_BM_TRACK_LARGE_CORKSCREW_DIAGONAL + 0)),
                     { -16, -16, height }, { { -16, -16, height + 0 }, { 32, 32, 3 } });
             }
-            PaintUtilSetSegmentSupportHeight(
-                session, PaintUtilRotateSegments({ PaintSegment::top }, direction), 0xFFFF, 0);
+            PaintUtilSetSegmentSupportHeight(session, PaintUtilRotateSegments({ PaintSegment::top }, direction), 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 40);
             break;
         case 3:
@@ -22501,7 +22455,7 @@ static void TwisterRCTrackDiagLeftLargeCorkscrewUp(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft,
-                        PaintSegment::centre, PaintSegment::topRight, PaintSegment::right },
+                      PaintSegment::centre, PaintSegment::topRight, PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 72);
@@ -22517,8 +22471,8 @@ static void TwisterRCTrackDiagLeftLargeCorkscrewUp(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft,
-                        PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottom, PaintSegment::bottomRight,
-                        PaintSegment::right },
+                      PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottom, PaintSegment::bottomRight,
+                      PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 96);
@@ -22528,7 +22482,7 @@ static void TwisterRCTrackDiagLeftLargeCorkscrewUp(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft,
-                        PaintSegment::bottom },
+                      PaintSegment::bottom },
                     direction),
                 0xFFFF, 0);
             switch (direction)
@@ -22568,8 +22522,7 @@ static void TwisterRCTrackDiagLeftLargeCorkscrewUp(
                     session, direction, session.TrackColours.WithIndex((SPR_TRACKS_BM_TRACK_LARGE_CORKSCREW_DIAGONAL + 9)),
                     { -16, -16, height }, { { -16, -16, height + 26 }, { 40, 32, 1 } });
             }
-            PaintUtilSetSegmentSupportHeight(
-                session, PaintUtilRotateSegments({ PaintSegment::left }, direction), 0xFFFF, 0);
+            PaintUtilSetSegmentSupportHeight(session, PaintUtilRotateSegments({ PaintSegment::left }, direction), 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 48);
             break;
         case 7:
@@ -22598,7 +22551,7 @@ static void TwisterRCTrackDiagLeftLargeCorkscrewUp(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight,
-                        PaintSegment::bottom, PaintSegment::bottomRight },
+                      PaintSegment::bottom, PaintSegment::bottomRight },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 48);
@@ -22629,7 +22582,7 @@ static void TwisterRCTrackDiagRightLargeCorkscrewUp(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight,
-                        PaintSegment::bottomRight, PaintSegment::right },
+                      PaintSegment::bottomRight, PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 40);
@@ -22644,8 +22597,7 @@ static void TwisterRCTrackDiagRightLargeCorkscrewUp(
             PaintUtilSetSegmentSupportHeight(
                 session,
                 PaintUtilRotateSegments(
-                    { PaintSegment::topLeft, PaintSegment::top, PaintSegment::topRight, PaintSegment::right },
-                    direction),
+                    { PaintSegment::topLeft, PaintSegment::top, PaintSegment::topRight, PaintSegment::right }, direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 40);
             break;
@@ -22656,8 +22608,7 @@ static void TwisterRCTrackDiagRightLargeCorkscrewUp(
                     session, direction, session.TrackColours.WithIndex((SPR_TRACKS_BM_TRACK_LARGE_CORKSCREW_DIAGONAL + 30)),
                     { -16, -16, height }, { { -16, -16, height + 0 }, { 32, 32, 3 } });
             }
-            PaintUtilSetSegmentSupportHeight(
-                session, PaintUtilRotateSegments({ PaintSegment::bottom }, direction), 0xFFFF, 0);
+            PaintUtilSetSegmentSupportHeight(session, PaintUtilRotateSegments({ PaintSegment::bottom }, direction), 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 40);
             break;
         case 3:
@@ -22691,7 +22642,7 @@ static void TwisterRCTrackDiagRightLargeCorkscrewUp(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre,
-                        PaintSegment::bottom, PaintSegment::bottomRight, PaintSegment::right },
+                      PaintSegment::bottom, PaintSegment::bottomRight, PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 72);
@@ -22707,8 +22658,8 @@ static void TwisterRCTrackDiagRightLargeCorkscrewUp(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft,
-                        PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottom, PaintSegment::bottomRight,
-                        PaintSegment::right },
+                      PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottom, PaintSegment::bottomRight,
+                      PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 96);
@@ -22718,7 +22669,7 @@ static void TwisterRCTrackDiagRightLargeCorkscrewUp(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft,
-                        PaintSegment::bottom },
+                      PaintSegment::bottom },
                     direction),
                 0xFFFF, 0);
             switch (direction)
@@ -22758,8 +22709,7 @@ static void TwisterRCTrackDiagRightLargeCorkscrewUp(
                     session, direction, session.TrackColours.WithIndex((SPR_TRACKS_BM_TRACK_LARGE_CORKSCREW_DIAGONAL + 29)),
                     { -16, -16, height }, { { -16, -16, height + 26 }, { 32, 40, 1 } });
             }
-            PaintUtilSetSegmentSupportHeight(
-                session, PaintUtilRotateSegments({ PaintSegment::left }, direction), 0xFFFF, 0);
+            PaintUtilSetSegmentSupportHeight(session, PaintUtilRotateSegments({ PaintSegment::left }, direction), 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 48);
             break;
         case 7:
@@ -22772,8 +22722,7 @@ static void TwisterRCTrackDiagRightLargeCorkscrewUp(
             PaintUtilSetSegmentSupportHeight(
                 session,
                 PaintUtilRotateSegments(
-                    { PaintSegment::top, PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
-                    direction),
+                    { PaintSegment::top, PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right }, direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 48);
             break;
@@ -22788,7 +22737,7 @@ static void TwisterRCTrackDiagRightLargeCorkscrewUp(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft, PaintSegment::centre,
-                        PaintSegment::topRight, PaintSegment::bottomRight },
+                      PaintSegment::topRight, PaintSegment::bottomRight },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 48);
@@ -22844,8 +22793,7 @@ static void TwisterRCTrackDiagHalfLoopUp(
             PaintUtilSetSegmentSupportHeight(
                 session,
                 PaintUtilRotateSegments(
-                    { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight },
-                    direction),
+                    { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight }, direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 56);
             break;
@@ -22893,7 +22841,7 @@ static void TwisterRCTrackDiagHalfLoopUp(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre,
-                        PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
+                      PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 80);
@@ -22902,8 +22850,7 @@ static void TwisterRCTrackDiagHalfLoopUp(
             PaintUtilSetSegmentSupportHeight(
                 session,
                 PaintUtilRotateSegments(
-                    { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight },
-                    direction),
+                    { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight }, direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 56);
             break;
@@ -22946,7 +22893,7 @@ static void TwisterRCTrackDiagHalfLoopUp(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre,
-                        PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
+                      PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 120);
@@ -22961,8 +22908,7 @@ static void TwisterRCTrackDiagHalfLoopUp(
             PaintUtilSetSegmentSupportHeight(
                 session,
                 PaintUtilRotateSegments(
-                    { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight },
-                    direction),
+                    { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight }, direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 64);
             break;
@@ -23002,7 +22948,7 @@ static void TwisterRCTrackDiagHalfLoopUp(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre,
-                        PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
+                      PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 48);
@@ -23056,8 +23002,7 @@ static void TwisterRCTrackDiagLeftVerticalLoop(
             PaintUtilSetSegmentSupportHeight(
                 session,
                 PaintUtilRotateSegments(
-                    { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight },
-                    direction),
+                    { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight }, direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 56);
             break;
@@ -23085,8 +23030,8 @@ static void TwisterRCTrackDiagLeftVerticalLoop(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft,
-                        PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottom, PaintSegment::bottomRight,
-                        PaintSegment::right },
+                      PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottom, PaintSegment::bottomRight,
+                      PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 80);
@@ -23101,8 +23046,7 @@ static void TwisterRCTrackDiagLeftVerticalLoop(
             PaintUtilSetSegmentSupportHeight(
                 session,
                 PaintUtilRotateSegments(
-                    { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight },
-                    direction),
+                    { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight }, direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 56);
             break;
@@ -23134,7 +23078,7 @@ static void TwisterRCTrackDiagLeftVerticalLoop(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre,
-                        PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
+                      PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 120);
@@ -23192,7 +23136,7 @@ static void TwisterRCTrackDiagLeftVerticalLoop(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre,
-                        PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
+                      PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 48);
@@ -23228,7 +23172,7 @@ static void TwisterRCTrackDiagLeftVerticalLoop(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre,
-                        PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
+                      PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 48);
@@ -23250,8 +23194,7 @@ static void TwisterRCTrackDiagLeftVerticalLoop(
             PaintUtilSetSegmentSupportHeight(
                 session,
                 PaintUtilRotateSegments(
-                    { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight },
-                    direction),
+                    { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight }, direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 48);
             break;
@@ -23269,7 +23212,7 @@ static void TwisterRCTrackDiagLeftVerticalLoop(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre,
-                        PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
+                      PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 120);
@@ -23284,8 +23227,7 @@ static void TwisterRCTrackDiagLeftVerticalLoop(
             PaintUtilSetSegmentSupportHeight(
                 session,
                 PaintUtilRotateSegments(
-                    { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight },
-                    direction),
+                    { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight }, direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 104);
             break;
@@ -23328,8 +23270,8 @@ static void TwisterRCTrackDiagLeftVerticalLoop(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft,
-                        PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottom, PaintSegment::bottomRight,
-                        PaintSegment::right },
+                      PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottom, PaintSegment::bottomRight,
+                      PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 80);
@@ -23366,8 +23308,7 @@ static void TwisterRCTrackDiagLeftVerticalLoop(
             PaintUtilSetSegmentSupportHeight(
                 session,
                 PaintUtilRotateSegments(
-                    { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre },
-                    direction),
+                    { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre }, direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 48);
             break;
@@ -23442,8 +23383,8 @@ static void TwisterRCTrackDiagRightVerticalLoop(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft,
-                        PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottom, PaintSegment::bottomRight,
-                        PaintSegment::right },
+                      PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottom, PaintSegment::bottomRight,
+                      PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 80);
@@ -23473,8 +23414,7 @@ static void TwisterRCTrackDiagRightVerticalLoop(
             PaintUtilSetSegmentSupportHeight(
                 session,
                 PaintUtilRotateSegments(
-                    { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight },
-                    direction),
+                    { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight }, direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 104);
             break;
@@ -23491,7 +23431,7 @@ static void TwisterRCTrackDiagRightVerticalLoop(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre,
-                        PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
+                      PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 120);
@@ -23513,8 +23453,7 @@ static void TwisterRCTrackDiagRightVerticalLoop(
             PaintUtilSetSegmentSupportHeight(
                 session,
                 PaintUtilRotateSegments(
-                    { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight },
-                    direction),
+                    { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight }, direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 48);
             break;
@@ -23549,7 +23488,7 @@ static void TwisterRCTrackDiagRightVerticalLoop(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre,
-                        PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
+                      PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 48);
@@ -23585,7 +23524,7 @@ static void TwisterRCTrackDiagRightVerticalLoop(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre,
-                        PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
+                      PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 48);
@@ -23626,7 +23565,7 @@ static void TwisterRCTrackDiagRightVerticalLoop(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre,
-                        PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
+                      PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 120);
@@ -23656,8 +23595,7 @@ static void TwisterRCTrackDiagRightVerticalLoop(
             PaintUtilSetSegmentSupportHeight(
                 session,
                 PaintUtilRotateSegments(
-                    { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight },
-                    direction),
+                    { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight }, direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 56);
             break;
@@ -23685,8 +23623,8 @@ static void TwisterRCTrackDiagRightVerticalLoop(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft,
-                        PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottom, PaintSegment::bottomRight,
-                        PaintSegment::right },
+                      PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottom, PaintSegment::bottomRight,
+                      PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 80);
@@ -23708,8 +23646,7 @@ static void TwisterRCTrackDiagRightVerticalLoop(
             PaintUtilSetSegmentSupportHeight(
                 session,
                 PaintUtilRotateSegments(
-                    { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight },
-                    direction),
+                    { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight }, direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 56);
             break;
@@ -23723,8 +23660,7 @@ static void TwisterRCTrackDiagRightVerticalLoop(
             PaintUtilSetSegmentSupportHeight(
                 session,
                 PaintUtilRotateSegments(
-                    { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre },
-                    direction),
+                    { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre }, direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 48);
             break;
