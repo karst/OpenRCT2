@@ -648,6 +648,7 @@ namespace OpenRCT2
     // clang-format on
 
     extern const CarEntry kCableLiftVehicle;
+    extern const CarEntry kLoopingCatchCarVehicle;
 
     extern const uint16_t kRideFilmLength[3];
 

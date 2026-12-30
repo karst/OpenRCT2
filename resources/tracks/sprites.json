@@ -50405,5 +50405,25 @@
         "path": "track/raptor/brake_gentle_diag_4.png",
         "x": -3,
         "y": -22
+    },
+    {
+        "path": "track/looping/catch_car_1.png",
+        "x": -4,
+        "y": -4
+    },
+    {
+        "path": "track/looping/catch_car_2.png",
+        "x": -2,
+        "y": -3
+    },
+    {
+        "path": "track/looping/catch_car_3.png",
+        "x": -5,
+        "y": -4
+    },
+    {
+        "path": "track/looping/catch_car_4.png",
+        "x": -4,
+        "y": -4
     }
 ]
