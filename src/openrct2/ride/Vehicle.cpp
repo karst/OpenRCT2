@@ -1128,7 +1128,7 @@ namespace OpenRCT2
                                                                                                              : *this;
                 const auto trackType = attachedCar.GetTrackType();
                 const bool isInBrakeSection = trackType != TrackElemType::blockBrakes
-                    && ((trackType == TrackElemType::cableLaunch && track_progress > 32)
+                    && ((trackType == TrackElemType::cableLaunch && attachedCar.track_progress > 32)
                         || ((attachedCar.brake_speed >> 1) & kCableLaunchBrakeSectionMask));
                 if (isInBrakeSection && velocity > 0)
                 {
