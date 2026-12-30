@@ -90,7 +90,7 @@ constexpr RideTypeDescriptor kLoopingRollerCoasterRTD =
             { RatingsModifierType::penaltyLateralGs,      0,                24576, 35746, 49648 },
         },
     },
-    .CatchCarParameters = { &kLoopingCatchCarVehicle, 1, 100, 0, CableLaunchAttachment::rear },
+    .CatchCarParameters = { &kLoopingCatchCarVehicle, 1, 100, 3, CableLaunchAttachment::rear },
 };
 } // namespace OpenRCT2
 // clang-format on
