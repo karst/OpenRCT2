@@ -68,6 +68,11 @@ namespace OpenRCT2
         { "animalFlying", CarEntryAnimation::animalFlying },
     };
 
+    static const EnumMap<CableLaunchAttachment> CableLaunchAttachmentLookup{
+        { "front", CableLaunchAttachment::front },
+        { "rear", CableLaunchAttachment::rear },
+    };
+
     constexpr auto NumLegacyAnimationTypes = 11;
 
     struct LegacyAnimationParameters
@@ -684,6 +689,10 @@ namespace OpenRCT2
         _legacyType.max_cars_in_train = Json::GetNumber<uint8_t>(properties["maxCarsPerTrain"], 1);
         _legacyType.cars_per_flat_ride = Json::GetNumber<uint8_t>(properties["carsPerFlatRide"], kNoFlatRideCars);
         _legacyType.zero_cars = Json::GetNumber<uint8_t>(properties["numEmptyCars"]);
+
+        const auto attachment = CableLaunchAttachmentLookup.find(Json::GetString(properties["cableLaunchAttachment"]));
+        if (attachment != CableLaunchAttachmentLookup.end())
+            _legacyType.cableLaunchAttachment = attachment->second;
 
         // Train formation from car indices
         _legacyType.DefaultCar = Json::GetNumber<uint8_t>(properties["defaultCar"]);

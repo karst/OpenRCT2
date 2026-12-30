@@ -124,6 +124,8 @@ namespace OpenRCT2
 
         bool getCableLaunchIsBrakeSection() const;
         void setCableLaunchIsBrakeSection(bool isBrake);
+        bool getCableLaunchIsTrainSection() const;
+        void setCableLaunchIsTrainSection(bool isTrainSection);
         CableLaunchFinState getCableLaunchFinState() const;
         void setCableLaunchFinState(CableLaunchFinState state);
 

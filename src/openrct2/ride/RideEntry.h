@@ -77,6 +77,13 @@ enum class RideEntryFlag : uint8_t
 };
 using RideEntryFlags = FlagHolder<uint32_t, RideEntryFlag>;
 
+enum class CableLaunchAttachment : uint8_t
+{
+    rideTypeDefault,
+    front,
+    rear,
+};
+
 /**
  * Ride type structure.
  */
@@ -110,6 +117,7 @@ struct RideObjectEntry
     ShopItem shop_item[OpenRCT2::RCT2::ObjectLimits::kMaxShopItemsPerRideEntry];
     StringId capacity;
     uint8_t Clearance;
+    CableLaunchAttachment cableLaunchAttachment;
 
     const CarEntry* GetCar(size_t id) const
     {

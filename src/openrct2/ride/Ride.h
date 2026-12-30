@@ -567,6 +567,9 @@ namespace OpenRCT2
         int32_t getTotalLength() const;
         int32_t getTotalTime() const;
 
+        CableLaunchAttachment getCableLaunchAttachment() const;
+        int32_t getCableLaunchAttachmentOffset() const;
+
         const StationObject* getStationObject() const;
         const MusicObject* getMusicObject() const;
 

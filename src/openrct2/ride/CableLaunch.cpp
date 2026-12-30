@@ -78,16 +78,44 @@ void Vehicle::CableLaunchUpdateMovingToEndOfStation()
         SetState(Status::arriving);
 }
 
+static int32_t getDistanceBehindLaunchStart(const Vehicle& catchCar)
+{
+    int32_t distance = -catchCar.track_progress;
+
+    auto* trackElement = MapGetTrackElementAtOfTypeSeq(catchCar.TrackLocation, catchCar.GetTrackType(), 0);
+    if (trackElement == nullptr)
+        return distance;
+
+    TrackCircuitIterator it;
+    trackCircuitIteratorBegin(&it, { catchCar.TrackLocation, trackElement->as<TileElement>() });
+    while (!trackElement->hasCableLift())
+    {
+        distance += VehicleGetMoveInfoSize(
+            catchCar.TrackSubposition, trackElement->getTrackType(), trackElement->getDirection());
+        if (!trackCircuitIteratorNext(&it))
+            break;
+
+        trackElement = it.current.element->asTrack();
+    }
+
+    return distance;
+}
+
 void Vehicle::CableLaunchUpdateArriving()
 {
-    if (velocity < -50000)
+    const auto* curRide = GetRide();
+    const auto waitDistance = curRide->getCableLaunchAttachmentOffset()
+        - curRide->getRideTypeDescriptor().CatchCarParameters.WaitPosition;
+    const auto distanceLeft = waitDistance - getDistanceBehindLaunchStart(*this);
+
+    if (velocity < -50000 && distanceLeft < 32)
     {
         acceleration = 10000;
     }
 
-    CableLiftUpdateTrackMotion();
+    const bool isAtEndOfTrack = CableLiftUpdateTrackMotion() & VEHICLE_UPDATE_MOTION_TRACK_FLAG_5;
 
-    if (track_progress <= GetRide()->getRideTypeDescriptor().CatchCarParameters.WaitPosition)
+    if (isAtEndOfTrack || getDistanceBehindLaunchStart(*this) >= waitDistance)
     {
         velocity = 0;
         acceleration = 0;

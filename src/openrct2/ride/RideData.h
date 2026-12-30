@@ -236,6 +236,7 @@ namespace OpenRCT2
         uint8_t Segments = 0;
         uint8_t MaxAcceleration = 0;
         uint8_t WaitPosition = 0;
+        CableLaunchAttachment Attachment = CableLaunchAttachment::front;
     };
 
     struct RatingsModifier
@@ -565,13 +566,13 @@ namespace OpenRCT2
         RideConstructionWindowContext ConstructionWindowContext = RideConstructionWindowContext::standard;
         RideUpdateFunction RideUpdate = nullptr;
 
-        RideUpdateMeasurementsSpecialElementsFunc UpdateMeasurementsSpecialElements
-            = RideUpdateMeasurementsSpecialElements_Default;
+        RideUpdateMeasurementsSpecialElementsFunc
+            UpdateMeasurementsSpecialElements = RideUpdateMeasurementsSpecialElements_Default;
 
         MusicTrackOffsetLengthFunc MusicTrackOffsetLength = RideAudio::RideMusicGetTrackOffsetLength_Default;
 
-        UpdateRideApproachVehicleWaypointsFunction UpdateRideApproachVehicleWaypoints
-            = updateRideApproachVehicleWaypointsDefault;
+        UpdateRideApproachVehicleWaypointsFunction
+            UpdateRideApproachVehicleWaypoints = updateRideApproachVehicleWaypointsDefault;
         RtdSpecialType specialType = RtdSpecialType::none;
 
         /** @deprecated */

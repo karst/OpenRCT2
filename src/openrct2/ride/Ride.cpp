@@ -620,6 +620,31 @@ namespace OpenRCT2
         return totalTime;
     }
 
+    CableLaunchAttachment Ride::getCableLaunchAttachment() const
+    {
+        const auto* rideEntry = getRideEntry();
+        if (rideEntry != nullptr && rideEntry->cableLaunchAttachment != CableLaunchAttachment::rideTypeDefault)
+            return rideEntry->cableLaunchAttachment;
+
+        return getRideTypeDescriptor().CatchCarParameters.Attachment;
+    }
+
+    int32_t Ride::getCableLaunchAttachmentOffset() const
+    {
+        const auto* rideEntry = getRideEntry();
+        if (rideEntry == nullptr || getCableLaunchAttachment() != CableLaunchAttachment::rear)
+            return 0;
+
+        int32_t offset = 0;
+        for (int32_t i = 1; i < numCarsPerTrain; i++)
+        {
+            const auto& previousCar = rideEntry->Cars[RideEntryGetVehicleAtPosition(subtype, numCarsPerTrain, i - 1)];
+            const auto& car = rideEntry->Cars[RideEntryGetVehicleAtPosition(subtype, numCarsPerTrain, i)];
+            offset += (previousCar.spacing + car.spacing) / 2;
+        }
+        return offset / kCableLaunchProgressDistance;
+    }
+
     bool Ride::hasCableLaunch() const
     {
         return getRideTypeDescriptor().flags.has(RtdFlag::allowCableLaunch) && flags.has(RideFlag::cableLiftHillComponentUsed);
@@ -3682,6 +3707,39 @@ namespace OpenRCT2
             highestElement->setClearsLaunchBlock(true);
     }
 
+    static bool RideInitialiseLaunchTrainSection(const Ride& ride, const CoordsXYE& launchStart, bool applyTrack)
+    {
+        auto distanceLeft = ride.getCableLaunchAttachmentOffset();
+
+        TrackCircuitIterator it;
+        trackCircuitIteratorBegin(&it, launchStart);
+        while (distanceLeft > 0)
+        {
+            if (!trackCircuitIteratorPrevious(&it))
+                return false;
+
+            auto* trackElement = it.current.element->asTrack();
+            const auto& ted = GetTrackElementDescriptor(trackElement->getTrackType());
+            const auto& coordinates = ted.coordinates;
+            const auto& definition = ted.definition;
+            if (coordinates.rotationBegin != coordinates.rotationEnd || coordinates.y != 0
+                || definition.pitchStart != TrackPitch::none || definition.pitchEnd != TrackPitch::none
+                || definition.rollStart != TrackRoll::none || definition.rollEnd != TrackRoll::none)
+                return false;
+
+            if (applyTrack && trackElement->getTrackType() == TrackElemType::flat)
+            {
+                trackElement->setCableLaunchIsTrainSection(true);
+                MapInvalidateElement(it.current, it.current.element);
+            }
+
+            distanceLeft -= VehicleGetMoveInfoSize(
+                VehicleTrackSubposition::standard, trackElement->getTrackType(), trackElement->getDirection());
+        }
+
+        return true;
+    }
+
     ResultWithMessage RideInitialiseCableLiftTrack(const Ride& ride, bool applyVehicle, bool applyTrack)
     {
         // Despawn existing cable lift tiles
@@ -3700,6 +3758,8 @@ namespace OpenRCT2
             while (trackCircuitIteratorNext(&it))
             {
                 TileElement* tileElement = it.current.element;
+                if (tileElement->asTrack()->getTrackType() == TrackElemType::flat)
+                    tileElement->asTrack()->setCableLaunchIsTrainSection(false);
                 GetTrackElementOriginAndApplyChanges(
                     { { it.current, tileElement->getBaseZ() }, tileElement->getDirection() },
                     tileElement->asTrack()->getTrackType(), 0, &tileElement, { TrackElementSetFlag::cableLiftOff });
@@ -3745,6 +3805,8 @@ namespace OpenRCT2
                     break;
                 case TrackElemType::endStation:
                 case TrackElemType::blockBrakes:
+                    if (isLaunch && !RideInitialiseLaunchTrainSection(ride, it.current, applyTrack))
+                        return { false, STR_CABLE_LAUNCH_NEEDS_STRAIGHT_TRACK };
                     success = true;
                     break;
                 default:
@@ -3765,7 +3827,8 @@ namespace OpenRCT2
         if (catchCar == nullptr)
             return { false };
 
-        const int32_t launchAcceleration = (6 * ride.launchSpeed * ride.launchSpeed) / (4 * (numTiles - brakeTiles));
+        const int32_t launchAcceleration = (6 * ride.launchSpeed * ride.launchSpeed)
+            / (4 * (numTiles - brakeTiles) + ride.getCableLaunchAttachmentOffset() / 8);
         catchCar->powered_acceleration = std::min<int32_t>(launchAcceleration, rtd.CatchCarParameters.MaxAcceleration);
 
         if (!applyTrack)

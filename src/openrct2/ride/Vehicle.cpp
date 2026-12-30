@@ -1124,14 +1124,16 @@ namespace OpenRCT2
             {
                 acceleration = (425 * catchCar->powered_acceleration) / 2;
 
-                const auto trackType = GetTrackType();
+                const auto& attachedCar = curRide->getCableLaunchAttachment() == CableLaunchAttachment::rear ? *TrainTail()
+                                                                                                             : *this;
+                const auto trackType = attachedCar.GetTrackType();
                 const bool isInBrakeSection = trackType != TrackElemType::blockBrakes
                     && ((trackType == TrackElemType::cableLaunch && track_progress > 32)
-                        || ((brake_speed >> 1) & kCableLaunchBrakeSectionMask));
+                        || ((attachedCar.brake_speed >> 1) & kCableLaunchBrakeSectionMask));
                 if (isInBrakeSection && velocity > 0)
                 {
                     // Correct for the distance the train has advanced past the end of the launch run
-                    acceleration = -8 * (track_progress & 0x1F) * ((acceleration * 26563) / velocity);
+                    acceleration = -8 * (attachedCar.track_progress & 0x1F) * ((acceleration * 26563) / velocity);
                     SetState(Status::travelling, 1);
                     updateTrackMotionTrain(nullptr);
                     lost_time_out = 0;
@@ -1145,7 +1147,9 @@ namespace OpenRCT2
         }
         int32_t curFlags = updateTrackMotionTrain(nullptr);
 
-        if (curFlags & VEHICLE_UPDATE_MOTION_TRACK_FLAG_11)
+        const bool isAttachedAtRear = curRide->flags.has(RideFlag::cableLaunch)
+            && curRide->getCableLaunchAttachment() == CableLaunchAttachment::rear;
+        if ((curFlags & VEHICLE_UPDATE_MOTION_TRACK_FLAG_11) && !isAttachedAtRear)
         {
             SetState(Status::travelling, 1);
             lost_time_out = 0;

@@ -29,4 +29,6 @@ namespace OpenRCT2
     };
     constexpr uint8_t kCableLaunchFinStateMask = 0b00001111;
     constexpr uint8_t kCableLaunchBrakeSectionMask = 0b00010000;
+    constexpr uint8_t kCableLaunchTrainSectionMask = 0b00100000;
+    constexpr int32_t kCableLaunchProgressDistance = 8716;
 } // namespace OpenRCT2

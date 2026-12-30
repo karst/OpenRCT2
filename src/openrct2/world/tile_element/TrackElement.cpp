@@ -269,6 +269,18 @@ namespace OpenRCT2
             uRide.brakeBoosterSpeed |= kCableLaunchBrakeSectionMask;
     }
 
+    bool TrackElement::getCableLaunchIsTrainSection() const
+    {
+        return uRide.brakeBoosterSpeed & kCableLaunchTrainSectionMask;
+    }
+
+    void TrackElement::setCableLaunchIsTrainSection(bool isTrainSection)
+    {
+        uRide.brakeBoosterSpeed &= ~kCableLaunchTrainSectionMask;
+        if (isTrainSection)
+            uRide.brakeBoosterSpeed |= kCableLaunchTrainSectionMask;
+    }
+
     CableLaunchFinState TrackElement::getCableLaunchFinState() const
     {
         return static_cast<CableLaunchFinState>(uRide.brakeBoosterSpeed & kCableLaunchFinStateMask);
