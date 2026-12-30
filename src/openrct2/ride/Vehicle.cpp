@@ -1124,8 +1124,10 @@ namespace OpenRCT2
             {
                 acceleration = (425 * catchCar->powered_acceleration) / 2;
 
-                const auto& attachedCar = curRide->getCableLaunchAttachment() == CableLaunchAttachment::rear ? *TrainTail()
-                                                                                                             : *this;
+                const auto& attachedCar = curRide->getRideTypeDescriptor().CatchCarParameters.Attachment
+                        == CableLaunchAttachment::rear
+                    ? *TrainTail()
+                    : *this;
                 const auto trackType = attachedCar.GetTrackType();
                 const bool isInBrakeSection = trackType != TrackElemType::blockBrakes
                     && ((trackType == TrackElemType::cableLaunch && attachedCar.track_progress > 32)
@@ -1148,7 +1150,7 @@ namespace OpenRCT2
         int32_t curFlags = updateTrackMotionTrain(nullptr);
 
         const bool isAttachedAtRear = curRide->flags.has(RideFlag::cableLaunch)
-            && curRide->getCableLaunchAttachment() == CableLaunchAttachment::rear;
+            && curRide->getRideTypeDescriptor().CatchCarParameters.Attachment == CableLaunchAttachment::rear;
         if ((curFlags & VEHICLE_UPDATE_MOTION_TRACK_FLAG_11) && !isAttachedAtRear)
         {
             SetState(Status::travelling, 1);

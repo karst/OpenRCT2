@@ -230,6 +230,12 @@ namespace OpenRCT2
                                        // multiplier.
     };
 
+    enum class CableLaunchAttachment : uint8_t
+    {
+        front,
+        rear,
+    };
+
     struct RideCatchCarParameters
     {
         const CarEntry* Car = nullptr;

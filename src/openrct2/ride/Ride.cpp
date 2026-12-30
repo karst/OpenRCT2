@@ -620,19 +620,10 @@ namespace OpenRCT2
         return totalTime;
     }
 
-    CableLaunchAttachment Ride::getCableLaunchAttachment() const
-    {
-        const auto* rideEntry = getRideEntry();
-        if (rideEntry != nullptr && rideEntry->cableLaunchAttachment != CableLaunchAttachment::rideTypeDefault)
-            return rideEntry->cableLaunchAttachment;
-
-        return getRideTypeDescriptor().CatchCarParameters.Attachment;
-    }
-
     int32_t Ride::getCableLaunchAttachmentOffset() const
     {
         const auto* rideEntry = getRideEntry();
-        if (rideEntry == nullptr || getCableLaunchAttachment() != CableLaunchAttachment::rear)
+        if (rideEntry == nullptr || getRideTypeDescriptor().CatchCarParameters.Attachment != CableLaunchAttachment::rear)
             return 0;
 
         int32_t offset = 0;
