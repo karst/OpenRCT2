@@ -85,18 +85,9 @@ protected:
         auto action = GameActions::RideCreateAction(
             RIDE_TYPE_LSM_LAUNCHED_ROLLER_COASTER, objectManager.GetLoadedObjectEntryIndex(rideObject), 0, 0, 0,
             RideInspection::never);
-        ASSERT_EQ(GameActions::ExecuteNested(&action, gameState).error, GameActions::Status::ok);
-        _rideId = getNewestRide();
-    }
-
-    static RideId getNewestRide()
-    {
-        for (size_t i = 0; i < getGameState().rides.size(); i++)
-        {
-            if (GetRide(RideId::FromUnderlying(i)) != nullptr)
-                return RideId::FromUnderlying(i);
-        }
-        return RideId::GetNull();
+        const auto res = GameActions::ExecuteNested(&action, gameState);
+        ASSERT_EQ(res.error, GameActions::Status::ok);
+        _rideId = res.getData<RideId>();
     }
 
     Ride& ride()
