@@ -49,6 +49,9 @@ namespace OpenRCT2
     // Constants
     constexpr uint8_t kTrackSpeedShiftAmount = 16;
     constexpr uint8_t kBoosterAccelerationShiftAmount = 16;
+    constexpr int32_t kBlockBoosterStopProgress = 8;
+    constexpr int32_t kBlockBoosterHardBrakingSpeed = 650000;
+    constexpr int32_t kBlockBoosterDelayedLeaveSpeed = 2 << kTrackSpeedShiftAmount;
     constexpr int16_t kVehicleMaxSpinSpeedWaterRide = 512;
     constexpr int16_t kVehicleMinSpinSpeedWaterRide = -kVehicleMaxSpinSpeedWaterRide;
 
@@ -198,6 +201,69 @@ namespace OpenRCT2
         }
     }
 
+    void Vehicle::applyBlockBooster(const Ride& curRide, const TrackElement& trackElement)
+    {
+        const bool isClosed = curRide.isBlockSectioned() && trackElement.isBrakeClosed();
+
+        // Trains are still being distributed over the blocks, see Ride::moveTrainsToBlockBrakes().
+        if (status == Status::movingToEndOfStation)
+        {
+            if (isClosed && track_progress >= kBlockBoosterStopProgress)
+                _vehicleMotionTrackFlags |= VEHICLE_UPDATE_MOTION_TRACK_FLAG_VEHICLE_AT_BLOCK_BRAKE;
+            return;
+        }
+
+        const auto mode = BlockBoosterFlags{ trackElement.getBrakeBoosterMode() };
+        if (isClosed || flags.has(VehicleFlag::stoppingAtBlock))
+        {
+            if (track_progress >= kBlockBoosterStopProgress)
+                _vehicleMotionTrackFlags |= VEHICLE_UPDATE_MOTION_TRACK_FLAG_VEHICLE_AT_BLOCK_BRAKE;
+
+            if (velocity > kBlockBoosterHardBrakingSpeed)
+            {
+                acceleration -= 32768;
+            }
+            else if (velocity < -kBlockBoosterHardBrakingSpeed)
+            {
+                acceleration += 32768;
+            }
+            else if (std::abs(velocity) > 2.0_mph)
+            {
+                velocity -= velocity >> 3;
+                acceleration = 0;
+            }
+            else if (velocity == 0 && track_progress >= kBlockBoosterStopProgress)
+            {
+                acceleration = 0;
+            }
+            else if (
+                (velocity < 0 && track_progress <= kBlockBoosterStopProgress)
+                || (velocity > 0 && track_progress >= kBlockBoosterStopProgress))
+            {
+                velocity = 0;
+                acceleration = 0;
+                if (mode.has(BlockBoosterFlag::alwaysStop) && !flags.has(VehicleFlag::stoppedOnHoldingBrake))
+                {
+                    flags.set(VehicleFlag::stoppedOnHoldingBrake);
+                    vertical_drop_countdown = brake_speed << 2;
+                }
+            }
+        }
+
+        if (velocity == 0 && !isClosed)
+        {
+            flags.unset(VehicleFlag::stoppingAtBlock);
+            // The flag is normally only cleared on the next track piece. The train could reach another block booster before
+            // that and fail to stop there.
+            if (vertical_drop_countdown <= 0)
+                flags.unset(VehicleFlag::stoppedOnHoldingBrake);
+            if (trackElement.isDeferredBlock())
+                flags.set(VehicleFlag::passedDeferredBlock);
+
+            velocity = mode.has(BlockBoosterFlag::leaveInReverse) ? -2.0_mph : 2.0_mph;
+        }
+    }
+
     /**
      *
      *  rct2: 0x006DAC43
@@ -273,6 +339,9 @@ namespace OpenRCT2
                     }
                 }
                 break;
+            case TrackElemType::blockBooster:
+                applyBlockBooster(*curRide, *trackElement);
+                break;
             default:
                 break;
         }
@@ -325,6 +394,40 @@ namespace OpenRCT2
             Play3D(SoundId::blockBrakeClose, location);
             BlockBrakeSetLinkedBrakesClosed(location, *trackElement, false);
         }
+        else if (trackType == TrackElemType::blockBooster)
+        {
+            Play3D(SoundId::blockBrakeClose, location);
+        }
+    }
+
+    static void closeBlock(
+        const Ride& ride, const RideObjectEntry& rideEntry, const CoordsXYZ& location, TrackElement& trackElement)
+    {
+        const auto trackType = trackElement.getTrackType();
+        SetBrakeClosedMultiTile(trackElement, location, true);
+        if (trackTypeIsBlockBrakes(trackType) || trackType == TrackElemType::endStation
+            || trackType == TrackElemType::blockBooster)
+        {
+            if (!rideEntry.Cars[0].flags.has(CarEntryFlag::isPowered))
+            {
+                Play3D(SoundId::blockBrakeRelease, location);
+            }
+        }
+        MapInvalidateElement(location, trackElement.as<TileElement>());
+        blockBrakesOpenPreviousSection(ride, location, trackElement.as<TileElement>());
+        if (trackTypeIsBlockBrakes(trackType))
+        {
+            BlockBrakeSetLinkedBrakesClosed(location, trackElement, true);
+        }
+    }
+
+    static void closeDeferredBlock(
+        const Ride& ride, const RideObjectEntry& rideEntry, const CoordsXYZ& triggerLocation, TrackElement& trigger)
+    {
+        CoordsXYZ location = triggerLocation;
+        TrackElement* trackElement = trackGetPreviousBlock(location, trigger.as<TileElement>());
+        if (trackElement != nullptr)
+            closeBlock(ride, rideEntry, location, *trackElement);
     }
 
     void Vehicle::goKartAttemptLaneSwitch()
@@ -561,6 +664,58 @@ namespace OpenRCT2
         BlockBrakeSpeed = trackSpeed;
     }
 
+    uint8_t Vehicle::getBoosterMode() const
+    {
+        const auto* trackElement = MapGetTrackElementAtOfTypeSeq(TrackLocation, GetTrackType(), 0);
+        return trackElement != nullptr ? trackElement->getBrakeBoosterMode() : 0;
+    }
+
+    bool Vehicle::isStoppingAtBlock() const
+    {
+        const auto* head = TrainHead();
+        return head != nullptr && head->flags.has(VehicleFlag::stoppingAtBlock);
+    }
+
+    /**
+     * Slows the train down, but keeps it moving slowly so that it still reaches the block booster.
+     */
+    void Vehicle::applyBoosterStoppingForce()
+    {
+        const auto currentSpeed = std::abs(_vehicleVelocity);
+        const auto force = currentSpeed < kBlockBoosterHardBrakingSpeed ? 175000 - 3 * currentSpeed / 2 : -800000;
+        acceleration += _vehicleVelocity < 0 ? -force : force;
+    }
+
+    /**
+     * When entering a run of boosters, checks if the train has to stop at a block booster further down that run.
+     */
+    void Vehicle::checkForClosedBlockBooster(
+        TrackElemType previousTrackType, const CoordsXYZ& location, TileElement& firstBooster)
+    {
+        if (trackTypeIsBooster(previousTrackType) || status == Status::movingToEndOfStation
+            || flags.has(VehicleFlag::passedDeferredBlock))
+            return;
+
+        CoordsXYE output = { location, &firstBooster };
+        int32_t outputZ = location.z;
+        uint16_t timeoutCount = 256;
+        do
+        {
+            const auto* trackElement = output.element->asTrack();
+            if (trackElement->getTrackType() == TrackElemType::blockBooster)
+            {
+                const auto* curRide = GetRide();
+                const bool isClosed = curRide != nullptr && curRide->isBlockSectioned() && trackElement->isBrakeClosed();
+                if (isClosed || BlockBoosterFlags{ trackElement->getBrakeBoosterMode() }.has(BlockBoosterFlag::alwaysStop))
+                    flags.set(VehicleFlag::stoppingAtBlock);
+                return;
+            }
+            if (!trackTypeIsBooster(trackElement->getTrackType()))
+                return;
+            timeoutCount--;
+        } while (trackBlockGetNext(&output, &output, &outputZ, nullptr) && timeoutCount);
+    }
+
     /**
      *
      *  rct2: 0x006DB08C
@@ -584,22 +739,26 @@ namespace OpenRCT2
 
         if (trackElement->isBlockStart())
         {
-            if (next_vehicle_on_train.IsNull())
+            if (trackElement->isDeferredBlock())
             {
-                SetBrakeClosedMultiTile(*trackElement, TrackLocation, true);
-                if (trackTypeIsBlockBrakes(trackType) || trackType == TrackElemType::endStation)
-                {
-                    if (!rideEntry.Cars[0].flags.has(CarEntryFlag::isPowered))
-                    {
-                        Play3D(SoundId::blockBrakeRelease, TrackLocation);
-                    }
-                }
-                MapInvalidateElement(TrackLocation, trackElement->as<TileElement>());
-                blockBrakesOpenPreviousSection(curRide, TrackLocation, trackElement->as<TileElement>());
-                if (trackTypeIsBlockBrakes(trackType))
-                {
-                    BlockBrakeSetLinkedBrakesClosed(TrackLocation, *trackElement, true);
-                }
+                if (IsHead())
+                    flags.set(VehicleFlag::passedDeferredBlock);
+            }
+            else if (next_vehicle_on_train.IsNull())
+            {
+                closeBlock(curRide, rideEntry, TrackLocation, *trackElement);
+            }
+        }
+        else if (trackElement->isDeferredBlockTrigger() && next_vehicle_on_train.IsNull())
+        {
+            auto* head = TrainHead();
+            if (head != nullptr)
+            {
+                // If the train rolled backwards over this trigger before, it is still on its way to the trigger it was heading
+                // for.
+                if (head->flags.has(VehicleFlag::passedDeferredBlock))
+                    closeDeferredBlock(curRide, rideEntry, TrackLocation, *trackElement);
+                head->flags.flip(VehicleFlag::passedDeferredBlock);
             }
         }
 
@@ -660,6 +819,11 @@ namespace OpenRCT2
                 {
                     velocity = 0;
                 }
+            }
+
+            if (IsHead() && trackTypeIsBooster(tileElement->asTrack()->getTrackType()))
+            {
+                checkForClosedBlockBooster(trackType, location, *tileElement);
             }
 
             if (PitchAndRollStart(flags.has(VehicleFlag::carIsInverted), tileElement) != pitchAndRollEnd)
@@ -810,7 +974,18 @@ namespace OpenRCT2
             else if (trackTypeIsBooster(trackType))
             {
                 auto boosterSpeed = GetUnifiedBoosterSpeed(curRide.type, brake_speed) << kTrackSpeedShiftAmount;
-                if (boosterSpeed > _vehicleVelocity)
+                // The speed setting contains the delay for block boosters that always stop
+                if (trackType == TrackElemType::blockBooster
+                    && BlockBoosterFlags{ getBoosterMode() }.has(BlockBoosterFlag::alwaysStop))
+                {
+                    boosterSpeed = kBlockBoosterDelayedLeaveSpeed;
+                }
+
+                if (isStoppingAtBlock())
+                {
+                    applyBoosterStoppingForce();
+                }
+                else if (boosterSpeed > _vehicleVelocity)
                 {
                     acceleration = GetRideTypeDescriptor(curRide.type).LegacyBoosterSettings.BoosterAcceleration
                         << kBoosterAccelerationShiftAmount;
@@ -1045,6 +1220,14 @@ namespace OpenRCT2
                 return false;
             }
 
+            // Passing the trigger again must not clear the block in front of the one the train is still in
+            if (next_vehicle_on_train.IsNull() && tileElement->asTrack()->isDeferredBlockTrigger())
+            {
+                auto* head = TrainHead();
+                if (head != nullptr)
+                    head->flags.unset(VehicleFlag::passedDeferredBlock);
+            }
+
             if (getPitchAndRollEnd(curRide, flags.has(VehicleFlag::carIsInverted), trackType, tileElement) != pitchAndRollStart)
             {
                 return false;
@@ -1182,6 +1365,25 @@ namespace OpenRCT2
                 if (-(brakeSpeed << kTrackSpeedShiftAmount) > _vehicleVelocity)
                 {
                     acceleration = _vehicleVelocity * -16;
+                }
+            }
+            else if (trackTypeIsBooster(trackType))
+            {
+                const auto mode = trackType == TrackElemType::blockBooster ? BoosterMode::normal
+                                                                           : static_cast<BoosterMode>(getBoosterMode());
+                if (mode == BoosterMode::brakeInReverse || isStoppingAtBlock())
+                {
+                    applyBoosterStoppingForce();
+                }
+                else if (mode == BoosterMode::bidirectional)
+                {
+                    auto boosterSpeed = GetUnifiedBoosterSpeed(curRide.type, brake_speed) << kTrackSpeedShiftAmount;
+                    if (boosterSpeed > -_vehicleVelocity)
+                    {
+                        acceleration = -(
+                            GetRideTypeDescriptor(curRide.type).LegacyBoosterSettings.BoosterAcceleration
+                            << kBoosterAccelerationShiftAmount);
+                    }
                 }
             }
 

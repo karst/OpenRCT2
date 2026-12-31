@@ -369,6 +369,7 @@ namespace OpenRCT2
         void applyNonstopBlockBrake();
         void applyStopBlockBrake();
         void applyCableLiftBlockBrake(bool brakeClosed);
+        void applyBlockBooster(const Ride& curRide, const TrackElement& trackElement);
         void handleBlockBrake();
         void updateVelocity();
         void UpdateSpinningCar();
@@ -395,6 +396,10 @@ namespace OpenRCT2
         int32_t CalculateRiderBraking() const;
         uint8_t chooseBrakeSpeed() const;
         void populateBrakeSpeed(const CoordsXYZ& vehicleTrackLocation, TrackElement& brake);
+        uint8_t getBoosterMode() const;
+        bool isStoppingAtBlock() const;
+        void applyBoosterStoppingForce();
+        void checkForClosedBlockBooster(TrackElemType previousTrackType, const CoordsXYZ& location, TileElement& firstBooster);
 
         void Loc6DCE02(const Ride& curRide);
         void Loc6DCDE4(const Ride& curRide);

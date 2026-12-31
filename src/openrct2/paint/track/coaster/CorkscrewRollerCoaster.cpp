@@ -20297,6 +20297,7 @@ TrackPaintFunction GetTrackPaintFunctionCorkscrewRC(TrackElemType trackType)
             return CorkscrewRCTrackDiagBlockBrakes;
 
         case TrackElemType::booster:
+        case TrackElemType::blockBooster:
             return CorkscrewRCTrackBooster;
         case TrackElemType::leftTwistDownToUp:
             return CorkscrewRCTrackLeftTwistDownToUp;

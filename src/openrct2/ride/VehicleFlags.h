@@ -40,6 +40,10 @@ namespace OpenRCT2
         moveSingleCar,
         crashed,       // Car displays as smoke plume
         carIsReversed, // Car is displayed running backwards
+        // Train is between a deferred block and its trigger, so the block has not been cleared yet
+        passedDeferredBlock,
+        // Train will stop at the next block booster, even if that block is cleared before it gets there
+        stoppingAtBlock,
     };
     using VehicleFlags = FlagHolder<uint32_t, VehicleFlag>;
 } // namespace OpenRCT2

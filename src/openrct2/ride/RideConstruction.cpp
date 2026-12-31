@@ -281,6 +281,7 @@ namespace OpenRCT2
     CoordsXYZ _previousTrackPiece;
 
     uint8_t _currentBrakeSpeed;
+    uint8_t _currentBrakeMode;
     RideColourScheme _currentColourScheme;
     uint8_t _currentSeatRotationAngle;
 
@@ -678,6 +679,18 @@ namespace OpenRCT2
             if (flags.has(TrackElementSetFlag::brakeBoosterSpeed))
             {
                 trackElement->setBrakeBoosterSpeed(static_cast<uint8_t>(extra_params & 0xFF));
+            }
+            if (flags.has(TrackElementSetFlag::brakeBoosterMode))
+            {
+                trackElement->setBrakeBoosterMode(static_cast<uint8_t>(extra_params & 0xFF));
+            }
+            if (flags.has(TrackElementSetFlag::deferredBlockOn))
+            {
+                trackElement->setIsDeferredBlock(true);
+            }
+            if (flags.has(TrackElementSetFlag::deferredBlockOff))
+            {
+                trackElement->setIsDeferredBlock(false);
             }
         }
         return retCoordsXYZ;

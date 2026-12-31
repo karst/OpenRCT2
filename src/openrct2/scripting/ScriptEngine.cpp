@@ -1746,6 +1746,7 @@ const static EnumMap<GameCommand> ActionNameToType = {
     { "trackplace", GameCommand::placeTrack },
     { "trackremove", GameCommand::removeTrack },
     { "tracksetbrakespeed", GameCommand::setBrakesSpeed },
+    { "tracksetbrakemode", GameCommand::setBrakesMode },
     { "wallplace", GameCommand::placeWall },
     { "wallremove", GameCommand::removeWall },
     { "wallsetcolour", GameCommand::setWallColour },

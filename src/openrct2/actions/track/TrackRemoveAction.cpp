@@ -423,6 +423,7 @@ namespace OpenRCT2::GameActions
                     break;
                 case TrackElemType::blockBrakes:
                 case TrackElemType::diagBlockBrakes:
+                case TrackElemType::blockBooster:
                     ride->numBlockBrakes--;
                     if (ride->numBlockBrakes == 0 && ride->isBlockSectioned())
                     {

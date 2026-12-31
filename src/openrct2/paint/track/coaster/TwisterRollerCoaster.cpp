@@ -20075,6 +20075,7 @@ TrackPaintFunction GetTrackPaintFunctionTwisterRC(TrackElemType trackType)
             return TwisterRCTrackInvertedFlatTo90DegQuarterLoopDown;
 
         case TrackElemType::booster:
+        case TrackElemType::blockBooster:
             return TwisterRCTrackBooster;
         case TrackElemType::leftTwistDownToUp:
             return TwisterRCTrackLeftTwistDownToUp;

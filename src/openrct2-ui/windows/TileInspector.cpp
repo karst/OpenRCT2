@@ -146,6 +146,7 @@ namespace OpenRCT2::Ui::Windows
         WIDX_TRACK_CHECK_CHAIN_LIFT,
         WIDX_TRACK_CHECK_BRAKE_CLOSED,
         WIDX_TRACK_CHECK_IS_INDESTRUCTIBLE,
+        WIDX_TRACK_CHECK_DEFERRED_BLOCK,
 
         // Scenery
         WIDX_SCENERY_SPINNER_HEIGHT = PAGE_WIDGETS,
@@ -343,7 +344,7 @@ namespace OpenRCT2::Ui::Windows
         Widgets::Checkbox(CheckboxGroupOffset(PropertyRowCol({ 12, 0 }, 4, 1), 2, 0), { 12, 12 }, WindowColour::secondary)  // WIDX_PATH_CHECK_EDGE_N
     );
 
-    constexpr int32_t kNumTrackProperties = 5;
+    constexpr int32_t kNumTrackProperties = 6;
     constexpr int32_t kNumTrackDetails = 7;
     constexpr int32_t kTrackPropertiesHeight = 20 + kNumTrackProperties * 21;
     constexpr int32_t kTrackDetailsHeight = 20 + kNumTrackDetails * 11;
@@ -353,7 +354,8 @@ namespace OpenRCT2::Ui::Windows
         makeHoldableSpinnerWidgets(PropertyRowCol({ 12, 0 }, 1, 1), kPropertySpinnerSize, WidgetType::spinner, WindowColour::secondary), // WIDX_TRACK_SPINNER_HEIGHT{,_INCREASE,_DECREASE}
         Widgets::Checkbox(PropertyRowCol({ 12, 0}, 2, 0),          kPropertyFullWidth, WindowColour::secondary, STR_TILE_INSPECTOR_TRACK_CHAIN_LIFT), // WIDX_TRACK_CHECK_CHAIN_LIFT
         Widgets::Checkbox(PropertyRowCol({ 12, 0}, 3, 0),          kPropertyFullWidth, WindowColour::secondary, STR_TILE_INSPECTOR_TRACK_BRAKE_CLOSED), // WIDX_TRACK_CHECK_BRAKE_CLOSED
-        Widgets::Checkbox(PropertyRowCol({ 12, 0}, 4, 0),          kPropertyFullWidth, WindowColour::secondary, STR_TILE_INSPECTOR_TRACK_IS_INDESTRUCTIBLE) // WIDX_TRACK_CHECK_IS_INDESTRUCTIBLE
+        Widgets::Checkbox(PropertyRowCol({ 12, 0}, 4, 0),          kPropertyFullWidth, WindowColour::secondary, STR_TILE_INSPECTOR_TRACK_IS_INDESTRUCTIBLE), // WIDX_TRACK_CHECK_IS_INDESTRUCTIBLE
+        Widgets::Checkbox(PropertyRowCol({ 12, 0}, 5, 0),          kPropertyFullWidth, WindowColour::secondary, STR_TILE_INSPECTOR_TRACK_DEFERRED_BLOCK) // WIDX_TRACK_CHECK_DEFERRED_BLOCK
     );
 
     constexpr int32_t kNumSceneryProperties = 4; // The checkbox groups both count for 2 rows
@@ -672,6 +674,11 @@ namespace OpenRCT2::Ui::Windows
                         case WIDX_TRACK_CHECK_IS_INDESTRUCTIBLE:
                             TrackSetIndestructible(
                                 windowTileInspectorSelectedIndex, !tileElement->asTrack()->isIndestructible());
+                            break;
+
+                        case WIDX_TRACK_CHECK_DEFERRED_BLOCK:
+                            TrackSetIsDeferredBlock(
+                                windowTileInspectorSelectedIndex, !isWidgetPressed(WIDX_TRACK_CHECK_DEFERRED_BLOCK));
                             break;
                     } // switch widget index
                     break;
@@ -2035,6 +2042,13 @@ namespace OpenRCT2::Ui::Windows
             GameActions::Execute(&modifyTile, getGameState());
         }
 
+        void TrackSetIsDeferredBlock(int32_t elementIndex, bool isDeferred)
+        {
+            auto modifyTile = GameActions::TileModifyAction(
+                _toolMap, GameActions::TileModifyType::trackSetIsDeferredBlock, elementIndex, isDeferred);
+            GameActions::Execute(&modifyTile, getGameState());
+        }
+
         void QuarterTileSet(int32_t elementIndex, const int32_t quarterIndex)
         {
             // quarterIndex is widget index relative to WIDX_SCENERY_CHECK_QUARTER_N, so a value from 0-3
@@ -2271,6 +2285,7 @@ namespace OpenRCT2::Ui::Windows
                     widgets[WIDX_TRACK_CHECK_CHAIN_LIFT].moveTo(PropertyRowCol(propertiesAnchor, 2, 0));
                     widgets[WIDX_TRACK_CHECK_BRAKE_CLOSED].moveTo(PropertyRowCol(propertiesAnchor, 3, 0));
                     widgets[WIDX_TRACK_CHECK_IS_INDESTRUCTIBLE].moveTo(PropertyRowCol(propertiesAnchor, 4, 0));
+                    widgets[WIDX_TRACK_CHECK_DEFERRED_BLOCK].moveTo(PropertyRowCol(propertiesAnchor, 5, 0));
 
                     setCheckboxValue(WIDX_TRACK_CHECK_APPLY_TO_ALL, _applyToAll);
                     setCheckboxValue(WIDX_TRACK_CHECK_CHAIN_LIFT, tileElement->asTrack()->hasChain());
@@ -2279,6 +2294,9 @@ namespace OpenRCT2::Ui::Windows
                         ? STR_TILE_INSPECTOR_TRACK_BLOCK_BRAKE
                         : STR_TILE_INSPECTOR_TRACK_BRAKE_CLOSED;
                     setCheckboxValue(WIDX_TRACK_CHECK_IS_INDESTRUCTIBLE, tileElement->asTrack()->isIndestructible());
+                    setCheckboxValue(
+                        WIDX_TRACK_CHECK_DEFERRED_BLOCK,
+                        tileElement->asTrack()->isDeferredBlock() || tileElement->asTrack()->isDeferredBlockTrigger());
                     break;
 
                 case TileElementType::smallScenery:

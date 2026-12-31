@@ -1720,6 +1720,9 @@ void Vehicle::UpdateArriving()
     }
 
     flags.unset(VehicleFlag::reverseInclineCompletedLap);
+    // Trains on a shuttle can return before they have passed the trigger
+    if (velocity < 0 && !curRide->isBlockSectioned())
+        flags.unset(VehicleFlag::passedDeferredBlock);
     velocity = 0;
     acceleration = 0;
     SetState(Status::unloadingPassengers);

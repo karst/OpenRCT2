@@ -15045,6 +15045,7 @@ namespace OpenRCT2::HybridRC
             case TrackElemType::poweredLift:
                 return TrackpoweredLift;
             case TrackElemType::booster:
+            case TrackElemType::blockBooster:
                 return Trackbooster;
             case TrackElemType::down25Brakes:
                 return Track25DegDownBrakes;

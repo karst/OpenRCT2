@@ -57,6 +57,9 @@ namespace OpenRCT2
         seatRotation,
         brakeClosed,
         brakeBoosterSpeed,
+        brakeBoosterMode,
+        deferredBlockOn,
+        deferredBlockOff,
     };
     using TrackElementSetFlags = FlagHolder<uint16_t, TrackElementSetFlag>;
 
@@ -121,6 +124,7 @@ namespace OpenRCT2
     extern CoordsXYZ _previousTrackPiece;
 
     extern uint8_t _currentBrakeSpeed;
+    extern uint8_t _currentBrakeMode;
     extern RideColourScheme _currentColourScheme;
     extern uint8_t _currentSeatRotationAngle;
 

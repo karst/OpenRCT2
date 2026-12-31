@@ -1337,6 +1337,13 @@ namespace OpenRCT2
                                     if (trackType == TrackElemType::blockBrakes)
                                         trackElement->setBrakeBoosterSpeed(kRCT2DefaultBlockBrakeSpeed);
                                 }
+                                // Speeds of 128 and higher used the bits that now contain the booster mode.
+                                if (targetVersion < kBlockBoosterVersion && trackTypeHasSpeedSetting(trackType)
+                                    && trackElement->getBrakeBoosterMode() != 0)
+                                {
+                                    trackElement->setBrakeBoosterMode(0);
+                                    trackElement->setBrakeBoosterSpeed(kBrakeBoosterSpeedMask << 1);
+                                }
                                 break;
                             }
                             case TileElementType::smallScenery:

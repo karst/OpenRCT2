@@ -116,7 +116,7 @@ namespace OpenRCT2::GameActions
                 Status::invalidParameters, STR_RIDE_CONSTRUCTION_CANT_CONSTRUCT_THIS_HERE, STR_ERR_VALUE_OUT_OF_RANGE);
         }
 
-        if (_brakeSpeed > kMaximumTrackSpeed)
+        if ((_brakeSpeed & kBrakeBoosterSpeedMask) > kMaximumTrackSpeed)
         {
             LOG_WARNING("Invalid speed for track placement, speed = %d", _brakeSpeed);
             return Result(Status::invalidParameters, STR_RIDE_CONSTRUCTION_CANT_CONSTRUCT_THIS_HERE, STR_SPEED_TOO_HIGH);
@@ -600,7 +600,11 @@ namespace OpenRCT2::GameActions
             }
             if (trackTypeHasSpeedSetting(_trackType))
             {
-                trackElement->setBrakeBoosterSpeed(_brakeSpeed);
+                trackElement->setBrakeBoosterSpeed(_brakeSpeed & kBrakeBoosterSpeedMask);
+                if (trackTypeIsBooster(_trackType))
+                {
+                    trackElement->setBrakeBoosterMode((_brakeSpeed >> kBrakeBoosterModeShift) & kBrakeBoosterMaxMode);
+                }
             }
 
             if (rtd.flags.has(RtdFlag::hasLandscapeDoors))
@@ -690,6 +694,7 @@ namespace OpenRCT2::GameActions
                     break;
                 case TrackElemType::diagBlockBrakes:
                 case TrackElemType::blockBrakes:
+                case TrackElemType::blockBooster:
                 {
                     ride->numBlockBrakes++;
 

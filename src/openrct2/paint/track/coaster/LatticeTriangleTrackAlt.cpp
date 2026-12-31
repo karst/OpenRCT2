@@ -264,6 +264,7 @@ TrackPaintFunction GetTrackPaintFunctionLatticeTriangleTrackAlt(TrackElemType tr
         case TrackElemType::blockBrakes:
             return LatticeTriangleTrackAltBlockBrakes;
         case TrackElemType::booster:
+        case TrackElemType::blockBooster:
             return LatticeTriangleTrackAltBooster;
         case TrackElemType::poweredLift:
             return LatticeTriangleTrackAltPoweredLift;

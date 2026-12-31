@@ -93,6 +93,7 @@
 #include "track/TrackDesignAction.h"
 #include "track/TrackPlaceAction.h"
 #include "track/TrackRemoveAction.h"
+#include "track/TrackSetBrakeModeAction.h"
 #include "track/TrackSetBrakeSpeedAction.h"
 
 #include <array>
@@ -200,6 +201,7 @@ namespace OpenRCT2::GameActions
         REGISTER_ACTION(TrackPlaceAction);
         REGISTER_ACTION(TrackRemoveAction);
         REGISTER_ACTION(TrackSetBrakeSpeedAction);
+        REGISTER_ACTION(TrackSetBrakeModeAction);
         REGISTER_ACTION(ClearAction);
         REGISTER_ACTION(PauseToggleAction);
         REGISTER_ACTION(LoadOrQuitAction);

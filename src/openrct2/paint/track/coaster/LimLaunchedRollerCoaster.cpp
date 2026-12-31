@@ -5994,6 +5994,7 @@ TrackPaintFunction GetTrackPaintFunctionLimLaunchedRC(TrackElemType trackType)
         case TrackElemType::rightLargeZeroGRollDown:
             return LimLaunchedRCTrackRightLargeZeroGRollDown;
         case TrackElemType::booster:
+        case TrackElemType::blockBooster:
             return LimLaunchedRCTrackBooster;
         case TrackElemType::leftQuarterHelixLargeUp:
             return trackPaintGeneric<kTPFC1Sprite1TunnelMetalSupportsA, kTrackPaintTrackArgs, kLeftQuarterHelixArgs>;

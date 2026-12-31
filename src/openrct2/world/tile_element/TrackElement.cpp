@@ -37,6 +37,7 @@ namespace OpenRCT2
             case TrackElemType::cableLiftHill:
             case TrackElemType::blockBrakes:
             case TrackElemType::diagBlockBrakes:
+            case TrackElemType::blockBooster:
                 return true;
             case TrackElemType::up25ToFlat:
             case TrackElemType::up60ToFlat:
@@ -238,12 +239,39 @@ namespace OpenRCT2
 
     uint8_t TrackElement::getBrakeBoosterSpeed() const
     {
-        return uRide.brakeBoosterSpeed << 1;
+        return (uRide.brakeBoosterSpeed & kBrakeBoosterSpeedMask) << 1;
     }
 
     void TrackElement::setBrakeBoosterSpeed(uint8_t speed)
     {
-        uRide.brakeBoosterSpeed = (speed >> 1);
+        uRide.brakeBoosterSpeed &= ~kBrakeBoosterSpeedMask;
+        uRide.brakeBoosterSpeed |= std::min<uint8_t>(speed >> 1, kBrakeBoosterSpeedMask);
+    }
+
+    uint8_t TrackElement::getBrakeBoosterMode() const
+    {
+        return uRide.brakeBoosterSpeed >> kBrakeBoosterModeShift;
+    }
+
+    void TrackElement::setBrakeBoosterMode(uint8_t mode)
+    {
+        uRide.brakeBoosterSpeed &= kBrakeBoosterSpeedMask;
+        uRide.brakeBoosterSpeed |= mode << kBrakeBoosterModeShift;
+    }
+
+    bool TrackElement::isDeferredBlock() const
+    {
+        return isBlockStart() && flags2.has(TrackTileElementFlag::deferredBlock);
+    }
+
+    bool TrackElement::isDeferredBlockTrigger() const
+    {
+        return !isBlockStart() && flags2.has(TrackTileElementFlag::deferredBlock);
+    }
+
+    void TrackElement::setIsDeferredBlock(bool isDeferred)
+    {
+        flags2.set(TrackTileElementFlag::deferredBlock, isDeferred);
     }
 
     bool TrackElement::hasGreenLight() const

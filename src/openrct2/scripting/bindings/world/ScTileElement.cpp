@@ -1166,6 +1166,59 @@ namespace OpenRCT2::Scripting
         return JS_UNDEFINED;
     }
 
+    JSValue ScTileElement::brakeBoosterMode_get(JSContext* ctx, JSValue thisValue)
+    {
+        auto data = gScTileElement.GetOpaque<OpaqueTileElementData*>(thisValue);
+        auto* el = data->element->asTrack();
+        if (el == nullptr)
+        {
+            auto& scriptEngine = GetContext()->GetScriptEngine();
+            scriptEngine.LogPluginInfo("Cannot read 'brakeBoosterMode' property, tile element is not a TrackElement.");
+            return JS_NULL;
+        }
+
+        if (!trackTypeIsBooster(el->getTrackType()))
+        {
+            auto& scriptEngine = GetContext()->GetScriptEngine();
+            scriptEngine.LogPluginInfo("Cannot read 'brakeBoosterMode' property, track element has no booster mode.");
+            return JS_NULL;
+        }
+
+        return JS_NewUint32(ctx, el->getBrakeBoosterMode());
+    }
+    JSValue ScTileElement::brakeBoosterMode_set(JSContext* ctx, JSValue thisValue, JSValue jsValue)
+    {
+        JS_THROW_IF_GAME_STATE_NOT_MUTABLE();
+
+        if (!JS_IsNumber(jsValue))
+        {
+            auto& scriptEngine = GetContext()->GetScriptEngine();
+            scriptEngine.LogPluginInfo("'brakeBoosterMode' must be a number.");
+            return JS_UNDEFINED;
+        }
+
+        auto data = gScTileElement.GetOpaque<OpaqueTileElementData*>(thisValue);
+        auto* el = data->element->asTrack();
+        if (el == nullptr)
+        {
+            auto& scriptEngine = GetContext()->GetScriptEngine();
+            scriptEngine.LogPluginInfo("Cannot set 'brakeBoosterMode' property, tile element is not a TrackElement.");
+            return JS_UNDEFINED;
+        }
+
+        if (!trackTypeIsBooster(el->getTrackType()))
+        {
+            auto& scriptEngine = GetContext()->GetScriptEngine();
+            scriptEngine.LogPluginInfo("Cannot set 'brakeBoosterMode' property, track element has no booster mode.");
+            return JS_UNDEFINED;
+        }
+
+        JS_UNPACK_UINT32(value, ctx, jsValue);
+        el->setBrakeBoosterMode(std::min<uint32_t>(value, kBrakeBoosterMaxMode));
+        Invalidate(data);
+        return JS_UNDEFINED;
+    }
+
     JSValue ScTileElement::isInverted_get(JSContext* ctx, JSValue thisValue)
     {
         auto data = gScTileElement.GetOpaque<OpaqueTileElementData*>(thisValue);
@@ -2523,6 +2576,7 @@ namespace OpenRCT2::Scripting
             JS_CGETSET_DEF("colourScheme", ScTileElement::colourScheme_get, ScTileElement::colourScheme_set),
             JS_CGETSET_DEF("seatRotation", ScTileElement::seatRotation_get, ScTileElement::seatRotation_set),
             JS_CGETSET_DEF("brakeBoosterSpeed", ScTileElement::brakeBoosterSpeed_get, ScTileElement::brakeBoosterSpeed_set),
+            JS_CGETSET_DEF("brakeBoosterMode", ScTileElement::brakeBoosterMode_get, ScTileElement::brakeBoosterMode_set),
             JS_CGETSET_DEF("hasChainLift", ScTileElement::hasChainLift_get, ScTileElement::hasChainLift_set),
             JS_CGETSET_DEF("isInverted", ScTileElement::isInverted_get, ScTileElement::isInverted_set),
             JS_CGETSET_DEF("hasCableLift", ScTileElement::hasCableLift_get, ScTileElement::hasCableLift_set),

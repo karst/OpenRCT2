@@ -9127,6 +9127,7 @@ TrackPaintFunction GetTrackPaintFunctionMiniRC(TrackElemType trackType)
         case TrackElemType::rightCurvedLiftHill:
             return MiniRCTrackRightCurvedLiftHill;
         case TrackElemType::booster:
+        case TrackElemType::blockBooster:
             return MiniRCTrackBooster;
         case TrackElemType::leftQuarterHelixLargeUp:
             return trackPaintGeneric<kTPFC1Sprite1TunnelMetalSupportsA, kTrackPaintTrackArgs, kLeftQuarterHelixArgs>;

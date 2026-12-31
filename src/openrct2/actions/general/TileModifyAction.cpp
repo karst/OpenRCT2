@@ -238,6 +238,13 @@ namespace OpenRCT2::GameActions
                 res = TileInspector::WallSetAnimationIsBackwards(_loc, elementIndex, broken, isExecuting);
                 break;
             }
+            case TileModifyType::trackSetIsDeferredBlock:
+            {
+                const auto elementIndex = _value1;
+                const bool isDeferred = _value2;
+                res = TileInspector::TrackSetIsDeferredBlock(_loc, elementIndex, isDeferred, isExecuting);
+                break;
+            }
             default:
                 LOG_ERROR("Invalid tile modification type %u", _setting);
                 return Result(Status::invalidParameters, STR_ERR_INVALID_PARAMETER, STR_ERR_VALUE_OUT_OF_RANGE);

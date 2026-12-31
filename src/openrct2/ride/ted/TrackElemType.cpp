@@ -125,6 +125,7 @@ namespace OpenRCT2
         {
             case TrackElemType::booster:
             case TrackElemType::diagBooster:
+            case TrackElemType::blockBooster:
                 return true;
             default:
                 return false;

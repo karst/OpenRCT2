@@ -19513,6 +19513,7 @@ TrackPaintFunction GetTrackPaintFunctionLatticeTriangleTrack(TrackElemType track
         case TrackElemType::rightBankedDown25ToFlat:
             return LatticeTriangleTrackRightBanked25DegDownToFlat;
         case TrackElemType::booster:
+        case TrackElemType::blockBooster:
             return LatticeTriangleTrackBooster;
         case TrackElemType::poweredLift:
             return LatticeTriangleTrackPoweredLift;

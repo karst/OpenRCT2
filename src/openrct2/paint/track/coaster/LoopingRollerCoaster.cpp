@@ -10411,6 +10411,7 @@ TrackPaintFunction GetTrackPaintFunctionLoopingRC(TrackElemType trackType)
             return LoopingRCTrackRightBanked25DegDownToFlat;
 
         case TrackElemType::booster:
+        case TrackElemType::blockBooster:
             return LoopingRCTrackBooster;
 
         case TrackElemType::diagBrakes:

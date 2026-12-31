@@ -41,6 +41,7 @@ namespace OpenRCT2::GameActions
         scenerySetQuarterCollision,
         bannerToggleBlockingEdge,
         wallSetAnimationIsBackwards,
+        trackSetIsDeferredBlock,
         count,
     };
 

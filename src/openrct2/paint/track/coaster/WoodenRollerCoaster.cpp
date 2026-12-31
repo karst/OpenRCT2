@@ -13594,6 +13594,7 @@ TrackPaintFunction GetTrackPaintFunctionWoodenAndClassicWoodenRC(TrackElemType t
         case TrackElemType::rightBankedDown25ToFlat:
             return WoodenRCTrackRightBanked25DegDownToFlat<isClassic>;
         case TrackElemType::booster:
+        case TrackElemType::blockBooster:
             return WoodenRCTrackBooster<isClassic>;
         case TrackElemType::diagBrakes:
             return WoodenRCTrackDiagBrakes<isClassic>;

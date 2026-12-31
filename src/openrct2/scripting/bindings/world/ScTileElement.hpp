@@ -97,6 +97,8 @@ namespace OpenRCT2::Scripting
 
         static JSValue brakeBoosterSpeed_get(JSContext* ctx, JSValue thisValue);
         static JSValue brakeBoosterSpeed_set(JSContext* ctx, JSValue thisValue, JSValue jsValue);
+        static JSValue brakeBoosterMode_get(JSContext* ctx, JSValue thisValue);
+        static JSValue brakeBoosterMode_set(JSContext* ctx, JSValue thisValue, JSValue jsValue);
 
         static JSValue isInverted_get(JSContext* ctx, JSValue thisValue);
         static JSValue isInverted_set(JSContext* ctx, JSValue thisValue, JSValue jsValue);

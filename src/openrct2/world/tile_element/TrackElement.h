@@ -30,8 +30,30 @@ namespace OpenRCT2
         hasGreenLight,
         brakeClosed,
         isIndestructible,
+        // On a block start: the block is only cleared once the train has passed the trigger in the next block.
+        // On any other piece: this piece is that trigger.
+        deferredBlock,
     };
     using TrackTileElementFlags = FlagHolder<uint8_t, TrackTileElementFlag>;
+
+    enum class BoosterMode : uint8_t
+    {
+        normal,
+        brakeInReverse,
+        bidirectional,
+        count,
+    };
+
+    enum class BlockBoosterFlag : uint8_t
+    {
+        alwaysStop,
+        leaveInReverse,
+    };
+    using BlockBoosterFlags = FlagHolder<uint8_t, BlockBoosterFlag>;
+
+    constexpr uint8_t kBrakeBoosterSpeedMask = 0b00111111;
+    constexpr uint8_t kBrakeBoosterModeShift = 6;
+    constexpr uint8_t kBrakeBoosterMaxMode = 3;
 
     constexpr uint8_t kTrackElementColourSchemeMask = 0b00000011;
     // Not colour related, but shares the field.
@@ -66,7 +88,7 @@ namespace OpenRCT2
                     // - Bits 1 and 2 are set when a vehicle triggers the on-ride photo and act like a countdown from 3.
                     // - If any of the bits 1-4 are set, the game counts it as a photo being taken.
                     uint8_t onridePhotoBits;
-                    // Contains the brake/booster speed, divided by 2.
+                    // Bits 0-5 contain the brake/booster speed, divided by 2. Bits 6-7 contain the booster mode.
                     uint8_t brakeBoosterSpeed;
                 };
                 StationIndex stationIndex;
@@ -116,6 +138,14 @@ namespace OpenRCT2
 
         uint8_t getBrakeBoosterSpeed() const;
         void setBrakeBoosterSpeed(uint8_t speed);
+
+        // Holds a BoosterMode for boosters and BlockBoosterFlags for block boosters.
+        uint8_t getBrakeBoosterMode() const;
+        void setBrakeBoosterMode(uint8_t mode);
+
+        bool isDeferredBlock() const;
+        bool isDeferredBlockTrigger() const;
+        void setIsDeferredBlock(bool isDeferred);
 
         bool hasGreenLight() const;
         void setHasGreenLight(bool on);

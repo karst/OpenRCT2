@@ -169,6 +169,7 @@
     <ClInclude Include="actions\track\TrackDesignAction.h" />
     <ClInclude Include="actions\track\TrackPlaceAction.h" />
     <ClInclude Include="actions\track\TrackRemoveAction.h" />
+    <ClInclude Include="actions\track\TrackSetBrakeModeAction.h" />
     <ClInclude Include="actions\track\TrackSetBrakeSpeedAction.h" />
     <ClInclude Include="AssetPack.h" />
     <ClInclude Include="AssetPackManager.h" />
@@ -845,6 +846,7 @@
     <ClCompile Include="actions\track\TrackDesignAction.cpp" />
     <ClCompile Include="actions\track\TrackPlaceAction.cpp" />
     <ClCompile Include="actions\track\TrackRemoveAction.cpp" />
+    <ClCompile Include="actions\track\TrackSetBrakeModeAction.cpp" />
     <ClCompile Include="actions\track\TrackSetBrakeSpeedAction.cpp" />
     <ClCompile Include="AssetPack.cpp" />
     <ClCompile Include="AssetPackManager.cpp" />

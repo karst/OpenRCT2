@@ -30,6 +30,7 @@
 #include <openrct2/actions/ride/RideSetStatusAction.h>
 #include <openrct2/actions/track/TrackPlaceAction.h>
 #include <openrct2/actions/track/TrackRemoveAction.h>
+#include <openrct2/actions/track/TrackSetBrakeModeAction.h>
 #include <openrct2/actions/track/TrackSetBrakeSpeedAction.h>
 #include <openrct2/audio/Audio.h>
 #include <openrct2/config/Config.h>
@@ -147,6 +148,8 @@ namespace OpenRCT2::Ui::Windows
         WIDX_SPEED_SETTING_SPINNER,
         WIDX_SPEED_SETTING_SPINNER_UP,
         WIDX_SPEED_SETTING_SPINNER_DOWN,
+        WIDX_BOOSTER_MODE_REVERSE,
+        WIDX_BOOSTER_MODE_BRAKE,
     };
 
     VALIDATE_GLOBAL_WIDX(WC_RIDE_CONSTRUCTION, WIDX_CONSTRUCT);
@@ -195,7 +198,9 @@ namespace OpenRCT2::Ui::Windows
         makeSpinnerWidgets({123, 136}, {              58,  14}, WidgetType::spinner,  WindowColour::secondary, 0,                                                STR_RIDE_CONSTRUCTION_SELECT_SEAT_ROTATION_ANGLE_TIP),
         makeWidget        ({161, 338}, {              24,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_G2_SIMULATE),                         STR_SIMULATE_RIDE_TIP                               ),
         makeWidget        ({  3, 120}, {     kGroupWidth,  41}, WidgetType::groupbox, WindowColour::primary,   STR_RIDE_CONSTRUCTION_BRAKE_SPEED                                                                     ),
-        makeSpinnerWidgets({ 12, 136}, {              85,  14}, WidgetType::spinner,  WindowColour::secondary, kStringIdEmpty,                                   STR_RIDE_CONSTRUCTION_BRAKE_SPEED_LIMIT_TIP         )
+        makeSpinnerWidgets({ 12, 136}, {              85,  14}, WidgetType::spinner,  WindowColour::secondary, kStringIdEmpty,                                   STR_RIDE_CONSTRUCTION_BRAKE_SPEED_LIMIT_TIP         ),
+        makeWidget        ({130, 132}, {              24,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_G2_BOOSTER_BIDIRECTIONAL),            STR_RIDE_CONSTRUCTION_BOOSTER_BIDIRECTIONAL_TIP     ),
+        makeWidget        ({156, 132}, {              24,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_G2_BLOCK_STOP),                       STR_RIDE_CONSTRUCTION_BOOSTER_BRAKE_IN_REVERSE_TIP  )
     );
     // clang-format on
 
@@ -271,6 +276,7 @@ namespace OpenRCT2::Ui::Windows
 
             _currentTrackPrice = kMoney64Undefined;
             _currentBrakeSpeed = 8;
+            _currentBrakeMode = 0;
             _currentColourScheme = RideColourScheme::main;
             _currentSeatRotationAngle = 4;
 
@@ -1560,6 +1566,12 @@ namespace OpenRCT2::Ui::Windows
                         }
                     }
                     break;
+                case WIDX_BOOSTER_MODE_REVERSE:
+                    ToggleBoosterMode(BlockBoosterFlag::leaveInReverse, BoosterMode::bidirectional);
+                    break;
+                case WIDX_BOOSTER_MODE_BRAKE:
+                    ToggleBoosterMode(BlockBoosterFlag::alwaysStop, BoosterMode::brakeInReverse);
+                    break;
             }
         }
 
@@ -1592,6 +1604,9 @@ namespace OpenRCT2::Ui::Windows
                 default:
                     break;
             }
+            // The modes of boosters and block boosters have different meanings
+            if (_currentlySelectedTrack != trackPiece)
+                _currentBrakeMode = 0;
             _currentlySelectedTrack = trackPiece;
             WindowRideConstructionUpdateActiveElements();
         }
@@ -1653,7 +1668,9 @@ namespace OpenRCT2::Ui::Windows
                 {
                     brakeSpeed2 = GetUnifiedBoosterSpeed(currentRide->type, brakeSpeed2);
                 }
-                _brakeSpeedText = FormatStringID(STR_VELOCITY, brakeSpeed2);
+                _brakeSpeedText = IsBlockBoosterDelayShown()
+                    ? FormatStringID(STR_RIDE_CONSTRUCTION_BLOCK_BOOSTER_DELAY_VALUE, static_cast<uint16_t>(_currentBrakeSpeed))
+                    : FormatStringID(STR_VELOCITY, brakeSpeed2);
                 widgets[WIDX_SPEED_SETTING_SPINNER].setString(_brakeSpeedText.c_str());
             }
 
@@ -1938,6 +1955,8 @@ namespace OpenRCT2::Ui::Windows
             widgets[WIDX_SPEED_SETTING_SPINNER].setHidden();
             widgets[WIDX_SPEED_SETTING_SPINNER_UP].setHidden();
             widgets[WIDX_SPEED_SETTING_SPINNER_DOWN].setHidden();
+            widgets[WIDX_BOOSTER_MODE_REVERSE].setHidden();
+            widgets[WIDX_BOOSTER_MODE_BRAKE].setHidden();
 
             const bool trackHasSpeedSetting = trackTypeHasSpeedSetting(_selectedTrackType)
                 || trackTypeHasSpeedSetting(_currentlySelectedTrack.trackType);
@@ -1984,6 +2003,30 @@ namespace OpenRCT2::Ui::Windows
                     widgets[WIDX_SPEED_SETTING_SPINNER].tooltip = STR_RIDE_CONSTRUCTION_BOOSTER_SPEED_LIMIT_TIP;
                     widgets[WIDX_SPEED_SETTING_SPINNER_UP].tooltip = STR_RIDE_CONSTRUCTION_BOOSTER_SPEED_LIMIT_TIP;
                     widgets[WIDX_SPEED_SETTING_SPINNER_DOWN].tooltip = STR_RIDE_CONSTRUCTION_BOOSTER_SPEED_LIMIT_TIP;
+                    if (IsBlockBoosterDelayShown())
+                    {
+                        widgets[WIDX_SPEED_GROUPBOX].text = STR_RIDE_CONSTRUCTION_BLOCK_BOOSTER_DELAY;
+                        widgets[WIDX_SPEED_SETTING_SPINNER].tooltip = kStringIdNone;
+                        widgets[WIDX_SPEED_SETTING_SPINNER_UP].tooltip = kStringIdNone;
+                        widgets[WIDX_SPEED_SETTING_SPINNER_DOWN].tooltip = kStringIdNone;
+                    }
+
+                    auto& reverseButton = widgets[WIDX_BOOSTER_MODE_REVERSE];
+                    auto& brakeButton = widgets[WIDX_BOOSTER_MODE_BRAKE];
+                    reverseButton.setVisible();
+                    brakeButton.setVisible();
+                    if (IsBlockBoosterSelected())
+                    {
+                        reverseButton.image = ImageId(SPR_G2_BLOCK_REVERSE);
+                        reverseButton.tooltip = STR_RIDE_CONSTRUCTION_BLOCK_BOOSTER_REVERSE_TIP;
+                        brakeButton.tooltip = STR_RIDE_CONSTRUCTION_BLOCK_BOOSTER_ALWAYS_STOP_TIP;
+                    }
+                    else
+                    {
+                        reverseButton.image = ImageId(SPR_G2_BOOSTER_BIDIRECTIONAL);
+                        reverseButton.tooltip = STR_RIDE_CONSTRUCTION_BOOSTER_BIDIRECTIONAL_TIP;
+                        brakeButton.tooltip = STR_RIDE_CONSTRUCTION_BOOSTER_BRAKE_IN_REVERSE_TIP;
+                    }
                 }
             }
 
@@ -2039,6 +2082,19 @@ namespace OpenRCT2::Ui::Windows
             {
                 if (widgets[preservedIndex].flags.has(WidgetFlag::isPressed))
                     newPressedWidgets |= (1uLL << preservedIndex);
+            }
+
+            if (boosterTrackSelected)
+            {
+                const auto blockBoosterFlags = BlockBoosterFlags{ _currentBrakeMode };
+                const auto boosterMode = static_cast<BoosterMode>(_currentBrakeMode);
+                const bool isBlockBooster = IsBlockBoosterSelected();
+                if (isBlockBooster ? blockBoosterFlags.has(BlockBoosterFlag::leaveInReverse)
+                                   : boosterMode == BoosterMode::bidirectional)
+                    newPressedWidgets |= (1uLL << WIDX_BOOSTER_MODE_REVERSE);
+                if (isBlockBooster ? blockBoosterFlags.has(BlockBoosterFlag::alwaysStop)
+                                   : boosterMode == BoosterMode::brakeInReverse)
+                    newPressedWidgets |= (1uLL << WIDX_BOOSTER_MODE_BRAKE);
             }
 
             widgets[WIDX_CONSTRUCT].setHidden();
@@ -2547,6 +2603,65 @@ namespace OpenRCT2::Ui::Windows
                 return;
             }
             WindowRideConstructionUpdateActiveElements();
+        }
+
+        void SetBrakeMode(uint8_t brakeMode)
+        {
+            TileElement* tileElement;
+
+            if (GetTrackElementOriginAndApplyChanges(
+                    { _currentTrackBegin, static_cast<Direction>(_currentTrackPieceDirection & 3) }, _currentTrackPieceType, 0,
+                    &tileElement, {})
+                != std::nullopt)
+            {
+                auto trackSetBrakeMode = GameActions::TrackSetBrakeModeAction(
+                    _currentTrackBegin, tileElement->asTrack()->getTrackType(), brakeMode);
+                trackSetBrakeMode.SetCallback([](const GameActions::GameAction* ga, const GameActions::Result* result) {
+                    WindowRideConstructionUpdateActiveElements();
+                });
+                GameActions::Execute(&trackSetBrakeMode, getGameState());
+                return;
+            }
+            WindowRideConstructionUpdateActiveElements();
+        }
+
+        bool IsBlockBoosterSelected() const
+        {
+            if (_selectedTrackType != TrackElemType::none)
+                return _selectedTrackType == TrackElemType::blockBooster;
+            return _currentlySelectedTrack == TrackElemType::blockBooster;
+        }
+
+        bool IsBlockBoosterDelayShown() const
+        {
+            return IsBlockBoosterSelected() && BlockBoosterFlags{ _currentBrakeMode }.has(BlockBoosterFlag::alwaysStop);
+        }
+
+        void ToggleBoosterMode(BlockBoosterFlag blockBoosterFlag, BoosterMode boosterMode)
+        {
+            RideConstructionInvalidateCurrentTrack();
+
+            uint8_t newMode = 0;
+            if (IsBlockBoosterSelected())
+            {
+                auto blockBoosterFlags = BlockBoosterFlags{ _currentBrakeMode };
+                blockBoosterFlags.flip(blockBoosterFlag);
+                newMode = blockBoosterFlags.holder;
+            }
+            else if (_currentBrakeMode != EnumValue(boosterMode))
+            {
+                newMode = EnumValue(boosterMode);
+            }
+
+            if (_rideConstructionState == RideConstructionState::selected)
+            {
+                SetBrakeMode(newMode);
+            }
+            else
+            {
+                _currentBrakeMode = newMode;
+                WindowRideConstructionUpdateActiveElements();
+            }
         }
 
         void ShowSpecialTrackDropdown(Widget& widget)
@@ -3160,7 +3275,10 @@ namespace OpenRCT2::Ui::Windows
             {
                 _selectedTrackType = tileElement->asTrack()->getTrackType();
                 if (trackTypeHasSpeedSetting(tileElement->asTrack()->getTrackType()))
+                {
                     _currentBrakeSpeed = tileElement->asTrack()->getBrakeBoosterSpeed();
+                    _currentBrakeMode = tileElement->asTrack()->getBrakeBoosterMode();
+                }
                 _currentColourScheme = static_cast<RideColourScheme>(tileElement->asTrack()->getColourScheme());
                 _currentSeatRotationAngle = tileElement->asTrack()->getSeatRotation();
             }
@@ -4984,6 +5102,8 @@ namespace OpenRCT2::Ui::Windows
         if (trackTypeHasSpeedSetting(trackType))
         {
             properties = _currentBrakeSpeed;
+            if (trackTypeIsBooster(trackType))
+                properties |= _currentBrakeMode << kBrakeBoosterModeShift;
         }
         else
         {

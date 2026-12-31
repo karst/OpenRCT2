@@ -9647,6 +9647,7 @@ TrackPaintFunction GetTrackPaintFunctionFlyingRCInverted(TrackElemType trackType
             return FlyingRCInverted::trackPaintRightFlyingLargeHalfLoopInvertedUp;
         // OpenRCT2-specific paint code
         case TrackElemType::booster:
+        case TrackElemType::blockBooster:
             return InvertedFlyingRCTrackBooster;
         case TrackElemType::up90:
             return InvertedFlyingRCTrack90DegUp;

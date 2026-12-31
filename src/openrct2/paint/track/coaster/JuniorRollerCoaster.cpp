@@ -5874,6 +5874,7 @@ TrackPaintFunction GetTrackPaintFunctionJuniorRCTemplate(TrackElemType trackType
             return JuniorRCTrackDiagBlockBrakes;
 
         case TrackElemType::booster:
+        case TrackElemType::blockBooster:
             return JuniorRCBoosterPaintSetup;
 
         case TrackElemType::diagDown60ToFlat:

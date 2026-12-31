@@ -6928,6 +6928,18 @@ namespace OpenRCT2::TrackMetadata
         .sequenceData = { 4, { kDiagDown25Seq0, kDiagDown25Seq1, kDiagDown25Seq2, kDiagDown25Seq3 } },
     };
 
+    constexpr auto kTEDBlockBooster = TrackElementDescriptor{
+        .description = STR_BLOCK_BOOSTER,
+        .coordinates = { 0, 0, 0, 0, 0, 0 },
+        .pieceLength = 32,
+        .curveChain = { TrackElemType::booster, TrackElemType::booster },
+        .priceModifier = 81920,
+        .mirrorElement = TrackElemType::blockBooster,
+        .flags = {},
+        .definition = { TrackGroup::booster, TrackPitch::none, TrackPitch::none, TrackRoll::none, TrackRoll::none, 0 },
+        .sequenceData = { 1, { kBoosterSeq0 } },
+    };
+
     static constexpr auto kTrackElementDescriptors = std::to_array<TrackElementDescriptor>({
         kTEDFlat,
         kTEDEndStation,
@@ -7279,6 +7291,7 @@ namespace OpenRCT2::TrackMetadata
         kTEDLeftEighthDiveLoopDownToDiag,
         kTEDRightEighthDiveLoopDownToDiag,
         kTEDDiagDown25Brakes,
+        kTEDBlockBooster,
     });
     static_assert(kTrackElementDescriptors.size() == EnumValue(TrackElemType::count));
 

@@ -15,6 +15,7 @@
 #include "../localisation/StringIds.h"
 #include "../object/LargeSceneryEntry.h"
 #include "../ride/Ride.h"
+#include "../ride/RideConstruction.h"
 #include "../ride/TrackData.h"
 #include "../ride/ted/TrackElementDescriptor.h"
 #include "../ui/WindowManager.h"
@@ -888,6 +889,26 @@ namespace OpenRCT2::TileInspector
         if (isExecuting)
         {
             trackElement->asTrack()->setIsIndestructible(isIndestructible);
+        }
+
+        return GameActions::Result();
+    }
+
+    GameActions::Result TrackSetIsDeferredBlock(const CoordsXY& loc, int32_t elementIndex, bool isDeferred, bool isExecuting)
+    {
+        TileElement* const tileElement = MapGetNthElementAt(loc, elementIndex);
+        if (tileElement == nullptr || tileElement->getType() != TileElementType::track)
+            return GameActions::Result(
+                GameActions::Status::invalidParameters, STR_ERR_INVALID_PARAMETER, STR_ERR_TRACK_ELEMENT_NOT_FOUND);
+
+        if (isExecuting)
+        {
+            const auto* trackElement = tileElement->asTrack();
+            const CoordsXYZD location = { loc, trackElement->getBaseZ(), trackElement->getDirection() };
+            const auto flag = isDeferred ? TrackElementSetFlag::deferredBlockOn : TrackElementSetFlag::deferredBlockOff;
+            if (!GetTrackElementOriginAndApplyChanges(location, trackElement->getTrackType(), 0, nullptr, { flag }).has_value())
+                return GameActions::Result(
+                    GameActions::Status::invalidParameters, STR_ERR_INVALID_PARAMETER, STR_ERR_TRACK_BLOCK_NOT_FOUND);
         }
 
         return GameActions::Result();

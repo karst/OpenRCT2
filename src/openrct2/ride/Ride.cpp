@@ -1803,7 +1803,7 @@ namespace OpenRCT2
         if (trackType == TrackElemType::blockBrakes || trackType == TrackElemType::cableLiftHill
             || trackType == TrackElemType::up25ToFlat || trackType == TrackElemType::up60ToFlat
             || trackType == TrackElemType::diagUp25ToFlat || trackType == TrackElemType::diagUp60ToFlat
-            || trackType == TrackElemType::diagBlockBrakes)
+            || trackType == TrackElemType::diagBlockBrakes || trackType == TrackElemType::blockBooster)
             if (vehicle->velocity == 0)
                 return;
 
@@ -2509,11 +2509,15 @@ namespace OpenRCT2
         if (w != nullptr && _rideConstructionState != RideConstructionState::state0 && _currentRideIndex == rideIndex)
             RideConstructionInvalidateCurrentTrack();
 
+        const auto startsWithBlock = [](TrackElemType trackType) {
+            return trackTypeIsBlockBrakes(trackType) || trackType == TrackElemType::blockBooster;
+        };
+
         TrackCircuitIterator it;
         trackCircuitIteratorBegin(&it, input);
         while (trackCircuitIteratorNext(&it))
         {
-            if (trackTypeIsBlockBrakes(it.current.element->asTrack()->getTrackType()))
+            if (startsWithBlock(it.current.element->asTrack()->getTrackType()))
             {
                 auto type = it.last.element->asTrack()->getTrackType();
                 if (type == TrackElemType::endStation)
@@ -2521,7 +2525,7 @@ namespace OpenRCT2
                     *output = it.current;
                     return { false, STR_BLOCK_BRAKES_CANNOT_BE_USED_DIRECTLY_AFTER_STATION };
                 }
-                if (trackTypeIsBlockBrakes(type))
+                if (startsWithBlock(type))
                 {
                     *output = it.current;
                     return { false, STR_BLOCK_BRAKES_CANNOT_BE_USED_DIRECTLY_AFTER_EACH_OTHER };
@@ -2890,6 +2894,7 @@ namespace OpenRCT2
                 case TrackElemType::endStation:
                 case TrackElemType::up25ToFlat:
                 case TrackElemType::up60ToFlat:
+                case TrackElemType::blockBooster:
                     SetBrakeClosedMultiTile(*currentElement.element->asTrack(), { currentElement.x, currentElement.y }, false);
                     break;
                 default:
@@ -3365,6 +3370,7 @@ namespace OpenRCT2
                     [[fallthrough]];
                 case TrackElemType::endStation:
                 case TrackElemType::blockBrakes:
+                case TrackElemType::blockBooster:
                     *outXYElement = { trackPos, reinterpret_cast<TileElement*>(trackElement) };
                     return;
                 default:
@@ -3583,6 +3589,97 @@ namespace OpenRCT2
             return true;
         }
         return false;
+    }
+
+    /**
+     * Marks the blocks that should only be cleared once the train can no longer roll back into them, together with the piece
+     * that clears them: the first piece that reaches the highest point before the next block.
+     */
+    static void RideInitialiseDeferredBlocks(const Ride& ride)
+    {
+        CoordsXYE trackStart;
+        if (!RideGetStationTile(ride, &trackStart))
+            return;
+
+        RideGetStartOfTrack(&trackStart);
+
+        std::vector<CoordsXYE> pieces = { trackStart };
+        TrackCircuitIterator it, slowIt;
+        trackCircuitIteratorBegin(&it, trackStart);
+        slowIt = it;
+        bool moveSlowIt = true;
+        bool isCircuit = false;
+        while (trackCircuitIteratorNext(&it))
+        {
+            if (it.current.element == trackStart.element)
+            {
+                isCircuit = true;
+                break;
+            }
+            pieces.push_back(it.current);
+
+            // Prevents infinite loops on merged tracks
+            moveSlowIt = !moveSlowIt;
+            if (moveSlowIt)
+            {
+                trackCircuitIteratorNext(&slowIt);
+                if (trackCircuitIteratorsMatch(&it, &slowIt))
+                    break;
+            }
+        }
+
+        const auto setDeferredBlock = [](const CoordsXYE& piece, TrackElementSetFlag flag) {
+            const auto* trackElement = piece.element->asTrack();
+            GetTrackElementOriginAndApplyChanges(
+                { piece, trackElement->getBaseZ(), trackElement->getDirection() }, trackElement->getTrackType(), 0, nullptr,
+                { flag });
+        };
+
+        const auto getHighestZ = [](const TrackElement& trackElement) {
+            const auto& ted = GetTrackElementDescriptor(trackElement.getTrackType());
+            const auto& sequences = ted.sequenceData.sequences;
+            int32_t highestZ = std::max(ted.coordinates.zBegin, ted.coordinates.zEnd);
+            for (uint8_t i = 0; i < ted.sequenceData.numSequences; i++)
+                highestZ = std::max<int32_t>(highestZ, sequences[i].clearance.z);
+            return trackElement.getBaseZ() - sequences[trackElement.getSequenceIndex()].clearance.z + highestZ;
+        };
+
+        for (const auto& piece : pieces)
+            setDeferredBlock(piece, TrackElementSetFlag::deferredBlockOff);
+
+        for (size_t i = 0; i < pieces.size(); i++)
+        {
+            const auto& block = *pieces[i].element->asTrack();
+            const bool isBlockBooster = block.getTrackType() == TrackElemType::blockBooster;
+            if (!isBlockBooster && !(ride.isBlockSectioned() && block.getTrackType() == TrackElemType::endStation))
+                continue;
+
+            const CoordsXYE* trigger = nullptr;
+            int32_t highestZ = getHighestZ(block);
+            const auto numPiecesAhead = isCircuit ? pieces.size() - 1 : pieces.size() - 1 - i;
+            for (size_t j = 1; j <= numPiecesAhead; j++)
+            {
+                const auto& piece = pieces[(i + j) % pieces.size()];
+                const auto& trackElement = *piece.element->asTrack();
+                if (trackElement.isBlockStart() || trackElement.hasChain())
+                    break;
+
+                // Trains that leave a block booster in reverse need to know that they have already been there when they return,
+                // so there always has to be a trigger.
+                const auto pieceZ = getHighestZ(trackElement);
+                if (pieceZ > highestZ || (isBlockBooster && trigger == nullptr))
+                {
+                    trigger = &piece;
+                    highestZ = std::max(highestZ, pieceZ);
+                }
+            }
+
+            if (trigger != nullptr)
+            {
+                setDeferredBlock(pieces[i], TrackElementSetFlag::deferredBlockOn);
+                setDeferredBlock(*trigger, TrackElementSetFlag::deferredBlockOn);
+            }
+        }
     }
 
     /**
@@ -5787,6 +5884,11 @@ namespace OpenRCT2
             RideSetStartFinishPoints(id, trackElement);
 
         const auto& rtd = getRideTypeDescriptor();
+        if (isApplying && rtd.flags.has(RtdFlag::hasTrack) && !flags.has(RideFlag::onTrack))
+        {
+            RideInitialiseDeferredBlocks(*this);
+        }
+
         if (!rtd.flags.has(RtdFlag::noVehicles) && !flags.has(RideFlag::onTrack))
         {
             const auto createVehicleResult = createVehicles(trackElement, isApplying, isSimulating);

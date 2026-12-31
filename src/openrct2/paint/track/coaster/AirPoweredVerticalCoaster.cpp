@@ -1031,6 +1031,7 @@ TrackPaintFunction GetTrackPaintFunctionAirPoweredVerticalRC(TrackElemType track
         case TrackElemType::airThrustVerticalDownToLevel:
             return AirPoweredVerticalRCTrackVerticalSlopeDown;
         case TrackElemType::booster:
+        case TrackElemType::blockBooster:
             return AirPoweredVerticalRCTrackBooster;
         case TrackElemType::onRidePhoto:
             return AirPoweredVerticalRCTrackOnridePhoto;

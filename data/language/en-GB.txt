@@ -3887,3 +3887,11 @@ STR_7109    :Cheats/debug windows
 STR_7110    :Multiplayer windows
 STR_7111    :Editor windows
 STR_7112    :Prompt windows
+STR_7113    :Clear previous block
+STR_7114    :Block booster
+STR_7115    :Boost in both directions
+STR_7116    :Brake in reverse direction
+STR_7117    :Always stop at block
+STR_7118    :Leave in reverse direction
+STR_7119    :Delay time
+STR_7120    :{COMMA1DP16} s

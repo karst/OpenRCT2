@@ -19710,6 +19710,7 @@ TrackPaintFunction GetTrackPaintFunctionInvertedRC(TrackElemType trackType)
 
         // booster
         case TrackElemType::booster:
+        case TrackElemType::blockBooster:
             return InvertedRCTrackBooster;
         default:
             return TrackPaintFunctionDummy;
