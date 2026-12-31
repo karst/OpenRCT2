@@ -194,6 +194,12 @@ namespace OpenRCT2
         uint8_t maximum_speed;
     };
 
+    struct RideBoosterSounds
+    {
+        Audio::SoundId launch = Audio::SoundId::null;
+        Audio::SoundId friction = Audio::SoundId::null;
+    };
+
     struct RideColourPreview
     {
         uint32_t Track;
@@ -516,6 +522,7 @@ namespace OpenRCT2
         uint8_t MaxMass{};
         /** rct2: 0x0097D7C8, 0x0097D7C9, 0x0097D7CA */
         RideLiftData LiftData{};
+        RideBoosterSounds BoosterSounds{};
         // rct2: 0x0097CD1E
         RideRating::Tuple RatingsMultipliers{};
         UpkeepCostsDescriptor UpkeepCosts{};

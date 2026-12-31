@@ -492,6 +492,14 @@ namespace OpenRCT2::Audio
                 {
                     vehicleSound.otherSound.channel->Stop();
                 }
+                if (vehicleSound.boosterLaunchSound.id != SoundId::null)
+                {
+                    vehicleSound.boosterLaunchSound.channel->Stop();
+                }
+                if (vehicleSound.boosterFrictionSound.id != SoundId::null)
+                {
+                    vehicleSound.boosterFrictionSound.channel->Stop();
+                }
             }
         }
     }

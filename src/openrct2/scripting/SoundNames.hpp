@@ -90,6 +90,8 @@ namespace OpenRCT2::Scripting
         { "lift_rmc", Audio::SoundId::liftRMC },
         { "track_friction_rmc", Audio::SoundId::trackFrictionRMC },
         { "lift_flume", Audio::SoundId::liftFlume },
+        { "booster_launch_lsm", Audio::SoundId::boosterLaunchLSM },
+        { "booster_friction_lsm", Audio::SoundId::boosterFrictionLSM },
         { "null", SoundId::null }
     };
 

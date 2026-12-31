@@ -3,17 +3,23 @@
 #include "../interface/Window.h"
 
 #include <cassert>
+#include <cmath>
+#include <limits>
 #include <numeric>
 #include <openrct2/Context.h>
 #include <openrct2/GameState.h>
 #include <openrct2/OpenRCT2.h>
 #include <openrct2/audio/Audio.h>
 #include <openrct2/audio/AudioChannel.h>
+#include <openrct2/core/Speed.hpp>
 #include <openrct2/entity/EntityRegistry.h>
 #include <openrct2/interface/Viewport.h>
 #include <openrct2/profiling/Profiling.h>
+#include <openrct2/ride/Ride.h>
+#include <openrct2/ride/RideData.h>
 #include <openrct2/ride/TrainManager.h>
 #include <openrct2/ride/Vehicle.h>
+#include <openrct2/ride/ted/TrackElemType.h>
 #include <openrct2/util/Util.h>
 #include <openrct2/world/Map.h>
 #include <openrct2/world/tile_element/SurfaceElement.h>
@@ -21,6 +27,12 @@
 
 namespace OpenRCT2::Audio
 {
+    static constexpr int32_t kBoosterFrictionMinSpeed = 3.72823_mph;
+    static constexpr int32_t kBoosterFrictionMaxSpeed = 31.06856_mph;
+    static constexpr int32_t kBoosterFrictionBaseFrequency = 11025;
+    static constexpr int32_t kBoosterFrictionFrequencyPerMph = 222;
+    static constexpr float kBoosterFrictionVolumePerDecade = 63.0f;
+
     namespace
     {
         template<typename T>
@@ -102,6 +114,30 @@ namespace OpenRCT2::Audio
             begin(), end(), 0, [](int32_t totalMass, const Vehicle& vehicle) { return totalMass + vehicle.mass; });
     }
 
+    static bool TrainIsOnBooster(const Vehicle& head)
+    {
+        for (const auto* car = &head; car != nullptr;
+             car = getGameState().entities.getEntity<Vehicle>(car->next_vehicle_on_train))
+        {
+            if (trackTypeIsBooster(car->GetTrackType()))
+                return true;
+        }
+        return false;
+    }
+
+    static RideBoosterSounds GetBoosterSounds(const Vehicle& vehicle)
+    {
+        const auto* ride = vehicle.GetRide();
+        if (ride == nullptr)
+            return {};
+
+        const auto& boosterSounds = ride->getRideTypeDescriptor().BoosterSounds;
+        if (boosterSounds.launch == SoundId::null && boosterSounds.friction == SoundId::null)
+            return {};
+
+        return TrainIsOnBooster(vehicle) ? boosterSounds : RideBoosterSounds{};
+    }
+
     static bool SoundCanPlay(const Vehicle& vehicle)
     {
         if (gLegacyScene == LegacyScene::scenarioEditor)
@@ -111,7 +147,11 @@ namespace OpenRCT2::Audio
             return false;
 
         if (vehicle.sound1_id == SoundId::null && vehicle.sound2_id == SoundId::null)
-            return false;
+        {
+            const auto boosterSounds = GetBoosterSounds(vehicle);
+            if (boosterSounds.launch == SoundId::null && boosterSounds.friction == SoundId::null)
+                return false;
+        }
 
         if (vehicle.x == kLocationNull)
             return false;
@@ -363,6 +403,8 @@ namespace OpenRCT2::Audio
                 vehicleSound.id = sound_params->id;
                 vehicleSound.trackSound.id = SoundId::null;
                 vehicleSound.otherSound.id = SoundId::null;
+                vehicleSound.boosterLaunchSound.id = SoundId::null;
+                vehicleSound.boosterFrictionSound.id = SoundId::null;
                 vehicleSound.volume = 0x30;
                 return &vehicleSound;
             }
@@ -391,6 +433,7 @@ namespace OpenRCT2::Audio
             case SoundId::liftRMC:
             case SoundId::trackFrictionRMC:
             case SoundId::liftFlume:
+            case SoundId::boosterFrictionLSM:
                 return true;
             default:
                 return false;
@@ -527,6 +570,43 @@ namespace OpenRCT2::Audio
         }
     }
 
+    static uint16_t GetBoosterFrictionFrequency(int32_t velocity)
+    {
+        const int32_t frequency = kBoosterFrictionBaseFrequency
+            + (((std::abs(velocity) >> 8) * kBoosterFrictionFrequencyPerMph) >> 8);
+        return std::min<int32_t>(frequency, std::numeric_limits<uint16_t>::max());
+    }
+
+    static uint8_t GetBoosterFrictionVolume(int32_t velocity)
+    {
+        const int32_t speed = std::abs(velocity);
+        if (speed < kBoosterFrictionMinSpeed)
+            return 0;
+        if (speed >= kBoosterFrictionMaxSpeed)
+            return 255;
+
+        const float progress = static_cast<float>(speed - kBoosterFrictionMinSpeed)
+            / (kBoosterFrictionMaxSpeed - kBoosterFrictionMinSpeed);
+        const float amplitude = std::lerp(0.01f, 1.0f, progress);
+        return static_cast<uint8_t>(255 + kBoosterFrictionVolumePerDecade * std::log10(amplitude));
+    }
+
+    static void UpdateBoosterSounds(
+        const Vehicle& vehicle, const VehicleSoundParams& soundParams, VehicleSound& vehicleSound, uint8_t panVol)
+    {
+        const auto boosterSounds = GetBoosterSounds(vehicle);
+
+        auto launchParams = soundParams;
+        launchParams.frequency = 22050;
+        UpdateSound<SoundType::trackNoises>(boosterSounds.launch, 255, &launchParams, vehicleSound.boosterLaunchSound, panVol);
+
+        auto frictionParams = soundParams;
+        frictionParams.frequency = GetBoosterFrictionFrequency(vehicle.velocity);
+        UpdateSound<SoundType::trackNoises>(
+            boosterSounds.friction, GetBoosterFrictionVolume(vehicle.velocity), &frictionParams,
+            vehicleSound.boosterFrictionSound, panVol);
+    }
+
     /**
      *
      *  rct2: 0x006BBC6B
@@ -573,6 +653,14 @@ namespace OpenRCT2::Audio
                 {
                     vehicleSound.otherSound.channel->Stop();
                 }
+                if (vehicleSound.boosterLaunchSound.id != SoundId::null)
+                {
+                    vehicleSound.boosterLaunchSound.channel->Stop();
+                }
+                if (vehicleSound.boosterFrictionSound.id != SoundId::null)
+                {
+                    vehicleSound.boosterFrictionSound.channel->Stop();
+                }
                 vehicleSound.id = kSoundIdNull;
             }
         }
@@ -609,6 +697,7 @@ namespace OpenRCT2::Audio
                     vehicle->sound1_id, vehicle->sound1_volume, &vehicleSoundParams, vehicleSound->trackSound, panVol);
                 UpdateSound<SoundType::otherNoises>(
                     vehicle->sound2_id, vehicle->sound2_volume, &vehicleSoundParams, vehicleSound->otherSound, panVol);
+                UpdateBoosterSounds(*vehicle, vehicleSoundParams, *vehicleSound, panVol);
             }
         }
     }

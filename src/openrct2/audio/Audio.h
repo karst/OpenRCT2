@@ -46,6 +46,8 @@ namespace OpenRCT2::Audio
         int16_t volume;
         Sound trackSound;
         Sound otherSound;
+        Sound boosterLaunchSound;
+        Sound boosterFrictionSound;
     };
 
     struct VehicleSoundParams
@@ -127,6 +129,8 @@ namespace OpenRCT2::Audio
         liftRMC,
         trackFrictionRMC,
         liftFlume,
+        boosterLaunchLSM,
+        boosterFrictionLSM,
         noScream = 254,
         null = 255
     };

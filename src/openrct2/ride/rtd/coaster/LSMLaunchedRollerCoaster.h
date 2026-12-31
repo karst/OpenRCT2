@@ -43,6 +43,7 @@ constexpr RideTypeDescriptor kLSMLaunchedRollerCoasterRTD =
     .Heights = { 33, 24, 9, 11, },
     .MaxMass = 31,
     .LiftData = { Audio::SoundId::liftClassic, 5, 5 },
+    .BoosterSounds = { Audio::SoundId::boosterLaunchLSM, Audio::SoundId::boosterFrictionLSM },
     .RatingsMultipliers = { 51, 32, 10 },
     .UpkeepCosts = { 10, 20, 80, 12, 3, 40 },
     .BuildCosts = { 57.00_GBP, 2.50_GBP, 55, },
