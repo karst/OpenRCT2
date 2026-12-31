@@ -50408,22 +50408,22 @@
     },
     {
         "path": "track/looping/catch_car_1.png",
-        "x": -4,
+        "x": -6,
         "y": -4
     },
     {
         "path": "track/looping/catch_car_2.png",
-        "x": -2,
-        "y": -3
+        "x": -6,
+        "y": -4
     },
     {
         "path": "track/looping/catch_car_3.png",
-        "x": -5,
+        "x": -6,
         "y": -4
     },
     {
         "path": "track/looping/catch_car_4.png",
-        "x": -4,
+        "x": -6,
         "y": -4
     }
 ]
