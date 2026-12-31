@@ -26,6 +26,7 @@
 #include <openrct2/actions/scenery/LargeSceneryRemoveAction.h>
 #include <openrct2/actions/scenery/SmallSceneryRemoveAction.h>
 #include <openrct2/actions/scenery/WallRemoveAction.h>
+#include <openrct2/actions/track/TrackAttachmentRemoveAction.h>
 #include <openrct2/entity/Balloon.h>
 #include <openrct2/entity/Duck.h>
 #include <openrct2/entity/EntityList.h>
@@ -38,6 +39,7 @@
 #include <openrct2/object/ObjectEntryManager.h>
 #include <openrct2/object/PathAdditionEntry.h>
 #include <openrct2/object/SmallSceneryEntry.h>
+#include <openrct2/object/TrackAttachmentEntry.h>
 #include <openrct2/object/WallSceneryEntry.h>
 #include <openrct2/ride/Ride.h>
 #include <openrct2/ride/RideConstruction.h>
@@ -65,6 +67,7 @@ namespace OpenRCT2::Ui
     static void ViewportInteractionRemoveScenery(const SmallSceneryElement& smallSceneryElement, const CoordsXY& mapCoords);
     static void ViewportInteractionRemoveFootpath(const PathElement& pathElement, const CoordsXY& mapCoords);
     static void ViewportInteractionRemovePathAddition(const PathElement& pathElement, const CoordsXY& mapCoords);
+    static void ViewportInteractionRemoveTrackAttachment(const TrackElement& trackElement, const CoordsXY& mapCoords);
     static void ViewportInteractionRemoveParkWall(const WallElement& wallElement, const CoordsXY& mapCoords);
     static void ViewportInteractionRemoveLargeScenery(
         const LargeSceneryElement& largeSceneryElement, const CoordsXY& mapCoords);
@@ -88,7 +91,13 @@ namespace OpenRCT2::Ui
 
         info = GetMapCoordinatesFromPos(
             screenCoords,
-            { ViewportInteractionItem::entity, ViewportInteractionItem::ride, ViewportInteractionItem::parkEntrance });
+            { ViewportInteractionItem::entity, ViewportInteractionItem::ride, ViewportInteractionItem::parkEntrance,
+              ViewportInteractionItem::trackAttachment });
+        if (info.interactionType == ViewportInteractionItem::trackAttachment)
+        {
+            info.interactionType = ViewportInteractionItem::ride;
+        }
+
         auto tileElement = info.interactionType != ViewportInteractionItem::entity ? info.Element : nullptr;
         // Only valid when info.interactionType == ViewportInteractionItem::entity, but can't assign nullptr without compiler
         // complaining
@@ -256,6 +265,16 @@ namespace OpenRCT2::Ui
         }
     }
 
+    static bool CanRemoveWithRightClick()
+    {
+        if (gInputFlags.has(InputFlag::allowRightMouseRemoval) && gInputFlags.has(InputFlag::toolActive))
+            return true;
+
+        auto* windowMgr = GetWindowManager();
+        return windowMgr->FindByClass(WindowClass::rideConstruction) != nullptr
+            || windowMgr->FindByClass(WindowClass::footpath) != nullptr;
+    }
+
     /**
      *
      *  rct2: 0x006EDE88
@@ -272,12 +291,19 @@ namespace OpenRCT2::Ui
         if (gLegacyScene == LegacyScene::trackDesigner && getGameState().editorStep != Editor::Step::rollerCoasterDesigner)
             return info;
 
-        constexpr ViewportInteractionItems kFlags{ ViewportInteractionItem::entity,       ViewportInteractionItem::ride,
-                                                   ViewportInteractionItem::scenery,      ViewportInteractionItem::footpath,
-                                                   ViewportInteractionItem::pathAddition, ViewportInteractionItem::parkEntrance,
-                                                   ViewportInteractionItem::wall,         ViewportInteractionItem::largeScenery,
-                                                   ViewportInteractionItem::label,        ViewportInteractionItem::banner };
+        constexpr ViewportInteractionItems kFlags{
+            ViewportInteractionItem::entity,   ViewportInteractionItem::ride,           ViewportInteractionItem::scenery,
+            ViewportInteractionItem::footpath, ViewportInteractionItem::pathAddition,   ViewportInteractionItem::parkEntrance,
+            ViewportInteractionItem::wall,     ViewportInteractionItem::largeScenery,   ViewportInteractionItem::label,
+            ViewportInteractionItem::banner,   ViewportInteractionItem::trackAttachment
+        };
         info = GetMapCoordinatesFromPos(screenCoords, kFlags);
+
+        if (info.interactionType == ViewportInteractionItem::trackAttachment && !CanRemoveWithRightClick())
+        {
+            info.interactionType = ViewportInteractionItem::ride;
+        }
+
         auto tileElement = info.Element;
 
         switch (info.interactionType)
@@ -464,15 +490,10 @@ namespace OpenRCT2::Ui
                 break;
         }
 
-        if (!gInputFlags.has(InputFlag::allowRightMouseRemoval) || !gInputFlags.has(InputFlag::toolActive))
+        if (!CanRemoveWithRightClick())
         {
-            auto* windowMgr = GetWindowManager();
-            if (windowMgr->FindByClass(WindowClass::rideConstruction) == nullptr
-                && windowMgr->FindByClass(WindowClass::footpath) == nullptr)
-            {
-                info.interactionType = ViewportInteractionItem::none;
-                return info;
-            }
+            info.interactionType = ViewportInteractionItem::none;
+            return info;
         }
 
         auto ft = Formatter();
@@ -504,6 +525,15 @@ namespace OpenRCT2::Ui
                     ft.Add<StringId>(STR_BROKEN);
                 }
                 ft.Add<StringId>(pathAddEntry != nullptr ? pathAddEntry->name : kStringIdNone);
+                SetMapTooltip(ft);
+                return info;
+            }
+            case ViewportInteractionItem::trackAttachment:
+            {
+                const auto entryIndex = tileElement->asTrack()->getAttachmentEntryIndex();
+                const auto* attachmentEntry = ObjectEntryManager::GetObjectEntry<TrackAttachmentEntry>(entryIndex);
+                ft.Add<StringId>(STR_MAP_TOOLTIP_STRINGID_CLICK_TO_REMOVE);
+                ft.Add<StringId>(attachmentEntry != nullptr ? attachmentEntry->name : kStringIdNone);
                 SetMapTooltip(ft);
                 return info;
             }
@@ -598,6 +628,9 @@ namespace OpenRCT2::Ui
             case ViewportInteractionItem::pathAddition:
                 ViewportInteractionRemovePathAddition(*info.Element->asPath(), info.Loc);
                 break;
+            case ViewportInteractionItem::trackAttachment:
+                ViewportInteractionRemoveTrackAttachment(*info.Element->asTrack(), info.Loc);
+                break;
             case ViewportInteractionItem::parkEntrance:
                 ViewportInteractionRemoveParkEntrance(*info.Element->asEntrance(), info.Loc);
                 break;
@@ -660,6 +693,13 @@ namespace OpenRCT2::Ui
         auto footpathAdditionRemoveAction = GameActions::FootpathAdditionRemoveAction(
             { mapCoords.x, mapCoords.y, pathElement.getBaseZ() });
         GameActions::Execute(&footpathAdditionRemoveAction, getGameState());
+    }
+
+    static void ViewportInteractionRemoveTrackAttachment(const TrackElement& trackElement, const CoordsXY& mapCoords)
+    {
+        auto trackAttachmentRemoveAction = GameActions::TrackAttachmentRemoveAction(
+            { mapCoords, trackElement.getBaseZ(), trackElement.getDirection() }, trackElement.getTrackType());
+        GameActions::Execute(&trackAttachmentRemoveAction, getGameState());
     }
 
     /**

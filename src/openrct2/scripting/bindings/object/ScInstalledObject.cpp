@@ -37,6 +37,7 @@ namespace OpenRCT2::Scripting
         { "peep_names", ObjectType::peepNames },
         { "peep_animations", ObjectType::peepAnimations },
         { "climate", ObjectType::climate },
+        { "track_attachment", ObjectType::trackAttachments },
     };
 
     std::string_view objectTypeToString(ObjectType type)

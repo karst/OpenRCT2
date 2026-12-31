@@ -91,10 +91,28 @@ namespace OpenRCT2
         Console::WriteLine();
 
         constexpr std::array kTypeToName = {
-            "Ride",          "SmallScenery",   "LargeScenery", "Walls",           "Banners",          "Paths",
-            "PathAdditions", "SceneryGroup",   "ParkEntrance", "Water",           "ScenarioMeta",     "TerrainSurface",
-            "TerrainEdge",   "Station",        "Music",        "FootpathSurface", "FootpathRailings", "Audio",
-            "PeepNames",     "PeepAnimations", "Climate",
+            "Ride",
+            "SmallScenery",
+            "LargeScenery",
+            "Walls",
+            "Banners",
+            "Paths",
+            "PathAdditions",
+            "SceneryGroup",
+            "ParkEntrance",
+            "Water",
+            "ScenarioMeta",
+            "TerrainSurface",
+            "TerrainEdge",
+            "Station",
+            "Music",
+            "FootpathSurface",
+            "FootpathRailings",
+            "Audio",
+            "PeepNames",
+            "PeepAnimations",
+            "Climate",
+            "TrackAttachments",
         };
         static_assert(kTypeToName.size() == static_cast<size_t>(ObjectType::count));
 
@@ -124,6 +142,7 @@ namespace OpenRCT2
                  ObjectType::peepNames,
                  ObjectType::peepAnimations,
                  ObjectType::climate,
+                 ObjectType::trackAttachments,
              })
         {
             auto& list = loadResult.RequiredObjects.GetList(objType);

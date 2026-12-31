@@ -33,6 +33,7 @@
 #include <openrct2/actions/scenery/WallPlaceAction.h>
 #include <openrct2/actions/scenery/WallRemoveAction.h>
 #include <openrct2/actions/scenery/WallSetColourAction.h>
+#include <openrct2/actions/track/TrackAttachmentPlaceAction.h>
 #include <openrct2/audio/Audio.h>
 #include <openrct2/config/Config.h>
 #include <openrct2/core/Guard.hpp>
@@ -55,9 +56,13 @@
 #include <openrct2/object/PathAdditionEntry.h>
 #include <openrct2/object/SceneryGroupEntry.h>
 #include <openrct2/object/SmallSceneryEntry.h>
+#include <openrct2/object/TrackAttachmentEntry.h>
 #include <openrct2/object/WallSceneryEntry.h>
 #include <openrct2/paint/VirtualFloor.h>
 #include <openrct2/rct12/Limits.h>
+#include <openrct2/ride/RideConstruction.h>
+#include <openrct2/ride/TrackData.h>
+#include <openrct2/ride/ted/TrackElementDescriptor.h>
 #include <openrct2/ui/WindowManager.h>
 #include <openrct2/util/Util.h>
 #include <openrct2/world/ConstructionClearance.h>
@@ -70,7 +75,9 @@
 #include <openrct2/world/tile_element/PathElement.h>
 #include <openrct2/world/tile_element/SmallSceneryElement.h>
 #include <openrct2/world/tile_element/SurfaceElement.h>
+#include <openrct2/world/tile_element/TrackElement.h>
 #include <openrct2/world/tile_element/WallElement.h>
+#include <utility>
 
 using namespace OpenRCT2::Drawing;
 using OpenRCT2::GameActions::CommandFlag;
@@ -634,6 +641,15 @@ namespace OpenRCT2::Ui::Windows
                             gCurrentToolId = static_cast<Tool>(sceneryEntry->tool_id);
                         }
                     }
+                    else if (tabSelectedScenery.SceneryType == SCENERY_TYPE_TRACK_ATTACHMENT)
+                    {
+                        const auto* sceneryEntry = ObjectEntryManager::GetObjectEntry<TrackAttachmentEntry>(
+                            tabSelectedScenery.EntryIndex);
+                        if (sceneryEntry != nullptr)
+                        {
+                            gCurrentToolId = static_cast<Tool>(sceneryEntry->tool_id);
+                        }
+                    }
                     else if (tabSelectedScenery.SceneryType == SCENERY_TYPE_SMALL)
                     {
                         const auto* sceneryEntry = ObjectEntryManager::GetObjectEntry<SmallSceneryEntry>(
@@ -1084,6 +1100,15 @@ namespace OpenRCT2::Ui::Windows
                 if (sceneryEntry != nullptr)
                 {
                     initSceneryEntry({ SCENERY_TYPE_PATH_ITEM, sceneryId }, sceneryEntry->scenery_tab_id);
+                }
+            }
+
+            for (ObjectEntryIndex sceneryId = 0; sceneryId < kMaxTrackAttachmentObjects; sceneryId++)
+            {
+                const auto* sceneryEntry = ObjectEntryManager::GetObjectEntry<TrackAttachmentEntry>(sceneryId);
+                if (sceneryEntry != nullptr)
+                {
+                    initSceneryEntry({ SCENERY_TYPE_TRACK_ATTACHMENT, sceneryId }, sceneryEntry->scenery_tab_id);
                 }
             }
 
@@ -1587,6 +1612,10 @@ namespace OpenRCT2::Ui::Windows
                     {
                         return GetNameAndPriceByType<BannerSceneryEntry>(selectedScenery);
                     }
+                    case SCENERY_TYPE_TRACK_ATTACHMENT:
+                    {
+                        return GetNameAndPriceByType<TrackAttachmentEntry>(selectedScenery);
+                    }
                 }
             }
 
@@ -1684,6 +1713,16 @@ namespace OpenRCT2::Ui::Windows
 
                 auto imageId = ImageId(pathAdditionEntry->image);
                 GfxDrawSprite(rt, imageId, { 11, 16 });
+            }
+            else if (scenerySelection.SceneryType == SCENERY_TYPE_TRACK_ATTACHMENT)
+            {
+                const auto* attachmentEntry = ObjectEntryManager::GetObjectEntry<TrackAttachmentEntry>(
+                    scenerySelection.EntryIndex);
+                if (attachmentEntry == nullptr)
+                    return;
+
+                const auto imageId = ImageId(attachmentEntry->image, _sceneryPrimaryColour, _scenerySecondaryColour);
+                GfxDrawSprite(rt, imageId, { kSceneryButtonWidth / 2, kSceneryButtonHeight / 2 });
             }
             else
             {
@@ -2047,6 +2086,70 @@ namespace OpenRCT2::Ui::Windows
             gSceneryPlaceCost = cost;
         }
 
+        static TrackAttachmentSides getTrackAttachmentSides()
+        {
+            switch (gWindowSceneryRotation)
+            {
+                case 0:
+                    return TrackAttachmentSide::left;
+                case 2:
+                    return TrackAttachmentSide::right;
+                default:
+                    return kTrackAttachmentSidesAll;
+            }
+        }
+
+        std::optional<TrackAttachmentGhost> getTrackAttachmentPlacement(
+            const ScreenCoordsXY& screenPos, ObjectEntryIndex entryIndex)
+        {
+            constexpr ViewportInteractionItems kFlags = { ViewportInteractionItem::ride,
+                                                          ViewportInteractionItem::trackAttachment };
+            const auto currentGhost = std::exchange(gTrackAttachmentGhost, {});
+            const auto info = GetMapCoordinatesFromPos(screenPos, kFlags);
+            gTrackAttachmentGhost = currentGhost;
+            if (info.interactionType == ViewportInteractionItem::none)
+                return std::nullopt;
+
+            const auto* trackElement = info.Element->asTrack();
+            if (trackElement == nullptr)
+                return std::nullopt;
+
+            const auto trackType = trackElement->getTrackType();
+            const auto direction = trackElement->getDirection();
+            const auto& ted = TrackMetadata::GetTrackElementDescriptor(trackType);
+            const auto sequence = trackElement->getSequenceIndex();
+            if (sequence >= ted.sequenceData.numSequences)
+                return std::nullopt;
+
+            const auto& firstBlock = ted.sequenceData.sequences[0].clearance;
+            const auto& block = ted.sequenceData.sequences[sequence].clearance;
+            const auto originXY = info.Loc - CoordsXY{ block.x, block.y }.rotate(direction);
+            const auto originZ = trackElement->getBaseZ() - block.z + firstBlock.z;
+            return TrackAttachmentGhost{ { originXY, originZ, direction }, trackType, entryIndex, getTrackAttachmentSides() };
+        }
+
+        void onToolUpdateTrackAttachment(WidgetIndex widgetIndex, const ScreenCoordsXY& screenPos, ScenerySelection selection)
+        {
+            const auto placement = getTrackAttachmentPlacement(screenPos, selection.EntryIndex);
+            if (!placement.has_value())
+            {
+                SceneryRemoveGhostToolPlacement();
+                return;
+            }
+
+            // If no change in ghost placement
+            if ((gSceneryGhostType & SCENERY_GHOST_FLAG_5) && gTrackAttachmentGhost.origin == placement->origin
+                && gTrackAttachmentGhost.trackType == placement->trackType
+                && gTrackAttachmentGhost.entryIndex == placement->entryIndex && gTrackAttachmentGhost.sides == placement->sides)
+            {
+                return;
+            }
+
+            SceneryRemoveGhostToolPlacement();
+
+            gSceneryPlaceCost = TryPlaceGhostTrackAttachment(*placement);
+        }
+
         /**
          *
          *  rct2: 0x006E287B
@@ -2089,6 +2192,10 @@ namespace OpenRCT2::Ui::Windows
                 case SCENERY_TYPE_BANNER:
                 {
                     return onToolUpdateBanner(widgetIndex, screenPos, selection);
+                }
+                case SCENERY_TYPE_TRACK_ATTACHMENT:
+                {
+                    return onToolUpdateTrackAttachment(widgetIndex, screenPos, selection);
                 }
             }
         }
@@ -2155,6 +2262,21 @@ namespace OpenRCT2::Ui::Windows
             if (res.error != GameActions::Status::ok)
                 return kMoney64Undefined;
 
+            return res.cost;
+        }
+
+        money64 TryPlaceGhostTrackAttachment(const TrackAttachmentGhost& ghost)
+        {
+            auto trackAttachmentPlaceAction = GameActions::TrackAttachmentPlaceAction(
+                ghost.origin, ghost.trackType, ghost.entryIndex, ghost.sides);
+            trackAttachmentPlaceAction.SetFlags({ CommandFlag::ghost, CommandFlag::allowDuringPaused });
+            const auto res = GameActions::Query(&trackAttachmentPlaceAction, getGameState());
+            if (res.error != GameActions::Status::ok)
+                return kMoney64Undefined;
+
+            gTrackAttachmentGhost = ghost;
+            gSceneryGhostType |= SCENERY_GHOST_FLAG_5;
+            GetTrackElementOriginAndApplyChanges(ghost.origin, ghost.trackType, 0, nullptr, {});
             return res.cost;
         }
 
@@ -2322,10 +2444,11 @@ namespace OpenRCT2::Ui::Windows
 
         void SceneryEyedropperToolDown(const ScreenCoordsXY& screenCoords, WidgetIndex widgetIndex)
         {
-            constexpr ViewportInteractionItems kFlags = { ViewportInteractionItem::scenery, ViewportInteractionItem::wall,
-                                                          ViewportInteractionItem::largeScenery,
-                                                          ViewportInteractionItem::banner,
-                                                          ViewportInteractionItem::pathAddition };
+            constexpr ViewportInteractionItems kFlags = {
+                ViewportInteractionItem::scenery,      ViewportInteractionItem::wall,
+                ViewportInteractionItem::largeScenery, ViewportInteractionItem::banner,
+                ViewportInteractionItem::pathAddition, ViewportInteractionItem::trackAttachment
+            };
             auto info = GetMapCoordinatesFromPos(screenCoords, kFlags);
             switch (info.interactionType)
             {
@@ -2392,6 +2515,18 @@ namespace OpenRCT2::Ui::Windows
                     {
                         WindowScenerySetSelectedItem(
                             { SCENERY_TYPE_PATH_ITEM, entryIndex }, std::nullopt, std::nullopt, std::nullopt, std::nullopt);
+                    }
+                    break;
+                }
+                case ViewportInteractionItem::trackAttachment:
+                {
+                    auto entryIndex = info.Element->asTrack()->getAttachmentEntryIndex();
+                    auto* attachmentEntry = ObjectEntryManager::GetObjectEntry<TrackAttachmentEntry>(entryIndex);
+                    if (attachmentEntry != nullptr)
+                    {
+                        WindowScenerySetSelectedItem(
+                            { SCENERY_TYPE_TRACK_ATTACHMENT, entryIndex }, std::nullopt, std::nullopt, std::nullopt,
+                            std::nullopt);
                     }
                     break;
                 }
@@ -3058,6 +3193,47 @@ namespace OpenRCT2::Ui::Windows
             auto res = GameActions::Execute(&footpathAdditionPlaceAction, gameState);
         }
 
+        void onToolDownTrackAttachment(WidgetIndex widgetIndex, const ScreenCoordsXY& screenCoords, uint16_t selectedScenery)
+        {
+            const auto placement = getTrackAttachmentPlacement(screenCoords, selectedScenery);
+            if (!placement.has_value())
+                return;
+
+            auto trackAttachmentPlaceAction = GameActions::TrackAttachmentPlaceAction(
+                placement->origin, placement->trackType, placement->entryIndex, placement->sides);
+
+            trackAttachmentPlaceAction.SetCallback([](const GameActions::GameAction* ga, const GameActions::Result* result) {
+                if (result->error != GameActions::Status::ok)
+                {
+                    return;
+                }
+                Audio::Play3D(Audio::SoundId::placeItem, result->position);
+            });
+
+            GameActions::Execute(&trackAttachmentPlaceAction, getGameState());
+        }
+
+        void onToolDragTrackAttachment(WidgetIndex widgetIndex, const ScreenCoordsXY& screenCoords, uint16_t selectedScenery)
+        {
+            const auto placement = getTrackAttachmentPlacement(screenCoords, selectedScenery);
+            if (!placement.has_value())
+                return;
+
+            const auto* trackElement = MapGetTrackElementAtOfType(placement->origin, placement->trackType);
+            if (trackElement == nullptr
+                || (trackElement->getAttachmentEntryIndex() == placement->entryIndex
+                    && trackElement->getAttachmentSides() == placement->sides))
+            {
+                return;
+            }
+
+            const auto* attachmentEntry = ObjectEntryManager::GetObjectEntry<TrackAttachmentEntry>(placement->entryIndex);
+            if (attachmentEntry == nullptr || attachmentEntry->getPiece(placement->trackType) == nullptr)
+                return;
+
+            onToolDownTrackAttachment(widgetIndex, screenCoords, selectedScenery);
+        }
+
         std::optional<CoordsXY> getMapPosFromScreenPos(const ScreenCoordsXY& screenCoords)
         {
             CoordsXY coords;
@@ -3487,6 +3663,10 @@ namespace OpenRCT2::Ui::Windows
                 {
                     return onToolDownBanner(widgetIndex, screenCoords, selectedScenery);
                 }
+                case SCENERY_TYPE_TRACK_ATTACHMENT:
+                {
+                    return onToolDownTrackAttachment(widgetIndex, screenCoords, selectedScenery);
+                }
             }
         }
 
@@ -3500,6 +3680,10 @@ namespace OpenRCT2::Ui::Windows
             if (sceneryType == SCENERY_TYPE_WALL)
             {
                 onToolDragWall(screenCoords);
+            }
+            else if (sceneryType == SCENERY_TYPE_TRACK_ATTACHMENT)
+            {
+                onToolDragTrackAttachment(widgetIndex, screenCoords, tabSelection.EntryIndex);
             }
         }
     };

@@ -10,17 +10,11 @@
 #pragma once
 
 #include "../core/Money.hpp"
+#include "../object/TrackAttachmentEntry.h"
+#include "Location.hpp"
 #include "ScenerySelection.h"
 
 #include <vector>
-
-struct CoordsXY;
-struct CoordsXYZ;
-
-namespace OpenRCT2
-{
-    enum class ObjectType : uint8_t;
-}
 
 constexpr uint8_t kSceneryWitherAgeThreshold1 = 0x28;
 constexpr uint8_t kSceneryWitherAgeThreshold2 = 0x37;
@@ -32,6 +26,7 @@ enum
     SCENERY_TYPE_WALL,
     SCENERY_TYPE_LARGE,
     SCENERY_TYPE_BANNER,
+    SCENERY_TYPE_TRACK_ATTACHMENT,
 
     SCENERY_TYPE_COUNT,
 };
@@ -42,7 +37,8 @@ enum
     SCENERY_GHOST_FLAG_1 = (1 << SCENERY_TYPE_PATH_ITEM),
     SCENERY_GHOST_FLAG_2 = (1 << SCENERY_TYPE_WALL),
     SCENERY_GHOST_FLAG_3 = (1 << SCENERY_TYPE_LARGE),
-    SCENERY_GHOST_FLAG_4 = (1 << SCENERY_TYPE_BANNER)
+    SCENERY_GHOST_FLAG_4 = (1 << SCENERY_TYPE_BANNER),
+    SCENERY_GHOST_FLAG_5 = (1 << SCENERY_TYPE_TRACK_ATTACHMENT)
 };
 
 enum class ScatterToolDensity : uint8_t
@@ -62,6 +58,15 @@ extern uint8_t gSceneryPlaceRotation;
 extern uint8_t gSceneryGhostType;
 extern CoordsXYZ gSceneryGhostPosition;
 extern uint8_t gSceneryGhostWallRotation;
+
+struct TrackAttachmentGhost
+{
+    CoordsXYZD origin;
+    OpenRCT2::TrackElemType trackType{};
+    OpenRCT2::ObjectEntryIndex entryIndex = OpenRCT2::kObjectEntryIndexNull;
+    OpenRCT2::TrackAttachmentSides sides;
+};
+extern TrackAttachmentGhost gTrackAttachmentGhost;
 
 extern int16_t gSceneryShiftPressed;
 extern int16_t gSceneryShiftPressX;

@@ -29,10 +29,13 @@
 #include "../object/SceneryGroupEntry.h"
 #include "../object/SmallSceneryEntry.h"
 #include "../object/WallSceneryEntry.h"
+#include "../ride/RideConstruction.h"
 #include "../world/ScenerySelection.h"
 #include "Map.h"
 #include "tile_element/PathElement.h"
 #include "tile_element/SmallSceneryElement.h"
+
+#include <utility>
 
 uint8_t gSceneryQuadrant;
 
@@ -44,6 +47,8 @@ uint8_t gSceneryPlaceRotation;
 uint8_t gSceneryGhostType;
 CoordsXYZ gSceneryGhostPosition;
 uint8_t gSceneryGhostWallRotation;
+
+TrackAttachmentGhost gTrackAttachmentGhost;
 
 int16_t gSceneryShiftPressed;
 int16_t gSceneryShiftPressX;
@@ -289,6 +294,14 @@ void SceneryRemoveGhostToolPlacement()
         removeSceneryAction.SetFlags({ CommandFlag::allowDuringPaused, CommandFlag::noSpend, CommandFlag::ghost });
         GameActions::Execute(&removeSceneryAction, gameState);
     }
+
+    if (gSceneryGhostType & SCENERY_GHOST_FLAG_5)
+    {
+        gSceneryGhostType &= ~SCENERY_GHOST_FLAG_5;
+
+        const auto ghost = std::exchange(gTrackAttachmentGhost, {});
+        GetTrackElementOriginAndApplyChanges(ghost.origin, ghost.trackType, 0, nullptr, {});
+    }
 }
 
 bool IsSceneryAvailableToBuild(const ScenerySelection& item)
@@ -333,6 +346,8 @@ static size_t GetMaxObjectsForSceneryType(const uint8_t sceneryType)
             return kMaxLargeSceneryObjects;
         case SCENERY_TYPE_BANNER:
             return kMaxBannerObjects;
+        case SCENERY_TYPE_TRACK_ATTACHMENT:
+            return kMaxTrackAttachmentObjects;
         default:
             return 0;
     }
@@ -352,6 +367,8 @@ static bool IsSceneryEntryValid(const ScenerySelection& item)
             return OpenRCT2::ObjectEntryManager::GetObjectEntry<LargeSceneryEntry>(item.EntryIndex) != nullptr;
         case SCENERY_TYPE_BANNER:
             return OpenRCT2::ObjectEntryManager::GetObjectEntry<BannerSceneryEntry>(item.EntryIndex) != nullptr;
+        case SCENERY_TYPE_TRACK_ATTACHMENT:
+            return OpenRCT2::ObjectEntryManager::GetObjectEntry<TrackAttachmentEntry>(item.EntryIndex) != nullptr;
         default:
             return false;
     }
@@ -404,6 +421,7 @@ bool ObjectTypeCanBeRestricted(ObjectType objectType)
         case ObjectType::walls:
         case ObjectType::banners:
         case ObjectType::pathAdditions:
+        case ObjectType::trackAttachments:
             return true;
         default:
             return false;
@@ -473,6 +491,13 @@ static MiscScenery GetAllMiscScenery()
                 case ObjectType::pathAdditions:
                 {
                     const auto* objectEntry = OpenRCT2::ObjectEntryManager::GetObjectEntry<PathAdditionEntry>(i);
+                    if (objectEntry != nullptr)
+                        linkedSceneryGroup = objectEntry->scenery_tab_id;
+                    break;
+                }
+                case ObjectType::trackAttachments:
+                {
+                    const auto* objectEntry = OpenRCT2::ObjectEntryManager::GetObjectEntry<TrackAttachmentEntry>(i);
                     if (objectEntry != nullptr)
                         linkedSceneryGroup = objectEntry->scenery_tab_id;
                     break;
@@ -555,6 +580,8 @@ ObjectType GetObjectTypeFromSceneryType(uint8_t type)
             return ObjectType::largeScenery;
         case SCENERY_TYPE_BANNER:
             return ObjectType::banners;
+        case SCENERY_TYPE_TRACK_ATTACHMENT:
+            return ObjectType::trackAttachments;
         default:
             throw std::runtime_error("Invalid scenery type");
     }
@@ -574,6 +601,8 @@ uint8_t GetSceneryTypeFromObjectType(ObjectType type)
             return SCENERY_TYPE_LARGE;
         case ObjectType::banners:
             return SCENERY_TYPE_BANNER;
+        case ObjectType::trackAttachments:
+            return SCENERY_TYPE_TRACK_ATTACHMENT;
         default:
             throw std::runtime_error("Invalid object type");
     }

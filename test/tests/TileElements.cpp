@@ -173,3 +173,21 @@ TEST_F(TileElementWantsFootpathConnection, MapEdge)
     // The tile in the -X direction is a normal tile and should not be marked as an edge
     EXPECT_FALSE(edges & (1 << 2));
 }
+
+TEST(TrackElementAttachment, StoresEntryAndSidesNextToRideType)
+{
+    TrackElement trackElement{};
+    trackElement.setRideType(42);
+    EXPECT_EQ(trackElement.getAttachmentEntryIndex(), kObjectEntryIndexNull);
+    EXPECT_TRUE(trackElement.getAttachmentSides().isEmpty());
+
+    trackElement.setAttachment(63, TrackAttachmentSide::right);
+    EXPECT_EQ(trackElement.getRideType(), 42);
+    EXPECT_EQ(trackElement.getAttachmentEntryIndex(), 63);
+    EXPECT_FALSE(trackElement.getAttachmentSides().has(TrackAttachmentSide::left));
+    EXPECT_TRUE(trackElement.getAttachmentSides().has(TrackAttachmentSide::right));
+
+    trackElement.removeAttachment();
+    EXPECT_EQ(trackElement.getRideType(), 42);
+    EXPECT_EQ(trackElement.getAttachmentEntryIndex(), kObjectEntryIndexNull);
+}

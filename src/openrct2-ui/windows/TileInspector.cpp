@@ -465,9 +465,10 @@ namespace OpenRCT2::Ui::Windows
     };
 
     static constexpr ViewportInteractionItems kViewportInteractionFlags{
-        ViewportInteractionItem::terrain,  ViewportInteractionItem::ride,         ViewportInteractionItem::scenery,
-        ViewportInteractionItem::footpath, ViewportInteractionItem::pathAddition, ViewportInteractionItem::parkEntrance,
-        ViewportInteractionItem::wall,     ViewportInteractionItem::largeScenery, ViewportInteractionItem::banner
+        ViewportInteractionItem::terrain,        ViewportInteractionItem::ride,         ViewportInteractionItem::scenery,
+        ViewportInteractionItem::footpath,       ViewportInteractionItem::pathAddition, ViewportInteractionItem::parkEntrance,
+        ViewportInteractionItem::wall,           ViewportInteractionItem::largeScenery, ViewportInteractionItem::banner,
+        ViewportInteractionItem::trackAttachment
     };
 
     static constexpr WidgetIndex kDisabledWidgetsDefault[] = {

@@ -679,6 +679,10 @@ namespace OpenRCT2
             {
                 trackElement->setBrakeBoosterSpeed(static_cast<uint8_t>(extra_params & 0xFF));
             }
+            if (flags.has(TrackElementSetFlag::attachment))
+            {
+                trackElement->setAttachment(extra_params & 0xFF, TrackAttachmentSides(static_cast<uint8_t>(extra_params >> 8)));
+            }
         }
         return retCoordsXYZ;
     }

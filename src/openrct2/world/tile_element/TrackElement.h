@@ -11,6 +11,7 @@
 
 #include "../../Identifiers.h"
 #include "../../core/FlagHolder.hpp"
+#include "../../object/TrackAttachmentEntry.h"
 #include "TileElementBase.h"
 
 using ride_type_t = uint16_t;
@@ -38,6 +39,9 @@ namespace OpenRCT2
     constexpr uint8_t kTrackElementColourDoorAMask = 0b00011100;
     constexpr uint8_t kTrackElementColourDoorBMask = 0b11100000;
     constexpr uint8_t kTrackElementColourSeatRotationMask = 0b11110000;
+
+    constexpr uint8_t kTrackElementAttachmentEntryMask = 0b00111111;
+    constexpr uint8_t kTrackElementAttachmentSidesShift = 6;
 
     constexpr int32_t kLandEdgeDoorFrameClosed = 0;
     constexpr int32_t kLandEdgeDoorFrameOpening = 1;
@@ -78,7 +82,8 @@ namespace OpenRCT2
         };
         TrackTileElementFlags flags2;
         RideId rideIndex;
-        ride_type_t rideType;
+        uint8_t rideType;
+        uint8_t attachment;
 
     public:
         TrackElemType getTrackType() const;
@@ -143,6 +148,11 @@ namespace OpenRCT2
         uint8_t getDoorBState() const;
         void setDoorAState(uint8_t newState);
         void setDoorBState(uint8_t newState);
+
+        ObjectEntryIndex getAttachmentEntryIndex() const;
+        TrackAttachmentSides getAttachmentSides() const;
+        void setAttachment(ObjectEntryIndex entryIndex, TrackAttachmentSides sides);
+        void removeAttachment();
 
         bool isStation() const;
         bool isBlockStart() const;

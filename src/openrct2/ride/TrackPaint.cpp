@@ -21,6 +21,7 @@
 #include "../paint/support/MetalSupports.h"
 #include "../paint/tile_element/Paint.TileElement.h"
 #include "../paint/tile_element/Paint.Track.h"
+#include "../paint/tile_element/Paint.TrackAttachment.h"
 #include "../paint/tile_element/Segment.h"
 #include "../paint/track/Segment.h"
 #include "../paint/track/Support.h"
@@ -2022,6 +2023,8 @@ void PaintTrack(PaintSession& session, Direction direction, int32_t height, cons
         trackType = uncoverTrackType(trackType);
         TrackPaintFunction paintFunction = GetTrackPaintFunction(trackDrawerEntry.trackStyle, trackType);
         paintFunction(session, *ride, trackSequence, direction, height, trackElement, trackDrawerEntry.supportType);
+
+        PaintTrackAttachment(session, direction, height, trackElement);
     }
 }
 

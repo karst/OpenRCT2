@@ -157,6 +157,7 @@ namespace OpenRCT2::Ui::Windows
         { STR_OBJECT_SELECTION_SMALL_SCENERY,     ObjectType::smallScenery,     FILTER_NONE, SPR_TAB_SCENERY_TREES,      1, 1 },
         { STR_OBJECT_SELECTION_LARGE_SCENERY,     ObjectType::largeScenery,     FILTER_NONE, SPR_TAB_SCENERY_URBAN,      1, 1 },
         { STR_OBJECT_SELECTION_WALLS_FENCES,      ObjectType::walls,            FILTER_NONE, SPR_TAB_SCENERY_WALLS,      1, 1 },
+        { STR_OBJECT_SELECTION_TRACK_ATTACHMENTS, ObjectType::trackAttachments, FILTER_NONE, SPR_TAB_RIDES_ROLLER_COASTERS_0, 10, 2 },
     };
 
     static constexpr ObjectSubTab kPathObjectSubTabs[] = {

@@ -30,6 +30,7 @@
 #include "SceneryGroupObject.h"
 #include "SceneryObject.h"
 #include "SmallSceneryEntry.h"
+#include "TrackAttachmentEntry.h"
 #include "WallSceneryEntry.h"
 
 #include <algorithm>
@@ -512,6 +513,7 @@ namespace OpenRCT2
             UpdateSceneryGroupIndexes<WallSceneryEntry>(ObjectType::walls);
             UpdateSceneryGroupIndexes<BannerSceneryEntry>(ObjectType::banners);
             UpdateSceneryGroupIndexes<PathAdditionEntry>(ObjectType::pathAdditions);
+            UpdateSceneryGroupIndexes<TrackAttachmentEntry>(ObjectType::trackAttachments);
 
             auto& list = GetObjectList(ObjectType::sceneryGroup);
             for (auto* loadedObject : list)

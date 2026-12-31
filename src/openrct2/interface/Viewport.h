@@ -104,7 +104,8 @@ enum class ViewportInteractionItem : uint8_t
     wall,
     largeScenery,
     label,
-    banner
+    banner,
+    trackAttachment
 };
 using ViewportInteractionItems = FlagHolder<uint16_t, ViewportInteractionItem>;
 
@@ -121,10 +122,11 @@ enum class ViewportVisibility : uint8_t
 namespace OpenRCT2
 {
     constexpr ViewportInteractionItems kViewportInteractionItemAll{
-        ViewportInteractionItem::terrain,      ViewportInteractionItem::entity,       ViewportInteractionItem::ride,
-        ViewportInteractionItem::water,        ViewportInteractionItem::scenery,      ViewportInteractionItem::footpath,
-        ViewportInteractionItem::pathAddition, ViewportInteractionItem::parkEntrance, ViewportInteractionItem::wall,
-        ViewportInteractionItem::largeScenery, ViewportInteractionItem::label,        ViewportInteractionItem::banner
+        ViewportInteractionItem::terrain,        ViewportInteractionItem::entity,       ViewportInteractionItem::ride,
+        ViewportInteractionItem::water,          ViewportInteractionItem::scenery,      ViewportInteractionItem::footpath,
+        ViewportInteractionItem::pathAddition,   ViewportInteractionItem::parkEntrance, ViewportInteractionItem::wall,
+        ViewportInteractionItem::largeScenery,   ViewportInteractionItem::label,        ViewportInteractionItem::banner,
+        ViewportInteractionItem::trackAttachment
     };
 
     struct InteractionInfo

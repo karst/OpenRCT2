@@ -147,6 +147,8 @@ namespace OpenRCT2::Network
                 GameCommand::setSignName,
                 GameCommand::setBannerStyle,
                 GameCommand::setSignStyle,
+                GameCommand::placeTrackAttachment,
+                GameCommand::removeTrackAttachment,
             },
         },
         NetworkAction{

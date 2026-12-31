@@ -552,6 +552,8 @@ bool ResearchIsInvented(ObjectType objectType, ObjectEntryIndex index)
             return SceneryIsInvented({ SCENERY_TYPE_BANNER, index });
         case ObjectType::pathAdditions:
             return SceneryIsInvented({ SCENERY_TYPE_PATH_ITEM, index });
+        case ObjectType::trackAttachments:
+            return SceneryIsInvented({ SCENERY_TYPE_TRACK_ATTACHMENT, index });
         default:
             return true;
     }

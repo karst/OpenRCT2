@@ -57,6 +57,7 @@ namespace OpenRCT2
         seatRotation,
         brakeClosed,
         brakeBoosterSpeed,
+        attachment,
     };
     using TrackElementSetFlags = FlagHolder<uint16_t, TrackElementSetFlag>;
 

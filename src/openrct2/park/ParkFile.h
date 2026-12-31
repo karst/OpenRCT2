@@ -19,14 +19,16 @@ namespace OpenRCT2
     struct ObjectRepositoryItem;
 
     // Current version that is saved.
-    constexpr uint32_t kParkFileCurrentVersion = 64;
+    constexpr uint32_t kParkFileCurrentVersion = 65;
 
     // The minimum version that is forwards compatible with the current version.
-    constexpr uint32_t kParkFileMinVersion = 64;
+    constexpr uint32_t kParkFileMinVersion = 65;
 
     // The minimum version that is backwards compatible with the current version.
     // If this is increased beyond 0, uncomment the checks in ParkFile.cpp and Context.cpp!
     constexpr uint32_t kParkFileMinSupportedVersion = 0x0;
+
+    constexpr uint32_t kTrackAttachmentsVersion = 65;
 
     constexpr uint32_t kParkFileMagic = 0x4B524150; // PARK
 

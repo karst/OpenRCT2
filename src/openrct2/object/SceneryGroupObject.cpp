@@ -88,6 +88,8 @@ namespace OpenRCT2
                 return SCENERY_TYPE_BANNER;
             case ObjectType::pathAdditions:
                 return SCENERY_TYPE_PATH_ITEM;
+            case ObjectType::trackAttachments:
+                return SCENERY_TYPE_TRACK_ATTACHMENT;
             default:
                 return std::nullopt;
         }

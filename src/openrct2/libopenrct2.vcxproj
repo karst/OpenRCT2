@@ -166,6 +166,8 @@
     <ClInclude Include="actions\terraform\WaterLowerAction.h" />
     <ClInclude Include="actions\terraform\WaterRaiseAction.h" />
     <ClInclude Include="actions\terraform\WaterSetHeightAction.h" />
+    <ClInclude Include="actions\track\TrackAttachmentPlaceAction.h" />
+    <ClInclude Include="actions\track\TrackAttachmentRemoveAction.h" />
     <ClInclude Include="actions\track\TrackDesignAction.h" />
     <ClInclude Include="actions\track\TrackPlaceAction.h" />
     <ClInclude Include="actions\track\TrackRemoveAction.h" />
@@ -396,6 +398,8 @@
     <ClInclude Include="object\StringTable.h" />
     <ClInclude Include="object\TerrainEdgeObject.h" />
     <ClInclude Include="object\TerrainSurfaceObject.h" />
+    <ClInclude Include="object\TrackAttachmentEntry.h" />
+    <ClInclude Include="object\TrackAttachmentObject.h" />
     <ClInclude Include="object\WallSceneryEntry.h" />
     <ClInclude Include="object\WallObject.h" />
     <ClInclude Include="object\WaterEntry.h" />
@@ -431,6 +435,7 @@
     <ClInclude Include="paint\tile_element\Paint.PathAddition.h" />
     <ClInclude Include="paint\tile_element\Paint.Surface.h" />
     <ClInclude Include="paint\tile_element\Paint.TileElement.h" />
+    <ClInclude Include="paint\tile_element\Paint.TrackAttachment.h" />
     <ClInclude Include="paint\tile_element\Paint.Track.h" />
     <ClInclude Include="paint\tile_element\Paint.Tunnel.h" />
     <ClInclude Include="paint\tile_element\Paint.Wall.h" />
@@ -843,6 +848,8 @@
     <ClCompile Include="actions\terraform\WaterLowerAction.cpp" />
     <ClCompile Include="actions\terraform\WaterRaiseAction.cpp" />
     <ClCompile Include="actions\terraform\WaterSetHeightAction.cpp" />
+    <ClCompile Include="actions\track\TrackAttachmentPlaceAction.cpp" />
+    <ClCompile Include="actions\track\TrackAttachmentRemoveAction.cpp" />
     <ClCompile Include="actions\track\TrackDesignAction.cpp" />
     <ClCompile Include="actions\track\TrackPlaceAction.cpp" />
     <ClCompile Include="actions\track\TrackRemoveAction.cpp" />
@@ -1027,6 +1034,7 @@
     <ClCompile Include="object\StringTable.cpp" />
     <ClCompile Include="object\TerrainEdgeObject.cpp" />
     <ClCompile Include="object\TerrainSurfaceObject.cpp" />
+    <ClCompile Include="object\TrackAttachmentObject.cpp" />
     <ClCompile Include="object\WallObject.cpp" />
     <ClCompile Include="object\WaterEntry.cpp" />
     <ClCompile Include="object\WaterObject.cpp" />
@@ -1062,6 +1070,7 @@
     <ClCompile Include="paint\tile_element\Paint.SmallScenery.cpp" />
     <ClCompile Include="paint\tile_element\Paint.Surface.cpp" />
     <ClCompile Include="paint\tile_element\Paint.TileElement.cpp" />
+    <ClCompile Include="paint\tile_element\Paint.TrackAttachment.cpp" />
     <ClCompile Include="paint\tile_element\Paint.Wall.cpp" />
     <ClCompile Include="paint\tile_element\Paint.Tunnel.cpp" />
     <ClCompile Include="paint\track\coaster\AirPoweredVerticalCoaster.cpp" />

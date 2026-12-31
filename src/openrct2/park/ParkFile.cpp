@@ -1330,6 +1330,10 @@ namespace OpenRCT2
                                 {
                                     it.element->setInvisible(true);
                                 }
+                                if (targetVersion < kTrackAttachmentsVersion)
+                                {
+                                    trackElement->removeAttachment();
+                                }
                                 if (targetVersion < kBlockBrakeImprovementsVersion)
                                 {
                                     if (trackType == TrackElemType::brakes)

@@ -1419,6 +1419,7 @@ namespace OpenRCT2
                 }
                 break;
             case ViewportInteractionItem::ride:
+            case ViewportInteractionItem::trackAttachment:
                 if (viewFlags.has(ViewportFlag::hideRides) || clipped)
                 {
                     return viewFlags.has(ViewportFlag::invisibleRides) ? VisibilityKind::hidden : VisibilityKind::partial;
@@ -1476,7 +1477,7 @@ namespace OpenRCT2
     static bool PSInteractionTypeIsInFilter(PaintStruct* ps, ViewportInteractionItems filter)
     {
         return (ps->InteractionItem != ViewportInteractionItem::none && ps->InteractionItem != ViewportInteractionItem::label
-                && ps->InteractionItem <= ViewportInteractionItem::banner)
+                && ps->InteractionItem <= ViewportInteractionItem::trackAttachment)
             && filter.has(ps->InteractionItem);
     }
 

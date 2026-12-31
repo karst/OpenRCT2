@@ -12,6 +12,8 @@
 #include "../../ride/RideData.h"
 #include "../../ride/Track.h"
 
+#include <limits>
+
 namespace OpenRCT2
 {
     bool TrackElement::hasChain() const
@@ -130,7 +132,31 @@ namespace OpenRCT2
 
     void TrackElement::setRideType(const ride_type_t newRideType)
     {
-        rideType = newRideType;
+        static_assert(RIDE_TYPE_COUNT < std::numeric_limits<uint8_t>::max());
+        rideType = static_cast<uint8_t>(newRideType);
+    }
+
+    ObjectEntryIndex TrackElement::getAttachmentEntryIndex() const
+    {
+        if (getAttachmentSides().isEmpty())
+            return kObjectEntryIndexNull;
+
+        return attachment & kTrackElementAttachmentEntryMask;
+    }
+
+    TrackAttachmentSides TrackElement::getAttachmentSides() const
+    {
+        return TrackAttachmentSides(static_cast<uint8_t>(attachment >> kTrackElementAttachmentSidesShift));
+    }
+
+    void TrackElement::setAttachment(ObjectEntryIndex entryIndex, TrackAttachmentSides sides)
+    {
+        attachment = (entryIndex & kTrackElementAttachmentEntryMask) | (sides.holder << kTrackElementAttachmentSidesShift);
+    }
+
+    void TrackElement::removeAttachment()
+    {
+        attachment = 0;
     }
 
     uint8_t TrackElement::getSequenceIndex() const
