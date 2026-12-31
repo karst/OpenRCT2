@@ -25,6 +25,8 @@
 #include "RideData.h"
 #include "TrackIteration.h"
 
+#include <algorithm>
+
 using namespace OpenRCT2;
 using namespace OpenRCT2::Audio;
 
@@ -749,6 +751,14 @@ void Vehicle::UpdateWaitingToDepart()
     {
         if (!(currentStation.depart & kStationDepartFlag))
             return;
+    }
+
+    // Block sectioned rides already keep the block before the track switch closed
+    if (!curRide->isBlockSectioned() && std::ranges::any_of(curRide->trackSwitches, [](const TrackSwitch& trackSwitch) {
+            return trackSwitch.state != TrackSwitchState::home;
+        }))
+    {
+        return;
     }
 
     if (curRide->getRideTypeDescriptor().flags.has(RtdFlag::canSynchroniseWithAdjacentStations))

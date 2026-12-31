@@ -2538,7 +2538,8 @@ namespace OpenRCT2::Ui::Windows
                 if (trackType == TrackElemType::blockBrakes || trackType == TrackElemType::cableLiftHill
                     || trackType == TrackElemType::up25ToFlat || trackType == TrackElemType::up60ToFlat
                     || trackType == TrackElemType::diagUp25ToFlat || trackType == TrackElemType::diagUp60ToFlat
-                    || trackType == TrackElemType::diagBlockBrakes || trackType == TrackElemType::blockBooster)
+                    || trackType == TrackElemType::diagBlockBrakes || trackType == TrackElemType::blockBooster
+                    || trackType == TrackElemType::switchTrackBooster)
                 {
                     if (rtd.SupportsTrackGroup(TrackGroup::blockBrakes) && vehicle->velocity == 0)
                     {

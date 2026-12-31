@@ -382,6 +382,9 @@ namespace OpenRCT2::Ui::Windows
     void WindowTrackDesignListReloadTracks();
     void WindowTrackDesignListSetBeingUpdated(bool beingUpdated);
 
+    // TrackSwitch
+    WindowBase* TrackSwitchOpen();
+
     // Transparency
     WindowBase* TransparencyOpen();
 

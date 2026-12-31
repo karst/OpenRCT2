@@ -137,6 +137,19 @@ namespace OpenRCT2
         return (trackType == TrackElemType::leftReverser) || (trackType == TrackElemType::rightReverser);
     }
 
+    bool trackTypeIsSwitch(TrackElemType trackType)
+    {
+        switch (trackType)
+        {
+            case TrackElemType::switchTrack:
+            case TrackElemType::switchTrackBooster:
+            case TrackElemType::switchTrackRails:
+                return true;
+            default:
+                return false;
+        }
+    }
+
     bool trackTypeHasSpeedSetting(TrackElemType trackType)
     {
         return trackTypeIsBooster(trackType) || trackTypeIsBrakes(trackType) || trackTypeIsBlockBrakes(trackType);

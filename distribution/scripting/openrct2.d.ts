@@ -418,6 +418,8 @@ declare global {
         queryAction(action: "trackremove", args: TrackRemoveArgs, callback?: (result: GameActionResult) => void): void;
         queryAction(action: "tracksetbrakespeed", args: TrackSetBrakeSpeedArgs, callback?: (result: GameActionResult) => void): void;
         queryAction(action: "tracksetbrakemode", args: TrackSetBrakeModeArgs, callback?: (result: GameActionResult) => void): void;
+        queryAction(action: "trackswitchplace", args: TrackSwitchPlaceArgs, callback?: (result: GameActionResult) => void): void;
+        queryAction(action: "trackswitchsetsettings", args: TrackSwitchSetSettingsArgs, callback?: (result: GameActionResult) => void): void;
         queryAction(action: "wallplace", args: WallPlaceArgs, callback?: (result: BannerCreateActionResult) => void): void;
         queryAction(action: "wallremove", args: WallRemoveArgs, callback?: (result: GameActionResult) => void): void;
         queryAction(action: "wallsetcolour", args: WallSetColourArgs, callback?: (result: GameActionResult) => void): void;
@@ -512,6 +514,8 @@ declare global {
         executeAction(action: "trackremove", args: TrackRemoveArgs, callback?: (result: GameActionResult) => void): void;
         executeAction(action: "tracksetbrakespeed", args: TrackSetBrakeSpeedArgs, callback?: (result: GameActionResult) => void): void;
         executeAction(action: "tracksetbrakemode", args: TrackSetBrakeModeArgs, callback?: (result: GameActionResult) => void): void;
+        executeAction(action: "trackswitchplace", args: TrackSwitchPlaceArgs, callback?: (result: GameActionResult) => void): void;
+        executeAction(action: "trackswitchsetsettings", args: TrackSwitchSetSettingsArgs, callback?: (result: GameActionResult) => void): void;
         executeAction(action: "wallplace", args: WallPlaceArgs, callback?: (result: BannerCreateActionResult) => void): void;
         executeAction(action: "wallremove", args: WallRemoveArgs, callback?: (result: GameActionResult) => void): void;
         executeAction(action: "wallsetcolour", args: WallSetColourArgs, callback?: (result: GameActionResult) => void): void;
@@ -781,6 +785,8 @@ declare global {
         "trackremove" |
         "tracksetbrakespeed" |
         "tracksetbrakemode" |
+        "trackswitchplace" |
+        "trackswitchsetsettings" |
         "wallplace" |
         "wallremove" |
         "wallsetcolour" |
@@ -1610,6 +1616,28 @@ declare global {
         z: number;
         trackType: number;
         brakeMode: number;
+    }
+
+    interface TrackSwitchSetSettingsArgs extends GameActionArgs {
+        ride: number;
+        x: number;
+        y: number;
+        z: number;
+        /** Number of tiles, including the block booster at the end. */
+        length: number;
+        /** Number of tiles the track moves sideways, positive for right and negative for left. */
+        width: number;
+        moveSpeed: number;
+        launchSpeed: number;
+        /** 0 = forwards, 1 = forwards and boost in both directions, 2 = backwards. */
+        launchMode: number;
+        /** Seconds between the train stopping and the track starting to move. */
+        waitTime: number;
+    }
+
+    interface TrackSwitchPlaceArgs extends TrackSwitchSetSettingsArgs {
+        direction: Direction;
+        colour: number;
     }
 
     interface WallPlaceArgs extends GameActionArgs {

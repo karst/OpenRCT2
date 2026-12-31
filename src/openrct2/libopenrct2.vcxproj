@@ -170,6 +170,9 @@
     <ClInclude Include="actions\track\TrackPlaceAction.h" />
     <ClInclude Include="actions\track\TrackRemoveAction.h" />
     <ClInclude Include="actions\track\TrackSetBrakeModeAction.h" />
+    <ClInclude Include="actions\track\TrackSwitchPieces.h" />
+    <ClInclude Include="actions\track\TrackSwitchPlaceAction.h" />
+    <ClInclude Include="actions\track\TrackSwitchSetSettingsAction.h" />
     <ClInclude Include="actions\track\TrackSetBrakeSpeedAction.h" />
     <ClInclude Include="AssetPack.h" />
     <ClInclude Include="AssetPackManager.h" />
@@ -609,6 +612,7 @@
     <ClInclude Include="ride\TrackIteration.h" />
     <ClInclude Include="ride\TrackPaint.h" />
     <ClInclude Include="ride\TrackStyle.h" />
+    <ClInclude Include="ride\TrackSwitch.h" />
     <ClInclude Include="ride\TrainManager.h" />
     <ClInclude Include="ride\Vehicle.h" />
     <ClInclude Include="ride\VehicleColour.h" />
@@ -847,6 +851,9 @@
     <ClCompile Include="actions\track\TrackPlaceAction.cpp" />
     <ClCompile Include="actions\track\TrackRemoveAction.cpp" />
     <ClCompile Include="actions\track\TrackSetBrakeModeAction.cpp" />
+    <ClCompile Include="actions\track\TrackSwitchPieces.cpp" />
+    <ClCompile Include="actions\track\TrackSwitchPlaceAction.cpp" />
+    <ClCompile Include="actions\track\TrackSwitchSetSettingsAction.cpp" />
     <ClCompile Include="actions\track\TrackSetBrakeSpeedAction.cpp" />
     <ClCompile Include="AssetPack.cpp" />
     <ClCompile Include="AssetPackManager.cpp" />
@@ -1212,6 +1219,7 @@
     <ClCompile Include="ride\TrackIteration.cpp" />
     <ClCompile Include="ride\TrackPaint.cpp" />
     <ClCompile Include="ride\TrackStyle.cpp" />
+    <ClCompile Include="ride\TrackSwitch.cpp" />
     <ClCompile Include="ride\TrainManager.cpp" />
     <ClCompile Include="ride\Vehicle.BoatHire.cpp" />
     <ClCompile Include="ride\Vehicle.Collision.cpp" />

@@ -38,6 +38,7 @@ namespace OpenRCT2
             case TrackElemType::blockBrakes:
             case TrackElemType::diagBlockBrakes:
             case TrackElemType::blockBooster:
+            case TrackElemType::switchTrackBooster:
                 return true;
             case TrackElemType::up25ToFlat:
             case TrackElemType::up60ToFlat:

@@ -184,6 +184,7 @@ namespace OpenRCT2::Ui::Windows
         WindowClass::ride,
         WindowClass::rideList,
         WindowClass::rideConstruction,
+        WindowClass::trackSwitch,
         WindowClass::trackDesignPlace,
         WindowClass::constructRide,
         WindowClass::trackDesignList,

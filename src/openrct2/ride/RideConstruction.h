@@ -35,9 +35,11 @@ namespace OpenRCT2
     struct TrackDrawerDescriptor;
     struct TrackDrawerEntry;
     struct TileElement;
+    struct TrackSwitchSettings;
 
     enum class EntranceType : uint8_t;
     enum class TrackElemType : uint16_t;
+    enum class TrackSwitchLane : uint8_t;
 
     namespace TrackMetadata
     {
@@ -125,6 +127,7 @@ namespace OpenRCT2
 
     extern uint8_t _currentBrakeSpeed;
     extern uint8_t _currentBrakeMode;
+    extern TrackSwitchSettings _currentTrackSwitchSettings;
     extern RideColourScheme _currentColourScheme;
     extern uint8_t _currentSeatRotationAngle;
 
@@ -147,6 +150,10 @@ namespace OpenRCT2
 
     void RideSelectNextSection();
     void RideSelectPreviousSection();
+    // Continue building behind the away lane of a track switch, for trains that leave it in reverse
+    bool RideSelectBehindTrackSwitch(const CoordsXYZ& location);
+    // A track switch is selected as a whole: it is entered in the home lane, and left in the away lane
+    CoordsXYE trackSwitchGetPieceForSelection(const CoordsXYE& piece, TrackSwitchLane lane);
 
     bool RideModify(const CoordsXYE& input);
 

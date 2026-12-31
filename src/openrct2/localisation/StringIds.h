@@ -1802,6 +1802,11 @@ enum : StringId
 
     STR_BLOCK_BOOSTER = 7114,
 
+    STR_TRACK_SWITCH = 7121,
+    STR_TRAIN_TOO_LONG_FOR_TRACK_SWITCH = 7122,
+    STR_TRACK_SWITCH_ONLY_ONE_TRAIN = 7123,
+    STR_TRACK_SWITCH_UNSUPPORTED_TRACK_DESIGN = 7124,
+
     // Have to include resource strings (from scenarios and objects) for the time being now that language is partially working
     /* MAX_STR_COUNT = 32768 */ // MAX_STR_COUNT - upper limit for number of strings, not the current count strings
 };

@@ -383,7 +383,14 @@ namespace OpenRCT2
 
         blockBooster = 350,
 
-        count = 351,
+        // Straight piece of a track switch
+        switchTrack = 351,
+        // Last piece of a track switch
+        switchTrackBooster = 352,
+        // The tiles between the two positions of a track switch
+        switchTrackRails = 353,
+
+        count = 354,
 
         none = 65535,
     };
@@ -395,6 +402,7 @@ namespace OpenRCT2
     bool trackTypeIsBlockBrakes(TrackElemType trackType);
     bool trackTypeIsBooster(TrackElemType trackType);
     bool trackTypeIsReverser(TrackElemType trackType);
+    bool trackTypeIsSwitch(TrackElemType trackType);
     bool trackTypeHasSpeedSetting(TrackElemType trackType);
     bool trackTypeIsHelix(TrackElemType trackType);
 } // namespace OpenRCT2

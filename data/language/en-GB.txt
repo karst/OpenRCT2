@@ -3895,3 +3895,24 @@ STR_7117    :Always stop at block
 STR_7118    :Leave in reverse direction
 STR_7119    :Delay time
 STR_7120    :{COMMA1DP16} s
+STR_7121    :Track switch
+STR_7122    :Train is too long for the track switch
+STR_7123    :Rides with a track switch can only run multiple trains in a block sectioned mode
+STR_7124    :Track design files cannot store rides with a track switch
+STR_7125    :Length:
+STR_7126    :Length of the track that moves, including the block booster at the end. The whole train has to fit on it.
+STR_7127    :Width:
+STR_7128    :Distance the track moves sideways
+STR_7129    :Direction:
+STR_7130    :Left
+STR_7131    :Right
+STR_7132    :Waiting time:
+STR_7133    :Time between the train stopping and the track starting to move
+STR_7134    :Movement speed:
+STR_7135    :Launch speed:
+STR_7136    :Launch forwards
+STR_7137    :Launch forwards, boost in both directions
+STR_7138    :Launch backwards
+STR_7139    :Build track behind launch position
+STR_7140    :Continue building behind the switch, for example a spike for trains that roll back
+STR_7141    :Minimum length for current trains: {COMMA16}

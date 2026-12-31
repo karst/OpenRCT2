@@ -101,6 +101,8 @@ namespace OpenRCT2
         setRestrictedScenery,
         setRideVisibility,
         setBrakesMode,
+        placeTrackSwitch,
+        setTrackSwitchSettings,
         count,
     };
 }

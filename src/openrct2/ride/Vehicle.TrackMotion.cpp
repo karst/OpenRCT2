@@ -28,6 +28,8 @@
 #include "VehicleGeometry.h"
 #include "ted/TrackElementDescriptor.h"
 
+#include <algorithm>
+
 namespace OpenRCT2
 {
     using namespace OpenRCT2::Audio;
@@ -52,6 +54,8 @@ namespace OpenRCT2
     constexpr int32_t kBlockBoosterStopProgress = 8;
     constexpr int32_t kBlockBoosterHardBrakingSpeed = 650000;
     constexpr int32_t kBlockBoosterDelayedLeaveSpeed = 2 << kTrackSpeedShiftAmount;
+    constexpr int32_t kTrackSwitchApproachSpeed = 2.0_mph;
+    constexpr int32_t kTrackSwitchSpeedPerStep = 0.25_mph;
     constexpr int16_t kVehicleMaxSpinSpeedWaterRide = 512;
     constexpr int16_t kVehicleMinSpinSpeedWaterRide = -kVehicleMaxSpinSpeedWaterRide;
 
@@ -265,6 +269,86 @@ namespace OpenRCT2
     }
 
     /**
+     * The highest speed at which a train can still stop in time. Low enough to never skip the stopping point in one tick.
+     */
+    static int32_t getTrackSwitchMaxSpeed(int32_t distanceLeft)
+    {
+        return kTrackSwitchApproachSpeed + distanceLeft * kTrackSwitchSpeedPerStep;
+    }
+
+    void Vehicle::applyTrackSwitch(Ride& curRide)
+    {
+        auto* trackSwitch = trackSwitchFind(curRide, TrackLocation);
+        if (trackSwitch == nullptr)
+            return;
+
+        const auto endLocation = trackSwitch->getEnd(TrackSwitchLane::home);
+        const auto* endElement = trackSwitchGetElement(endLocation, TrackElemType::switchTrackBooster);
+        const bool isClosed = curRide.isBlockSectioned() && endElement != nullptr && endElement->isBrakeClosed();
+
+        if (trackSwitch->isInLane(TrackLocation, TrackSwitchLane::home))
+        {
+            const auto numTilesLeft = trackSwitch->settings.length - 1 - trackSwitch->getTile(TrackLocation)->row;
+            const auto distanceLeft = numTilesLeft * kCoordsXYStep + kTrackSwitchStopProgress - track_progress;
+
+            // Trains are still being distributed over the blocks, see Ride::moveTrainsToBlockBrakes().
+            if (status == Status::movingToEndOfStation)
+            {
+                if (distanceLeft > 0)
+                    return;
+
+                if (isClosed)
+                    _vehicleMotionTrackFlags |= VEHICLE_UPDATE_MOTION_TRACK_FLAG_VEHICLE_AT_BLOCK_BRAKE;
+                else
+                    trackSwitchSkipToAway(*trackSwitch, id);
+                return;
+            }
+
+            acceleration = 0;
+            if (distanceLeft > 0)
+            {
+                velocity = std::clamp(velocity, kTrackSwitchApproachSpeed, getTrackSwitchMaxSpeed(distanceLeft));
+                return;
+            }
+
+            velocity = 0;
+            trackSwitchTrainStopped(*trackSwitch, id);
+            _vehicleMotionTrackFlags |= VEHICLE_UPDATE_MOTION_TRACK_FLAG_VEHICLE_AT_BLOCK_BRAKE;
+            return;
+        }
+
+        if (status == Status::movingToEndOfStation || trackSwitch->train != id)
+            return;
+
+        acceleration = 0;
+        if (isClosed)
+        {
+            velocity = 0;
+            _vehicleMotionTrackFlags |= VEHICLE_UPDATE_MOTION_TRACK_FLAG_VEHICLE_AT_BLOCK_BRAKE;
+            return;
+        }
+
+        trackSwitch->train = EntityId::GetNull();
+        if (endElement != nullptr && endElement->isDeferredBlock())
+            flags.set(VehicleFlag::passedDeferredBlock);
+        velocity = trackSwitch->settings.launchMode == TrackSwitchLaunchMode::backwards ? -2.0_mph : 2.0_mph;
+    }
+
+    static bool canEnterTrack(const Ride& ride, const CoordsXYZ& location, const TrackElement& trackElement)
+    {
+        if (!trackTypeIsSwitch(trackElement.getTrackType()))
+            return true;
+
+        const auto* trackSwitch = trackSwitchFind(ride, location);
+        if (trackSwitch == nullptr)
+            return true;
+
+        const auto lane = trackSwitch->isInLane(location, TrackSwitchLane::home) ? TrackSwitchLane::home
+                                                                                 : TrackSwitchLane::away;
+        return trackSwitch->isLaneConnected(lane);
+    }
+
+    /**
      *
      *  rct2: 0x006DAC43
      */
@@ -342,6 +426,10 @@ namespace OpenRCT2
             case TrackElemType::blockBooster:
                 applyBlockBooster(*curRide, *trackElement);
                 break;
+            case TrackElemType::switchTrack:
+            case TrackElemType::switchTrackBooster:
+                applyTrackSwitch(*curRide);
+                break;
             default:
                 break;
         }
@@ -373,8 +461,7 @@ namespace OpenRCT2
         _vehicleRemainingDistance = (nextVelocity >> 10) * 42;
     }
 
-    static void blockBrakesOpenPreviousSection(
-        const Ride& ride, const CoordsXYZ& vehicleTrackLocation, TileElement* tileElement)
+    void blockBrakesOpenPreviousSection(const Ride& ride, const CoordsXYZ& vehicleTrackLocation, TileElement* tileElement)
     {
         CoordsXYZ location = vehicleTrackLocation;
         TrackElement* trackElement = trackGetPreviousBlock(location, tileElement);
@@ -401,9 +488,19 @@ namespace OpenRCT2
     }
 
     static void closeBlock(
-        const Ride& ride, const RideObjectEntry& rideEntry, const CoordsXYZ& location, TrackElement& trackElement)
+        const Ride& ride, const RideObjectEntry& rideEntry, const CoordsXYZ& location, TrackElement& trackElement,
+        bool isPlacingTrains)
     {
         const auto trackType = trackElement.getTrackType();
+        if (trackType == TrackElemType::switchTrackBooster)
+        {
+            // The previous block stays closed until the track is back in its home position
+            auto* mutableRide = GetRide(ride.id);
+            if (mutableRide != nullptr)
+                trackSwitchReleaseBlock(*mutableRide, location, isPlacingTrains);
+            return;
+        }
+
         SetBrakeClosedMultiTile(trackElement, location, true);
         if (trackTypeIsBlockBrakes(trackType) || trackType == TrackElemType::endStation
             || trackType == TrackElemType::blockBooster)
@@ -422,12 +519,13 @@ namespace OpenRCT2
     }
 
     static void closeDeferredBlock(
-        const Ride& ride, const RideObjectEntry& rideEntry, const CoordsXYZ& triggerLocation, TrackElement& trigger)
+        const Ride& ride, const RideObjectEntry& rideEntry, const CoordsXYZ& triggerLocation, TrackElement& trigger,
+        bool isPlacingTrains)
     {
         CoordsXYZ location = triggerLocation;
         TrackElement* trackElement = trackGetPreviousBlock(location, trigger.as<TileElement>());
         if (trackElement != nullptr)
-            closeBlock(ride, rideEntry, location, *trackElement);
+            closeBlock(ride, rideEntry, location, *trackElement, isPlacingTrains);
     }
 
     void Vehicle::goKartAttemptLaneSwitch()
@@ -737,6 +835,8 @@ namespace OpenRCT2
             _vehicleMotionTrackFlags |= VEHICLE_UPDATE_MOTION_TRACK_FLAG_11;
         }
 
+        const auto* trainHead = TrainHead();
+        const bool isPlacingTrains = trainHead != nullptr && trainHead->status == Status::movingToEndOfStation;
         if (trackElement->isBlockStart())
         {
             if (trackElement->isDeferredBlock())
@@ -746,7 +846,7 @@ namespace OpenRCT2
             }
             else if (next_vehicle_on_train.IsNull())
             {
-                closeBlock(curRide, rideEntry, TrackLocation, *trackElement);
+                closeBlock(curRide, rideEntry, TrackLocation, *trackElement, isPlacingTrains);
             }
         }
         else if (trackElement->isDeferredBlockTrigger() && next_vehicle_on_train.IsNull())
@@ -757,7 +857,7 @@ namespace OpenRCT2
                 // If the train rolled backwards over this trigger before, it is still on its way to the trigger it was heading
                 // for.
                 if (head->flags.has(VehicleFlag::passedDeferredBlock))
-                    closeDeferredBlock(curRide, rideEntry, TrackLocation, *trackElement);
+                    closeDeferredBlock(curRide, rideEntry, TrackLocation, *trackElement, isPlacingTrains);
                 head->flags.flip(VehicleFlag::passedDeferredBlock);
             }
         }
@@ -805,7 +905,11 @@ namespace OpenRCT2
             {
                 int32_t curZ, direction;
                 CoordsXYE xyElement = { TrackLocation, tileElement };
-                if (!trackBlockGetNext(&xyElement, &xyElement, &curZ, &direction))
+                if (!trackBlockGetNext(&xyElement, &xyElement, &curZ, &direction, TrackSwitchRoute::stayInLane))
+                {
+                    return false;
+                }
+                if (!canEnterTrack(curRide, { xyElement, curZ }, *xyElement.element->asTrack()))
                 {
                     return false;
                 }
@@ -989,6 +1093,20 @@ namespace OpenRCT2
                 {
                     acceleration = GetRideTypeDescriptor(curRide.type).LegacyBoosterSettings.BoosterAcceleration
                         << kBoosterAccelerationShiftAmount;
+                }
+            }
+            else if (trackType == TrackElemType::switchTrackBooster)
+            {
+                const auto* trackSwitch = trackSwitchFind(curRide, TrackLocation);
+                if (trackSwitch != nullptr && trackSwitch->isInLane(TrackLocation, TrackSwitchLane::away))
+                {
+                    auto boosterSpeed = GetUnifiedBoosterSpeed(curRide.type, trackSwitch->settings.launchSpeed)
+                        << kTrackSpeedShiftAmount;
+                    if (boosterSpeed > _vehicleVelocity)
+                    {
+                        acceleration = GetRideTypeDescriptor(curRide.type).LegacyBoosterSettings.BoosterAcceleration
+                            << kBoosterAccelerationShiftAmount;
+                    }
                 }
             }
             else if (rideEntry.flags.has(RideEntryFlag::riderControlsSpeed) && num_peeps > 0)
@@ -1208,7 +1326,13 @@ namespace OpenRCT2
         {
             // Loc6DBB7E:;
             TrackBeginEnd trackBeginEnd;
-            if (!trackBlockGetPrevious({ trackPos, tileElement }, &trackBeginEnd))
+            if (!trackBlockGetPrevious({ trackPos, tileElement }, &trackBeginEnd, TrackSwitchRoute::stayInLane))
+            {
+                return false;
+            }
+            if (!canEnterTrack(
+                    curRide, { trackBeginEnd.begin_x, trackBeginEnd.begin_y, trackBeginEnd.begin_z },
+                    *trackBeginEnd.begin_element->asTrack()))
             {
                 return false;
             }
@@ -1378,6 +1502,21 @@ namespace OpenRCT2
                 else if (mode == BoosterMode::bidirectional)
                 {
                     auto boosterSpeed = GetUnifiedBoosterSpeed(curRide.type, brake_speed) << kTrackSpeedShiftAmount;
+                    if (boosterSpeed > -_vehicleVelocity)
+                    {
+                        acceleration = -(
+                            GetRideTypeDescriptor(curRide.type).LegacyBoosterSettings.BoosterAcceleration
+                            << kBoosterAccelerationShiftAmount);
+                    }
+                }
+            }
+            else if (trackType == TrackElemType::switchTrackBooster)
+            {
+                const auto* trackSwitch = trackSwitchFind(curRide, TrackLocation);
+                if (trackSwitch != nullptr && trackSwitch->settings.launchMode != TrackSwitchLaunchMode::forwards)
+                {
+                    auto boosterSpeed = GetUnifiedBoosterSpeed(curRide.type, trackSwitch->settings.launchSpeed)
+                        << kTrackSpeedShiftAmount;
                     if (boosterSpeed > -_vehicleVelocity)
                     {
                         acceleration = -(

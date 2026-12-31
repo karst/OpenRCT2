@@ -99,6 +99,7 @@ namespace OpenRCT2
         restrictedObjects       = 0x37,
         pluginStorage           = 0x38,
         preview                 = 0x39,
+        trackSwitches           = 0x3A,
         packedObjects           = 0x80
         // clang-format on
     };
@@ -169,6 +170,7 @@ namespace OpenRCT2
             ReadWriteTilesChunk(gameState, os);
             ReadWriteBannersChunk(gameState, os);
             ReadWriteRidesChunk(gameState, os);
+            ReadWriteTrackSwitchesChunk(gameState, os);
             ReadWriteEntitiesChunk(gameState, os);
             ReadWriteScenarioChunk(gameState, os);
             ReadWriteGeneralChunk(gameState, os);
@@ -204,13 +206,15 @@ namespace OpenRCT2
             auto& header = os.getHeader();
             header.magic = kParkFileMagic;
             header.targetVersion = kParkFileCurrentVersion;
-            header.minVersion = kParkFileMinVersion;
+            // Older versions would treat both positions of the track as separate pieces
+            header.minVersion = hasTrackSwitches(gameState) ? kTrackSwitchVersion : kParkFileMinVersion;
 
             ReadWriteAuthoringChunk(os);
             ReadWriteObjectsChunk(os);
             ReadWriteTilesChunk(gameState, os);
             ReadWriteBannersChunk(gameState, os);
             ReadWriteRidesChunk(gameState, os);
+            ReadWriteTrackSwitchesChunk(gameState, os);
             ReadWriteEntitiesChunk(gameState, os);
             ReadWriteScenarioChunk(gameState, os);
             ReadWriteGeneralChunk(gameState, os);
@@ -1860,6 +1864,63 @@ namespace OpenRCT2
                     cs.readWrite(ride.musicTuneId);
                     cs.readWrite(ride.musicPosition);
                     return true;
+                });
+            });
+        }
+
+        static bool hasTrackSwitches(GameState_t& gameState)
+        {
+            const auto rides = RideManager(gameState);
+            return std::any_of(rides.begin(), rides.end(), [](const Ride& ride) { return !ride.trackSwitches.empty(); });
+        }
+
+        void ReadWriteTrackSwitchesChunk(GameState_t& gameState, OrcaStream& os)
+        {
+            if (os.getMode() == OrcaStream::Mode::writing && !hasTrackSwitches(gameState))
+                return;
+
+            os.readWriteChunk(ParkFileChunkType::trackSwitches, [this, &gameState](OrcaStream::ChunkStream& cs) {
+                std::vector<RideId> rideIds;
+                if (cs.getMode() == OrcaStream::Mode::writing)
+                {
+                    const auto tracklessRides = OmitTracklessRides ? GetTracklessRides() : std::vector<RideId>{};
+                    for (const auto& ride : RideManager(gameState))
+                    {
+                        if (!ride.trackSwitches.empty()
+                            && std::find(tracklessRides.begin(), tracklessRides.end(), ride.id) == tracklessRides.end())
+                        {
+                            rideIds.push_back(ride.id);
+                        }
+                    }
+                }
+                cs.readWriteVector(rideIds, [&cs](RideId& rideId) {
+                    cs.readWrite(rideId);
+                    std::vector<TrackSwitch> trackSwitches;
+                    auto* ride = GetRide(rideId);
+                    if (cs.getMode() == OrcaStream::Mode::writing && ride != nullptr)
+                        trackSwitches = ride->trackSwitches;
+
+                    cs.readWriteVector(trackSwitches, [&cs](TrackSwitch& trackSwitch) {
+                        cs.readWrite(trackSwitch.origin);
+                        cs.readWrite(trackSwitch.settings.length);
+                        cs.readWrite(trackSwitch.settings.width);
+                        cs.readWrite(trackSwitch.settings.moveSpeed);
+                        cs.readWrite(trackSwitch.settings.launchSpeed);
+                        cs.readWrite(trackSwitch.settings.launchMode);
+                        cs.readWrite(trackSwitch.settings.waitTime);
+                        cs.readWrite(trackSwitch.state);
+                        cs.readWrite(trackSwitch.progress);
+                        cs.readWrite(trackSwitch.train);
+                        cs.readWrite(trackSwitch.isReleased);
+                    });
+
+                    if (cs.getMode() == OrcaStream::Mode::reading && ride != nullptr)
+                    {
+                        std::erase_if(trackSwitches, [](const TrackSwitch& trackSwitch) {
+                            return !trackSwitch.settings.isValid() || trackSwitch.state >= TrackSwitchState::count;
+                        });
+                        ride->trackSwitches = std::move(trackSwitches);
+                    }
                 });
             });
         }

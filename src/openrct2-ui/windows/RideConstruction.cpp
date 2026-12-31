@@ -32,6 +32,7 @@
 #include <openrct2/actions/track/TrackRemoveAction.h>
 #include <openrct2/actions/track/TrackSetBrakeModeAction.h>
 #include <openrct2/actions/track/TrackSetBrakeSpeedAction.h>
+#include <openrct2/actions/track/TrackSwitchPlaceAction.h>
 #include <openrct2/audio/Audio.h>
 #include <openrct2/config/Config.h>
 #include <openrct2/core/Numerics.hpp>
@@ -232,6 +233,19 @@ namespace OpenRCT2::Ui::Windows
 
     static void WindowRideConstructionMouseUpDemolishNextPiece(const CoordsXYZD& piecePos, TrackElemType type);
     static void WindowRideConstructionUpdateActiveElements();
+
+    static CoordsXYZD GetTrackSwitchOrigin(const CoordsXYZ& trackPos, int32_t trackDirection)
+    {
+        TrackSwitch trackSwitch;
+        trackSwitch.origin = { trackPos, static_cast<Direction>(trackDirection & 3) };
+        trackSwitch.settings = _currentTrackSwitchSettings;
+        if (_rideConstructionState != RideConstructionState::back)
+            return trackSwitch.origin;
+
+        // The track in front of the switch is connected to the end of the away lane
+        const auto end = trackSwitch.getEnd(TrackSwitchLane::away);
+        return { trackPos.x * 2 - end.x, trackPos.y * 2 - end.y, trackPos.z, end.direction };
+    }
 
     static void CloseRideWindowForConstruction(RideId rideId)
     {
@@ -2306,9 +2320,15 @@ namespace OpenRCT2::Ui::Windows
                 return;
             }
 
+            MapSelection::clearSelectedTiles();
+            if (trackTypeIsSwitch(trackType))
+            {
+                selectTrackSwitchTiles(trackDirection, tileCoords);
+                return;
+            }
+
             const auto& ted = GetTrackElementDescriptor(trackType);
             trackDirection &= 3;
-            MapSelection::clearSelectedTiles();
             for (uint8_t i = 0; i < ted.sequenceData.numSequences; i++)
             {
                 CoordsXY offsets = { ted.sequenceData.sequences[i].clearance.x, ted.sequenceData.sequences[i].clearance.y };
@@ -2316,6 +2336,24 @@ namespace OpenRCT2::Ui::Windows
 
                 MapSelection::addSelectedTile(currentTileCoords);
             }
+        }
+
+        void selectTrackSwitchTiles(int32_t trackDirection, const CoordsXY& tileCoords)
+        {
+            TrackSwitch trackSwitch;
+            trackSwitch.settings = _currentTrackSwitchSettings;
+            trackSwitch.origin = GetTrackSwitchOrigin({ tileCoords, _currentTrackBegin.z }, trackDirection);
+
+            const auto* currentRide = GetRide(_currentRideIndex);
+            if (_rideConstructionState == RideConstructionState::selected && currentRide != nullptr)
+            {
+                const auto* selectedSwitch = trackSwitchFind(*currentRide, _currentTrackBegin);
+                if (selectedSwitch != nullptr)
+                    trackSwitch = *selectedSwitch;
+            }
+
+            for (const auto& location : trackSwitch.getTileLocations())
+                MapSelection::addSelectedTile(location);
         }
 
     private:
@@ -2347,16 +2385,21 @@ namespace OpenRCT2::Ui::Windows
             auto trackPlaceAction = GameActions::TrackPlaceAction(
                 rideIndex, trackType, currentRide->type, { trackPos, static_cast<uint8_t>(trackDirection) }, properties & 0xFF,
                 (properties >> 8) & 0x0F, (properties >> 12) & 0x0F, liftHillAndAlternativeState, false);
+            auto trackSwitchPlaceAction = GameActions::TrackSwitchPlaceAction(
+                rideIndex, GetTrackSwitchOrigin(trackPos, trackDirection), _currentTrackSwitchSettings,
+                (properties >> 8) & 0x0F);
+            auto& placeAction = trackTypeIsSwitch(trackType) ? static_cast<GameActions::GameAction&>(trackSwitchPlaceAction)
+                                                             : static_cast<GameActions::GameAction&>(trackPlaceAction);
             if (_rideConstructionState == RideConstructionState::back)
             {
-                trackPlaceAction.SetCallback(RideConstructPlacedBackwardGameActionCallback);
+                placeAction.SetCallback(RideConstructPlacedBackwardGameActionCallback);
             }
             else if (_rideConstructionState == RideConstructionState::front)
             {
-                trackPlaceAction.SetCallback(RideConstructPlacedForwardGameActionCallback);
+                placeAction.SetCallback(RideConstructPlacedForwardGameActionCallback);
             }
 
-            auto res = GameActions::Execute(&trackPlaceAction, getGameState());
+            auto res = GameActions::Execute(&placeAction, getGameState());
             if (res.error != GameActions::Status::ok)
             {
                 _trackPlaceCost = kMoney64Undefined;
@@ -2442,7 +2485,9 @@ namespace OpenRCT2::Ui::Windows
             inputElement.x = newCoords->x;
             inputElement.y = newCoords->y;
             inputElement.element = tileElement;
-            if (trackBlockGetPrevious({ *newCoords, tileElement }, &trackBeginEnd))
+            const auto firstPiece = trackSwitchGetPieceForSelection(inputElement, TrackSwitchLane::home);
+            inputElement = trackSwitchGetPieceForSelection(inputElement, TrackSwitchLane::away);
+            if (trackBlockGetPrevious(firstPiece, &trackBeginEnd))
             {
                 *newCoords = { trackBeginEnd.begin_x, trackBeginEnd.begin_y, trackBeginEnd.begin_z };
                 direction = trackBeginEnd.begin_direction;
@@ -3262,8 +3307,6 @@ namespace OpenRCT2::Ui::Windows
             return;
         }
 
-        window->updateMapSelection();
-
         _selectedTrackType = TrackElemType::none;
         if (_rideConstructionState == RideConstructionState::selected)
         {
@@ -3284,6 +3327,32 @@ namespace OpenRCT2::Ui::Windows
             }
         }
 
+        const bool isBuilding = _rideConstructionState == RideConstructionState::front
+            || _rideConstructionState == RideConstructionState::back || _rideConstructionState == RideConstructionState::place;
+        if (trackTypeIsSwitch(_selectedTrackType))
+        {
+            const auto* trackSwitch = trackSwitchFind(*GetRide(_currentRideIndex), _currentTrackBegin);
+            if (trackSwitch != nullptr)
+            {
+                // The first piece stays in the same place when the size changes
+                _currentTrackBegin = trackSwitch->origin;
+                _currentTrackPieceDirection = trackSwitch->origin.direction;
+                _currentTrackPieceType = TrackElemType::switchTrack;
+                _currentTrackSwitchSettings = trackSwitch->settings;
+            }
+            TrackSwitchOpen();
+        }
+        else if (isBuilding && _currentlySelectedTrack == TrackElemType::switchTrack)
+        {
+            TrackSwitchOpen();
+        }
+        else
+        {
+            windowMgr->CloseByClass(WindowClass::trackSwitch);
+        }
+        windowMgr->InvalidateByClass(WindowClass::trackSwitch);
+
+        window->updateMapSelection();
         window->updatePossibleRideConfigurations();
         window->updateWidgets();
     }
@@ -4798,12 +4867,18 @@ namespace OpenRCT2::Ui::Windows
             return result.cost;
         }
 
+        const auto trackSwitchOrigin = GetTrackSwitchOrigin(trackPos, trackDirection);
+        const bool isTrackSwitch = trackTypeIsSwitch(trackType);
         auto trackPlaceAction = GameActions::TrackPlaceAction(
             rideIndex, trackType, ride->type, { trackPos, static_cast<uint8_t>(trackDirection) }, 0, 0, 0,
             liftHillAndAlternativeState, false);
-        trackPlaceAction.SetFlags({ CommandFlag::allowDuringPaused, CommandFlag::noSpend, CommandFlag::ghost });
+        auto trackSwitchPlaceAction = GameActions::TrackSwitchPlaceAction(
+            rideIndex, trackSwitchOrigin, _currentTrackSwitchSettings, 0);
+        auto& placeAction = isTrackSwitch ? static_cast<GameActions::GameAction&>(trackSwitchPlaceAction)
+                                          : static_cast<GameActions::GameAction&>(trackPlaceAction);
+        placeAction.SetFlags({ CommandFlag::allowDuringPaused, CommandFlag::noSpend, CommandFlag::ghost });
         // This command must not be sent over the network
-        auto res = GameActions::Execute(&trackPlaceAction, getGameState());
+        auto res = GameActions::Execute(&placeAction, getGameState());
         if (res.error != GameActions::Status::ok)
             return kMoney64Undefined;
 
@@ -4821,6 +4896,8 @@ namespace OpenRCT2::Ui::Windows
         }
 
         _unkF440C5 = { trackPos.x, trackPos.y, trackPos.z + zBegin, static_cast<Direction>(trackDirection) };
+        if (isTrackSwitch)
+            _unkF440C5 = trackSwitchOrigin;
         _currentTrackSelectionFlags.set(TrackSelectionFlag::track);
 
         const auto resultData = res.getData<GameActions::TrackPlaceActionResult>();

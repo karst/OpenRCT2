@@ -212,6 +212,7 @@ namespace OpenRCT2
         ride.type = kRideTypeNull;
         ride.customName = {};
         ride.measurement = {};
+        ride.trackSwitches = {};
     }
 
     void RideDelete(RideId id)
@@ -864,6 +865,8 @@ namespace OpenRCT2
             if (upkeepCost != kMoney64Undefined)
                 profit = incomePerHour - (upkeepCost * 16);
         }
+
+        trackSwitchUpdateAll(*this);
 
         // Ride specific updates
         if (rtd.RideUpdate != nullptr)
@@ -1803,7 +1806,8 @@ namespace OpenRCT2
         if (trackType == TrackElemType::blockBrakes || trackType == TrackElemType::cableLiftHill
             || trackType == TrackElemType::up25ToFlat || trackType == TrackElemType::up60ToFlat
             || trackType == TrackElemType::diagUp25ToFlat || trackType == TrackElemType::diagUp60ToFlat
-            || trackType == TrackElemType::diagBlockBrakes || trackType == TrackElemType::blockBooster)
+            || trackType == TrackElemType::diagBlockBrakes || trackType == TrackElemType::blockBooster
+            || trackType == TrackElemType::switchTrackBooster)
             if (vehicle->velocity == 0)
                 return;
 
@@ -2510,7 +2514,8 @@ namespace OpenRCT2
             RideConstructionInvalidateCurrentTrack();
 
         const auto startsWithBlock = [](TrackElemType trackType) {
-            return trackTypeIsBlockBrakes(trackType) || trackType == TrackElemType::blockBooster;
+            return trackTypeIsBlockBrakes(trackType) || trackType == TrackElemType::blockBooster
+                || trackType == TrackElemType::switchTrackBooster;
         };
 
         TrackCircuitIterator it;
@@ -2895,6 +2900,7 @@ namespace OpenRCT2
                 case TrackElemType::up25ToFlat:
                 case TrackElemType::up60ToFlat:
                 case TrackElemType::blockBooster:
+                case TrackElemType::switchTrackBooster:
                     SetBrakeClosedMultiTile(*currentElement.element->asTrack(), { currentElement.x, currentElement.y }, false);
                     break;
                 default:
@@ -3371,6 +3377,7 @@ namespace OpenRCT2
                 case TrackElemType::endStation:
                 case TrackElemType::blockBrakes:
                 case TrackElemType::blockBooster:
+                case TrackElemType::switchTrackBooster:
                     *outXYElement = { trackPos, reinterpret_cast<TileElement*>(trackElement) };
                     return;
                 default:
@@ -3650,7 +3657,8 @@ namespace OpenRCT2
         for (size_t i = 0; i < pieces.size(); i++)
         {
             const auto& block = *pieces[i].element->asTrack();
-            const bool isBlockBooster = block.getTrackType() == TrackElemType::blockBooster;
+            const bool isBlockBooster = block.getTrackType() == TrackElemType::blockBooster
+                || block.getTrackType() == TrackElemType::switchTrackBooster;
             if (!isBlockBooster && !(ride.isBlockSectioned() && block.getTrackType() == TrackElemType::endStation))
                 continue;
 
@@ -4838,7 +4846,8 @@ namespace OpenRCT2
             { SpriteGroupType::slopes25, SpritePrecision::sprites8, SpriteGroupType::slopes42, SpritePrecision::sprites8,
               SpriteGroupType::slopes50, SpritePrecision::sprites4 }, // TrackGroup::diagSlopeSteepUp
             { SpriteGroupType::slopes25, SpritePrecision::sprites8, SpriteGroupType::slopes42, SpritePrecision::sprites8,
-              SpriteGroupType::slopes50, SpritePrecision::sprites4 }, // TrackGroup::diagSlopeSteepDown
+              SpriteGroupType::slopes50, SpritePrecision::sprites4 },  // TrackGroup::diagSlopeSteepDown
+            { SpriteGroupType::slopeFlat, SpritePrecision::sprites4 }, // TrackGroup::switchTrack
         };
 
         static_assert(std::size(trackPieceRequiredSprites) == EnumValue(TrackGroup::count));
@@ -5036,6 +5045,12 @@ namespace OpenRCT2
                     maxNumTrains = 1;
                     break;
                 default:
+                    if (!trackSwitches.empty())
+                    {
+                        maxNumTrains = 1;
+                        break;
+                    }
+
                     // Calculate maximum number of trains
                     int32_t trainLength = 0;
                     for (int32_t i = 0; i < newCarsPerTrain; i++)
@@ -5827,6 +5842,25 @@ namespace OpenRCT2
             {
                 RideScrollToTrackError(problematicTrackElement);
                 return { false, blockBrakeCheck.Message };
+            }
+        }
+
+        if (!trackSwitches.empty())
+        {
+            if (numTrains > 1 && !isBlockSectioned())
+                return { false, STR_TRACK_SWITCH_ONLY_ONE_TRAIN };
+
+            const auto trainLength = trackSwitchGetTrainLength(*this);
+            for (const auto& trackSwitch : trackSwitches)
+            {
+                if (trainLength > trackSwitchGetMaxTrainLength(trackSwitch.settings))
+                {
+                    const auto location = trackSwitch.getStart(TrackSwitchLane::home);
+                    auto* element = trackSwitchGetElement(location, TrackElemType::switchTrack);
+                    if (element != nullptr)
+                        RideScrollToTrackError({ location, element->as<TileElement>() });
+                    return { false, STR_TRAIN_TOO_LONG_FOR_TRACK_SWITCH };
+                }
             }
         }
 

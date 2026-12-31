@@ -220,6 +220,9 @@ namespace OpenRCT2
             if (trackElement->getSequenceIndex() != 0)
                 continue;
 
+            if (trackElement->getTrackType() == TrackElemType::switchTrackRails)
+                continue;
+
             if (tileElement->isGhost() != isGhost)
                 continue;
 
@@ -258,7 +261,8 @@ namespace OpenRCT2
      *
      *  rct2: 0x006C60C2
      */
-    bool trackBlockGetNext(const CoordsXYE* input, CoordsXYE* output, int32_t* z, int32_t* direction)
+    bool trackBlockGetNext(
+        const CoordsXYE* input, CoordsXYE* output, int32_t* z, int32_t* direction, TrackSwitchRoute switchRoute)
     {
         if (input == nullptr || input->element == nullptr)
             return false;
@@ -291,6 +295,14 @@ namespace OpenRCT2
         CoordsXY trackBlockOffset = { trackBlock.x, trackBlock.y };
         coords += trackCoordOffset.rotate(rotation);
         coords += trackBlockOffset.rotate(DirectionReverse(rotation));
+
+        if (switchRoute == TrackSwitchRoute::changeLane && inputElement->getTrackType() == TrackElemType::switchTrackBooster)
+        {
+            const CoordsXYZ location = { x, y, OriginZ };
+            const auto* trackSwitch = trackSwitchFind(*ride, location);
+            if (trackSwitch != nullptr && trackSwitch->isInLane(location, TrackSwitchLane::home))
+                coords += trackSwitch->getLaneOffset();
+        }
 
         OriginZ -= trackBlock.z;
         OriginZ += trackCoordinate.zEnd;
@@ -338,6 +350,9 @@ namespace OpenRCT2
                 continue;
 
             if (trackElement->getRideIndex() != ride.id)
+                continue;
+
+            if (trackElement->getTrackType() == TrackElemType::switchTrackRails)
                 continue;
 
             const auto& ted = TrackMetadata::GetTrackElementDescriptor(trackElement->getTrackType());
@@ -393,6 +408,30 @@ namespace OpenRCT2
     }
 
     /**
+     * Trains enter a track switch in the home lane and leave it in the away lane, so the last piece of the away lane is
+     * replaced by the last piece of the home lane.
+     */
+    static void changeToHomeLane(const Ride& ride, TrackBeginEnd& trackBeginEnd)
+    {
+        if (trackBeginEnd.begin_element->asTrack()->getTrackType() != TrackElemType::switchTrackBooster)
+            return;
+
+        const CoordsXYZ location = { trackBeginEnd.begin_x, trackBeginEnd.begin_y, trackBeginEnd.begin_z };
+        const auto* trackSwitch = trackSwitchFind(ride, location);
+        if (trackSwitch == nullptr || !trackSwitch->isInLane(location, TrackSwitchLane::away))
+            return;
+
+        const auto homeLocation = trackSwitch->getEnd(TrackSwitchLane::home);
+        auto* trackElement = trackSwitchGetElement(homeLocation, TrackElemType::switchTrackBooster);
+        if (trackElement == nullptr)
+            return;
+
+        trackBeginEnd.begin_x = trackBeginEnd.end_x = homeLocation.x;
+        trackBeginEnd.begin_y = trackBeginEnd.end_y = homeLocation.y;
+        trackBeginEnd.begin_element = trackElement->as<TileElement>();
+    }
+
+    /**
      *
      *  rct2: 0x006C6402
      *
@@ -400,7 +439,7 @@ namespace OpenRCT2
      * higher two bytes of ecx and edx where as outTrackBeginEnd.end_x and
      * outTrackBeginEnd.end_y will be in the lower two bytes (cx and dx).
      */
-    bool trackBlockGetPrevious(const CoordsXYE& trackPos, TrackBeginEnd* outTrackBeginEnd)
+    bool trackBlockGetPrevious(const CoordsXYE& trackPos, TrackBeginEnd* outTrackBeginEnd, TrackSwitchRoute switchRoute)
     {
         if (trackPos.element == nullptr)
             return false;
@@ -436,7 +475,12 @@ namespace OpenRCT2
         rotation = ((trackCoordinate.rotationBegin + rotation) & kTileElementDirectionMask)
             | (trackCoordinate.rotationBegin & kTrackDirectionDiagonalMask);
 
-        return trackBlockGetPreviousFromZero({ coords, z }, *ride, rotation, outTrackBeginEnd);
+        if (!trackBlockGetPreviousFromZero({ coords, z }, *ride, rotation, outTrackBeginEnd))
+            return false;
+
+        if (switchRoute == TrackSwitchRoute::changeLane)
+            changeToHomeLane(*ride, *outTrackBeginEnd);
+        return true;
     }
 
     /**

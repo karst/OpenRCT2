@@ -251,6 +251,69 @@ static void LatticeTriangleTrackAltDiagBrake(
         session, 3, height, direction, trackSequence, images[trackElement.isBrakeClosed()], supportType.metal);
 }
 
+static void PaintTrackSwitchImage(
+    PaintSession& session, ImageIndex imageIndex, uint8_t direction, const CoordsXY& offset, int32_t height,
+    int32_t boundBoxHeight)
+{
+    const auto boundBox = direction & 1 ? BoundBoxXYZ{ { offset.x + 6, offset.y, boundBoxHeight }, { 20, 32, 1 } }
+                                        : BoundBoxXYZ{ { offset.x, offset.y + 6, boundBoxHeight }, { 32, 20, 1 } };
+    PaintAddImageAsParent(session, session.TrackColours.WithIndex(imageIndex), { offset, height }, boundBox);
+}
+
+static void LatticeTriangleTrackAltSwitch(
+    PaintSession& session, const Ride& ride, uint8_t trackSequence, uint8_t direction, int32_t height,
+    const TrackElement& trackElement, SupportType supportType)
+{
+    static constexpr ImageIndex kFlatImages[kNumOrthogonalDirections] = { 18074, 18075, 18074, 18075 };
+    static constexpr ImageIndex kBoosterImages[kNumOrthogonalDirections] = {
+        SPR_TRACKS_LATTICE_TRIANGLE_TRACK_BOOSTER_ALT_NE_SW,
+        SPR_TRACKS_LATTICE_TRIANGLE_TRACK_BOOSTER_ALT_NW_SE,
+        SPR_TRACKS_LATTICE_TRIANGLE_TRACK_BOOSTER_ALT_SW_NE,
+        SPR_TRACKS_LATTICE_TRIANGLE_TRACK_BOOSTER_ALT_SE_NW,
+    };
+
+    const auto location = CoordsXYZ{ session.MapPosition, trackElement.getBaseZ() };
+    const auto* trackSwitch = trackSwitchFind(ride, location, trackElement.isGhost());
+    // The preview in the construction window is not part of a ride
+    const auto tile = trackSwitch != nullptr ? *trackSwitch->getTile(location) : TrackSwitch::Tile{ 0, 0 };
+    const auto lastRow = trackSwitch != nullptr ? trackSwitch->settings.length - 1 : 0;
+
+    if (tile.row == 0 || tile.row == lastRow)
+    {
+        const uint8_t railDirection = (direction + 1) & 1;
+        const auto imageIndex = railDirection == 1 ? SPR_TRACK_SUBMARINE_RIDE_MINI_HELICOPTERS_FLAT_SE_NW
+                                                   : SPR_TRACK_SUBMARINE_RIDE_MINI_HELICOPTERS_FLAT_NE_SW;
+        PaintTrackSwitchImage(session, imageIndex, railDirection, {}, height, height);
+
+        if (TrackPaintUtilShouldPaintSupports(session.MapPosition))
+        {
+            MetalASupportsPaintSetup(session, supportType.metal, MetalSupportPlace::centre, 0, height, session.SupportColours);
+        }
+    }
+
+    // While moving, the track covers parts of two tiles. Both of them draw it, so it never gets cut off.
+    CoordsXY offset{};
+    if (trackSwitch != nullptr)
+    {
+        const auto laneOffset = trackSwitch->getTileLocation(tile.row, tile.column) - trackSwitch->getTileLocation(tile.row, 0);
+        offset = trackSwitch->getOffsetFromHome() - CoordsXY{ laneOffset };
+    }
+    if (std::abs(offset.x) < kCoordsXYStep && std::abs(offset.y) < kCoordsXYStep)
+    {
+        const bool isBooster = trackSwitch != nullptr && tile.row == lastRow;
+        PaintTrackSwitchImage(
+            session, isBooster ? kBoosterImages[direction] : kFlatImages[direction], direction,
+            offset.rotate(session.CurrentRotation), height, height + 2);
+    }
+
+    if (trackElement.getTrackType() != TrackElemType::switchTrackRails)
+    {
+        PaintUtilPushTunnelRotated(session, direction, height, kTunnelGroup, TunnelSubType::flat);
+    }
+    PaintUtilSetSegmentSupportHeight(session, kSegmentsAll, 0xFFFF, 0);
+    PaintUtilSetGeneralSupportHeight(session, height + kDefaultGeneralSupportHeight);
+}
+
 TrackPaintFunction GetTrackPaintFunctionLatticeTriangleTrackAlt(TrackElemType trackType)
 {
     switch (trackType)
@@ -266,6 +329,10 @@ TrackPaintFunction GetTrackPaintFunctionLatticeTriangleTrackAlt(TrackElemType tr
         case TrackElemType::booster:
         case TrackElemType::blockBooster:
             return LatticeTriangleTrackAltBooster;
+        case TrackElemType::switchTrack:
+        case TrackElemType::switchTrackBooster:
+        case TrackElemType::switchTrackRails:
+            return LatticeTriangleTrackAltSwitch;
         case TrackElemType::poweredLift:
             return LatticeTriangleTrackAltPoweredLift;
         case TrackElemType::diagBooster:

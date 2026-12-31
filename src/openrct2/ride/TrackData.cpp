@@ -6940,6 +6940,42 @@ namespace OpenRCT2::TrackMetadata
         .sequenceData = { 1, { kBoosterSeq0 } },
     };
 
+    constexpr auto kTEDSwitchTrack = TrackElementDescriptor{
+        .description = STR_TRACK_SWITCH,
+        .coordinates = { 0, 0, 0, 0, 0, 0 },
+        .pieceLength = 32,
+        .curveChain = { TrackCurve::none, TrackCurve::none },
+        .priceModifier = 65536,
+        .mirrorElement = TrackElemType::switchTrack,
+        .flags = {},
+        .definition = { TrackGroup::switchTrack, TrackPitch::none, TrackPitch::none, TrackRoll::none, TrackRoll::none, 0 },
+        .sequenceData = { 1, { kFlatSeq0 } },
+    };
+
+    constexpr auto kTEDSwitchTrackBooster = TrackElementDescriptor{
+        .description = STR_TRACK_SWITCH,
+        .coordinates = { 0, 0, 0, 0, 0, 0 },
+        .pieceLength = 32,
+        .curveChain = { TrackCurve::none, TrackCurve::none },
+        .priceModifier = 81920,
+        .mirrorElement = TrackElemType::switchTrackBooster,
+        .flags = {},
+        .definition = { TrackGroup::switchTrack, TrackPitch::none, TrackPitch::none, TrackRoll::none, TrackRoll::none, 0 },
+        .sequenceData = { 1, { kFlatSeq0 } },
+    };
+
+    constexpr auto kTEDSwitchTrackRails = TrackElementDescriptor{
+        .description = STR_TRACK_SWITCH,
+        .coordinates = { 0, 0, 0, 0, 0, 0 },
+        .pieceLength = 32,
+        .curveChain = { TrackCurve::none, TrackCurve::none },
+        .priceModifier = 32768,
+        .mirrorElement = TrackElemType::switchTrackRails,
+        .flags = {},
+        .definition = { TrackGroup::switchTrack, TrackPitch::none, TrackPitch::none, TrackRoll::none, TrackRoll::none, 0 },
+        .sequenceData = { 1, { kFlatSeq0 } },
+    };
+
     static constexpr auto kTrackElementDescriptors = std::to_array<TrackElementDescriptor>({
         kTEDFlat,
         kTEDEndStation,
@@ -7292,6 +7328,9 @@ namespace OpenRCT2::TrackMetadata
         kTEDRightEighthDiveLoopDownToDiag,
         kTEDDiagDown25Brakes,
         kTEDBlockBooster,
+        kTEDSwitchTrack,
+        kTEDSwitchTrackBooster,
+        kTEDSwitchTrackRails,
     });
     static_assert(kTrackElementDescriptors.size() == EnumValue(TrackElemType::count));
 

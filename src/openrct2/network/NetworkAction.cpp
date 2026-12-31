@@ -104,6 +104,7 @@ namespace OpenRCT2::Network
             "PERMISSION_BUILD_RIDE",
             {
                 GameCommand::placeTrack,
+                GameCommand::placeTrackSwitch,
                 GameCommand::removeTrack,
                 GameCommand::setMazeTrack,
                 GameCommand::placeTrackDesign,
@@ -124,6 +125,7 @@ namespace OpenRCT2::Network
                 GameCommand::setRidePrice,
                 GameCommand::setBrakesSpeed,
                 GameCommand::setBrakesMode,
+                GameCommand::setTrackSwitchSettings,
                 GameCommand::setColourScheme,
             },
         },

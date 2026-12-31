@@ -110,6 +110,12 @@ static u8string_view TrackDesignGetStationObjectIdentifier(const Ride& ride)
 
 ResultWithMessage TrackDesign::CreateTrackDesign(TrackDesignState& tds, const Ride& ride)
 {
+    // TD6 and TD7 can only store a single line of track
+    if (!ride.trackSwitches.empty())
+    {
+        return { false, STR_TRACK_SWITCH_UNSUPPORTED_TRACK_DESIGN };
+    }
+
     trackAndVehicle.rtdIndex = ride.type;
 
     auto object = ObjectEntryGetObject(ObjectType::ride, ride.subtype);

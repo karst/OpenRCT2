@@ -116,6 +116,8 @@ namespace OpenRCT2
         diagSlopeSteepUp,
         diagSlopeSteepDown,
 
+        switchTrack,
+
         count,
     };
 } // namespace OpenRCT2

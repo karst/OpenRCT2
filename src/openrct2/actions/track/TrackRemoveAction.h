@@ -11,6 +11,11 @@
 
 #include "../GameAction.hpp"
 
+namespace OpenRCT2
+{
+    struct TrackSwitch;
+}
+
 namespace OpenRCT2::GameActions
 {
     class TrackRemoveAction final : public GameActionBase<GameCommand::removeTrack>
@@ -19,10 +24,13 @@ namespace OpenRCT2::GameActions
         TrackElemType _trackType{};
         int32_t _sequence{};
         CoordsXYZD _origin;
+        // Not serialised, only disabled by nested actions
+        bool _removeWholeTrackSwitch{ true };
 
     public:
         TrackRemoveAction() = default;
-        TrackRemoveAction(TrackElemType trackType, int32_t sequence, const CoordsXYZD& origin);
+        TrackRemoveAction(
+            TrackElemType trackType, int32_t sequence, const CoordsXYZD& origin, bool removeWholeTrackSwitch = true);
 
         void AcceptParameters(GameActionParameterVisitor&) final;
 
@@ -31,5 +39,8 @@ namespace OpenRCT2::GameActions
         void Serialise(DataSerialiser& stream) override;
         Result Query(GameState_t& gameState, Park::ParkData& park) const override;
         Result Execute(GameState_t& gameState, Park::ParkData& park) const override;
+
+    private:
+        Result ExecuteForTrackSwitch(GameState_t& gameState, Ride& ride, const TrackSwitch& trackSwitch) const;
     };
 } // namespace OpenRCT2::GameActions

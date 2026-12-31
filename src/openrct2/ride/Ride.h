@@ -18,6 +18,7 @@
 #include "RideEntry.h"
 #include "RideRatings.h"
 #include "RideTypes.h"
+#include "TrackSwitch.h"
 #include "VehicleColour.h"
 #include "ted/TrackGroup.h"
 
@@ -26,6 +27,7 @@
 #include <memory>
 #include <span>
 #include <string_view>
+#include <vector>
 
 struct IObjectManager;
 struct RideObjectEntry;
@@ -428,6 +430,7 @@ namespace OpenRCT2
         ObjectEntryIndex music{ kObjectEntryIndexNull };
         ObjectEntryIndex entranceStyle{ kObjectEntryIndexNull };
         uint16_t vehicleChangeTimeout{};
+        std::vector<TrackSwitch> trackSwitches;
         uint8_t numBlockBrakes{};
         uint8_t liftHillSpeed{};
         uint32_t guestsFavourite{};
@@ -860,6 +863,8 @@ namespace OpenRCT2
     ResultWithMessage RideAreAllPossibleEntrancesAndExitsBuilt(const Ride& ride);
     void RideFixBreakdown(Ride& ride, int32_t reliabilityIncreaseFactor);
 
+    // Opens the first block before the given track piece
+    void blockBrakesOpenPreviousSection(const Ride& ride, const CoordsXYZ& vehicleTrackLocation, TileElement* tileElement);
     void BlockBrakeSetLinkedBrakesClosed(const CoordsXYZ& vehicleTrackLocation, TrackElement& tileElement, bool isOpen);
 
     uint8_t RideEntryGetVehicleAtPosition(int32_t rideEntryIndex, int32_t numCarsPerTrain, int32_t position);

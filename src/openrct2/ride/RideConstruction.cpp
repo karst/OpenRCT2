@@ -282,6 +282,7 @@ namespace OpenRCT2
 
     uint8_t _currentBrakeSpeed;
     uint8_t _currentBrakeMode;
+    TrackSwitchSettings _currentTrackSwitchSettings;
     RideColourScheme _currentColourScheme;
     uint8_t _currentSeatRotationAngle;
 
@@ -405,6 +406,8 @@ namespace OpenRCT2
 
             for (size_t i = 0; i < Limits::kMaxStationsPerRide; i++)
                 stations[i].trainAtStation = RideStation::kNoTrain;
+
+            trackSwitchResetAll(*this);
 
             // Also clean up orphaned vehicles for good measure.
             for (auto* vehicle : TrainManager::View())
@@ -576,6 +579,40 @@ namespace OpenRCT2
     }
 
     /**
+     * The pieces of a track switch are separate elements, but they can only be edited together.
+     */
+    static void applyChangesToTrackSwitch(
+        const Ride& ride, const CoordsXYZ& location, uint16_t extraParams, TrackElementSetFlags flags)
+    {
+        const auto* trackSwitch = trackSwitchFind(ride, location);
+        if (trackSwitch == nullptr)
+            return;
+
+        for (const auto& tileLocation : trackSwitch->getTileLocations())
+        {
+            const auto trackType = trackSwitch->getTrackTypeForTile(*trackSwitch->getTile(tileLocation));
+            auto* trackElement = trackSwitchGetElement(tileLocation, trackType);
+            if (trackElement == nullptr)
+                continue;
+
+            if (flags.has(TrackElementSetFlag::highlightOff))
+                trackElement->setHighlight(false);
+            if (flags.has(TrackElementSetFlag::highlightOn))
+                trackElement->setHighlight(true);
+            if (flags.has(TrackElementSetFlag::colourScheme))
+                trackElement->setColourScheme(static_cast<RideColourScheme>(extraParams & 0xFF));
+            if (trackType == TrackElemType::switchTrackBooster)
+            {
+                if (flags.has(TrackElementSetFlag::deferredBlockOn))
+                    trackElement->setIsDeferredBlock(true);
+                if (flags.has(TrackElementSetFlag::deferredBlockOff))
+                    trackElement->setIsDeferredBlock(false);
+            }
+            MapInvalidateTileFull(tileLocation);
+        }
+    }
+
+    /**
      * Gets the origin track element (sequence 0). Seems to do more than that though and even invalidates track.
      *  rct2: 0x006C683D
      * ax : x
@@ -692,6 +729,13 @@ namespace OpenRCT2
             {
                 trackElement->setIsDeferredBlock(false);
             }
+        }
+
+        if (trackTypeIsSwitch(type) && !flags.isEmpty())
+        {
+            const auto* ride = GetRide(trackElement->getRideIndex());
+            if (ride != nullptr)
+                applyChangesToTrackSwitch(*ride, retCoordsXYZ, extra_params, flags);
         }
         return retCoordsXYZ;
     }
@@ -943,6 +987,30 @@ namespace OpenRCT2
         }
     }
 
+    CoordsXYE trackSwitchGetPieceForSelection(const CoordsXYE& piece, TrackSwitchLane lane)
+    {
+        const auto* trackElement = piece.element->asTrack();
+        if (!trackTypeIsSwitch(trackElement->getTrackType()))
+            return piece;
+
+        const auto* ride = GetRide(trackElement->getRideIndex());
+        if (ride == nullptr)
+            return piece;
+
+        const auto* trackSwitch = trackSwitchFind(*ride, { piece, trackElement->getBaseZ() });
+        if (trackSwitch == nullptr)
+            return piece;
+
+        const bool isHome = lane == TrackSwitchLane::home;
+        const auto location = isHome ? trackSwitch->getStart(lane) : trackSwitch->getEnd(lane);
+        auto* newElement = trackSwitchGetElement(
+            location, isHome ? TrackElemType::switchTrack : TrackElemType::switchTrackBooster);
+        if (newElement == nullptr)
+            return piece;
+
+        return { location, newElement->as<TileElement>() };
+    }
+
     /**
      *
      *  rct2: 0x006C9296
@@ -968,6 +1036,7 @@ namespace OpenRCT2
             inputElement.x = newCoords->x;
             inputElement.y = newCoords->y;
             inputElement.element = tileElement;
+            inputElement = trackSwitchGetPieceForSelection(inputElement, TrackSwitchLane::away);
             if (trackBlockGetNext(&inputElement, &outputElement, &newCoords->z, &direction))
             {
                 newCoords->x = outputElement.x;
@@ -1023,7 +1092,8 @@ namespace OpenRCT2
             }
 
             TrackBeginEnd trackBeginEnd;
-            if (trackBlockGetPrevious({ *newCoords, tileElement }, &trackBeginEnd))
+            const auto inputElement = trackSwitchGetPieceForSelection({ *newCoords, tileElement }, TrackSwitchLane::home);
+            if (trackBlockGetPrevious(inputElement, &trackBeginEnd))
             {
                 _currentTrackBegin.x = trackBeginEnd.begin_x;
                 _currentTrackBegin.y = trackBeginEnd.begin_y;
@@ -1055,6 +1125,32 @@ namespace OpenRCT2
                 WindowRideConstructionUpdateActiveElements();
             }
         }
+    }
+
+    bool RideSelectBehindTrackSwitch(const CoordsXYZ& location)
+    {
+        const auto* ride = GetRide(_currentRideIndex);
+        if (ride == nullptr)
+            return false;
+
+        const auto* trackSwitch = trackSwitchFind(*ride, location);
+        if (trackSwitch == nullptr)
+            return false;
+
+        const auto start = trackSwitch->getStart(TrackSwitchLane::away);
+        TrackBeginEnd trackBeginEnd;
+        if (trackBlockGetPreviousFromZero(start, *ride, start.direction, &trackBeginEnd))
+            return false;
+
+        RideConstructionInvalidateCurrentTrack();
+        _rideConstructionState = RideConstructionState::back;
+        _currentTrackBegin = { trackBeginEnd.end_x, trackBeginEnd.end_y, trackBeginEnd.begin_z };
+        _currentTrackPieceDirection = trackBeginEnd.end_direction;
+        _currentTrackPieceType = TrackElemType::switchTrack;
+        _currentTrackSelectionFlags.clearAll();
+        RideConstructionSetDefaultNextPiece();
+        WindowRideConstructionUpdateActiveElements();
+        return true;
     }
 
     /**
@@ -1250,6 +1346,14 @@ namespace OpenRCT2
             return true;
         }
 
+        // The away lane can have track behind it as well, for trains that leave the switch in reverse
+        const auto* trackSwitch = trackSwitchFind(*ride, *newCoords);
+        if (trackSwitch != nullptr && trackSwitch->isInLane(*newCoords, TrackSwitchLane::away)
+            && RideSelectBehindTrackSwitch(*newCoords))
+        {
+            return true;
+        }
+
         RideSelectNextSection();
         if (_rideConstructionState == RideConstructionState::front)
         {
@@ -1347,14 +1451,19 @@ namespace OpenRCT2
 
         do
         {
-            auto trackRemoveAction = GameActions::TrackRemoveAction(
-                trackElement.element->asTrack()->getTrackType(), trackElement.element->asTrack()->getSequenceIndex(),
-                { trackElement.x, trackElement.y, trackElement.element->getBaseZ(), direction });
-            trackRemoveAction.SetFlags(CommandFlag::allowDuringPaused);
+            const auto trackType = trackElement.element->asTrack()->getTrackType();
+            // Removing any piece of a track switch removes all of it, so only count it once
+            if (trackType != TrackElemType::switchTrack)
+            {
+                auto trackRemoveAction = GameActions::TrackRemoveAction(
+                    trackType, trackElement.element->asTrack()->getSequenceIndex(),
+                    { trackElement.x, trackElement.y, trackElement.element->getBaseZ(), direction });
+                trackRemoveAction.SetFlags(CommandFlag::allowDuringPaused);
 
-            auto res = GameActions::Query(&trackRemoveAction, getGameState());
+                auto res = GameActions::Query(&trackRemoveAction, getGameState());
 
-            cost += res.cost;
+                cost += res.cost;
+            }
 
             if (!trackBlockGetNext(&trackElement, &trackElement, nullptr, nullptr))
             {

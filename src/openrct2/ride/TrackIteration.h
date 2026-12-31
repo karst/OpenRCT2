@@ -31,6 +31,14 @@ namespace OpenRCT2
         TileElement* end_element;
     };
 
+    enum class TrackSwitchRoute : uint8_t
+    {
+        // Follow the route of the train, which moves sideways together with the track
+        changeLane,
+        // Only look at the pieces that are physically next to each other
+        stayInLane,
+    };
+
     void trackCircuitIteratorBegin(TrackCircuitIterator* it, CoordsXYE first);
     bool trackCircuitIteratorPrevious(TrackCircuitIterator* it);
     bool trackCircuitIteratorNext(TrackCircuitIterator* it);
@@ -41,12 +49,16 @@ namespace OpenRCT2
 
     TrackElement* trackGetPreviousBlock(CoordsXYZ& location, TileElement* tileElement);
 
-    bool trackBlockGetNext(const CoordsXYE* input, CoordsXYE* output, int32_t* z, int32_t* direction);
+    bool trackBlockGetNext(
+        const CoordsXYE* input, CoordsXYE* output, int32_t* z, int32_t* direction,
+        TrackSwitchRoute switchRoute = TrackSwitchRoute::changeLane);
     bool trackBlockGetNextFromZero(
         const CoordsXYZ& startPos, const Ride& ride, uint8_t direction_start, CoordsXYE* output, int32_t* z, int32_t* direction,
         bool isGhost);
 
-    bool trackBlockGetPrevious(const CoordsXYE& trackPos, TrackBeginEnd* outTrackBeginEnd);
+    bool trackBlockGetPrevious(
+        const CoordsXYE& trackPos, TrackBeginEnd* outTrackBeginEnd,
+        TrackSwitchRoute switchRoute = TrackSwitchRoute::changeLane);
     bool trackBlockGetPreviousFromZero(
         const CoordsXYZ& startPos, const Ride& ride, uint8_t direction, TrackBeginEnd* outTrackBeginEnd);
 

@@ -263,6 +263,7 @@ namespace OpenRCT2
         const CarEntry* Entry() const;
         Ride* GetRide() const;
         Vehicle* TrainHead() const;
+        const VehicleInfo* GetMoveInfo() const;
         Vehicle* TrainTail() const;
         uint16_t GetTrackProgress() const;
         void UpdateAnimationAnimalFlying();
@@ -301,7 +302,6 @@ namespace OpenRCT2
         friend void UpdateRotatingEnterprise(Vehicle& vehicle);
 
     private:
-        const VehicleInfo* GetMoveInfo() const;
         void CableLiftUpdate();
         bool CableLiftUpdateTrackMotionForwards();
         bool CableLiftUpdateTrackMotionBackwards();
@@ -370,6 +370,7 @@ namespace OpenRCT2
         void applyStopBlockBrake();
         void applyCableLiftBlockBrake(bool brakeClosed);
         void applyBlockBooster(const Ride& curRide, const TrackElement& trackElement);
+        void applyTrackSwitch(Ride& curRide);
         void handleBlockBrake();
         void updateVelocity();
         void UpdateSpinningCar();

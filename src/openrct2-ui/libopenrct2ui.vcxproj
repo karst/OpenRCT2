@@ -250,6 +250,7 @@
     <ClCompile Include="windows\TrackDesignManage.cpp" />
     <ClCompile Include="windows\TrackDesignPlace.cpp" />
     <ClCompile Include="windows\TrackList.cpp" />
+    <ClCompile Include="windows\TrackSwitch.cpp" />
     <ClCompile Include="windows\Transparency.cpp" />
     <ClCompile Include="windows\ViewClipping.cpp" />
     <ClCompile Include="windows\Viewport.cpp" />

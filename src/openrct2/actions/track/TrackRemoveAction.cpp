@@ -25,15 +25,18 @@
 #include "../GameActionRunner.h"
 #include "../ResultWithMessage.h"
 #include "../ride/RideSetSettingAction.h"
+#include "TrackSwitchPieces.h"
 
 namespace OpenRCT2::GameActions
 {
     using namespace OpenRCT2::TrackMetadata;
 
-    TrackRemoveAction::TrackRemoveAction(TrackElemType trackType, int32_t sequence, const CoordsXYZD& origin)
+    TrackRemoveAction::TrackRemoveAction(
+        TrackElemType trackType, int32_t sequence, const CoordsXYZD& origin, bool removeWholeTrackSwitch)
         : _trackType(trackType)
         , _sequence(sequence)
         , _origin(origin)
+        , _removeWholeTrackSwitch(removeWholeTrackSwitch)
     {
         _origin.direction &= 3;
     }
@@ -134,6 +137,14 @@ namespace OpenRCT2::GameActions
             LOG_ERROR("Ride type not found. ride type = %d.", ride->type);
             return Result(Status::invalidParameters, STR_RIDE_CONSTRUCTION_CANT_REMOVE_THIS, STR_ERR_VALUE_OUT_OF_RANGE);
         }
+
+        if (_removeWholeTrackSwitch && trackTypeIsSwitch(trackType))
+        {
+            const auto* trackSwitch = trackSwitchFind(*ride, _origin, isGhost);
+            if (trackSwitch != nullptr)
+                return queryRemoveTrackSwitchPieces(gameState, *trackSwitch, GetFlags());
+        }
+
         const auto& ted = GetTrackElementDescriptor(trackType);
         auto sequenceIndex = foundElement->getSequenceIndex();
         if (sequenceIndex >= ted.sequenceData.numSequences)
@@ -238,6 +249,48 @@ namespace OpenRCT2::GameActions
         return res;
     }
 
+    static void removeBlockBrake(GameState_t& gameState, Ride& ride)
+    {
+        ride.numBlockBrakes--;
+        if (ride.numBlockBrakes == 0 && ride.isBlockSectioned())
+        {
+            RideMode newMode = RideMode::continuousCircuit;
+            if (ride.mode == RideMode::poweredLaunchBlockSectioned)
+            {
+                // Depending on the ride, the equivalent will be powered launch with or without passing station.
+                newMode = ride.getRideTypeDescriptor().DefaultMode;
+            }
+
+            if (ride.mode != newMode)
+            {
+                bool canSwitch = ride.getRideTypeDescriptor().SupportsRideMode(newMode)
+                    || gameState.cheats.showAllOperatingModes;
+                if (canSwitch)
+                {
+                    ride.windowInvalidateFlags.set(RideInvalidateFlag::operatingSettings);
+                    auto rideSetSetting = RideSetSettingAction(ride.id, RideSetSetting::mode, static_cast<uint8_t>(newMode));
+                    ExecuteNested(&rideSetSetting, gameState);
+                }
+            }
+        }
+    }
+
+    Result TrackRemoveAction::ExecuteForTrackSwitch(GameState_t& gameState, Ride& ride, const TrackSwitch& trackSwitch) const
+    {
+        auto res = removeTrackSwitchPieces(gameState, trackSwitch, GetFlags());
+        if (GetFlags().has(CommandFlag::ghost))
+        {
+            trackSwitchClearGhost();
+            return res;
+        }
+
+        const auto origin = trackSwitch.origin;
+        std::erase_if(ride.trackSwitches, [&origin](const TrackSwitch& other) { return other.origin == origin; });
+        removeBlockBrake(gameState, ride);
+        ride.updateMaxVehicles();
+        return res;
+    }
+
     Result TrackRemoveAction::Execute(GameState_t& gameState, Park::ParkData& park) const
     {
         auto res = Result();
@@ -292,6 +345,14 @@ namespace OpenRCT2::GameActions
             LOG_ERROR("Ride not found. ride index = %d.", rideIndex);
             return Result(Status::invalidParameters, STR_RIDE_CONSTRUCTION_CANT_REMOVE_THIS, STR_ERR_RIDE_NOT_FOUND);
         }
+
+        if (_removeWholeTrackSwitch && trackTypeIsSwitch(trackType))
+        {
+            const auto* trackSwitch = trackSwitchFind(*ride, _origin, isGhost);
+            if (trackSwitch != nullptr)
+                return ExecuteForTrackSwitch(gameState, *ride, *trackSwitch);
+        }
+
         const auto& ted = GetTrackElementDescriptor(trackType);
         auto sequenceIndex = foundElement->getSequenceIndex();
         if (sequenceIndex >= ted.sequenceData.numSequences)
@@ -424,30 +485,7 @@ namespace OpenRCT2::GameActions
                 case TrackElemType::blockBrakes:
                 case TrackElemType::diagBlockBrakes:
                 case TrackElemType::blockBooster:
-                    ride->numBlockBrakes--;
-                    if (ride->numBlockBrakes == 0 && ride->isBlockSectioned())
-                    {
-                        RideMode newMode = RideMode::continuousCircuit;
-                        if (ride->mode == RideMode::poweredLaunchBlockSectioned)
-                        {
-                            // Depending on the ride, the equivalent will be powered launch with or without passing station.
-                            newMode = ride->getRideTypeDescriptor().DefaultMode;
-                        }
-
-                        if (ride->mode != newMode)
-                        {
-                            bool canSwitch = ride->getRideTypeDescriptor().SupportsRideMode(newMode)
-                                || gameState.cheats.showAllOperatingModes;
-                            if (canSwitch)
-                            {
-                                ride->windowInvalidateFlags.set(RideInvalidateFlag::operatingSettings);
-                                auto rideSetSetting = RideSetSettingAction(
-                                    ride->id, RideSetSetting::mode, static_cast<uint8_t>(newMode));
-                                ExecuteNested(&rideSetSetting, gameState);
-                            }
-                        }
-                    }
-
+                    removeBlockBrake(gameState, *ride);
                     break;
                 default:
                     break;

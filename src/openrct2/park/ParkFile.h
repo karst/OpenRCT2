@@ -19,7 +19,7 @@ namespace OpenRCT2
     struct ObjectRepositoryItem;
 
     // Current version that is saved.
-    constexpr uint32_t kParkFileCurrentVersion = 65;
+    constexpr uint32_t kParkFileCurrentVersion = 66;
 
     // The minimum version that is forwards compatible with the current version.
     constexpr uint32_t kParkFileMinVersion = 64;
@@ -65,6 +65,7 @@ namespace OpenRCT2
     // Added 18 additional colours, including some removed colours from the RCT1 base game and betas.
     constexpr uint16_t kExtendedColoursGoldVersion = 63;
     constexpr uint16_t kBlockBoosterVersion = 65;
+    constexpr uint16_t kTrackSwitchVersion = 66;
 
     class ParkFileExporter
     {
