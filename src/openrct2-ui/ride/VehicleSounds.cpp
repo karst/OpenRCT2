@@ -27,10 +27,10 @@
 
 namespace OpenRCT2::Audio
 {
-    static constexpr int32_t kBoosterFrictionMinSpeed = 3.72823_mph;
-    static constexpr int32_t kBoosterFrictionMaxSpeed = 31.06856_mph;
-    static constexpr int32_t kBoosterFrictionBaseFrequency = 11025;
-    static constexpr int32_t kBoosterFrictionFrequencyPerMph = 222;
+    static constexpr int32_t kBoosterFrictionMinSpeed = 1.65699_mph;
+    static constexpr int32_t kBoosterFrictionMaxSpeed = 13.80825_mph;
+    static constexpr int32_t kBoosterFrictionMinFrequency = 5512;
+    static constexpr int32_t kBoosterFrictionFrequencyPerVelocity = 722;
     static constexpr float kBoosterFrictionVolumePerDecade = 63.0f;
 
     namespace
@@ -572,9 +572,8 @@ namespace OpenRCT2::Audio
 
     static uint16_t GetBoosterFrictionFrequency(int32_t velocity)
     {
-        const int32_t frequency = kBoosterFrictionBaseFrequency
-            + (((std::abs(velocity) >> 8) * kBoosterFrictionFrequencyPerMph) >> 8);
-        return std::min<int32_t>(frequency, std::numeric_limits<uint16_t>::max());
+        const int32_t frequency = ((std::abs(velocity) >> 8) * kBoosterFrictionFrequencyPerVelocity) >> 8;
+        return std::clamp<int32_t>(frequency, kBoosterFrictionMinFrequency, std::numeric_limits<uint16_t>::max());
     }
 
     static uint8_t GetBoosterFrictionVolume(int32_t velocity)
