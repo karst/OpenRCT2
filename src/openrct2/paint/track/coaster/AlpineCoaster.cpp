@@ -5329,7 +5329,7 @@ namespace OpenRCT2::AlpineRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft,
-                            PaintSegment::centre, PaintSegment::topRight },
+                          PaintSegment::centre, PaintSegment::topRight },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 32);
@@ -5343,7 +5343,7 @@ namespace OpenRCT2::AlpineRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottom,
-                            PaintSegment::bottomRight, PaintSegment::right },
+                          PaintSegment::bottomRight, PaintSegment::right },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 32);
@@ -5421,7 +5421,7 @@ namespace OpenRCT2::AlpineRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottom,
-                            PaintSegment::bottomRight, PaintSegment::right },
+                          PaintSegment::bottomRight, PaintSegment::right },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 32);
@@ -5444,7 +5444,7 @@ namespace OpenRCT2::AlpineRC
                     session,
                     PaintUtilRotateSegments(
                         { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft,
-                            PaintSegment::centre, PaintSegment::topRight },
+                          PaintSegment::centre, PaintSegment::topRight },
                         direction),
                     0xFFFF, 0);
                 PaintUtilSetGeneralSupportHeight(session, height + 32);

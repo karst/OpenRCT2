@@ -662,7 +662,7 @@ namespace OpenRCT2
                     if (zDiff >= 0 && zDiff <= 16)
                     {
                         proximity_score_increment(state, PROXIMITY_TRACK_THROUGH_VERTICAL_LOOP);
-                    if (tileElement->asTrack()->isVerticalLoop())
+                        if (tileElement->asTrack()->isVerticalLoop())
                         {
                             proximity_score_increment(state, PROXIMITY_INTERSECTING_VERTICAL_LOOP);
                         }
@@ -678,7 +678,7 @@ namespace OpenRCT2
      */
     static void ride_ratings_score_close_proximity_loops(RideRating::UpdateState& state, TileElement* inputTileElement)
     {
-    if (inputTileElement->asTrack()->isVerticalLoop())
+        if (inputTileElement->asTrack()->isVerticalLoop())
         {
             ride_ratings_score_close_proximity_loops_helper(state, { state.Proximity, inputTileElement });
 
@@ -772,15 +772,15 @@ namespace OpenRCT2
                 case TileElementType::track:
                 {
                     auto trackType = tileElement->asTrack()->getTrackType();
-                        int32_t sequence = tileElement->asTrack()->getSequenceIndex();
-                if ((((trackType == TrackElemType::leftVerticalLoop || trackType == TrackElemType::rightVerticalLoop)
-                      && (sequence == 3 || sequence == 6))
+                    int32_t sequence = tileElement->asTrack()->getSequenceIndex();
+                    if ((((trackType == TrackElemType::leftVerticalLoop || trackType == TrackElemType::rightVerticalLoop)
+                          && (sequence == 3 || sequence == 6))
                          || ((trackType == TrackElemType::diagLeftVerticalLoop
                               || trackType == TrackElemType::diagRightVerticalLoop)
-                         && (sequence == 7 || sequence == 8)))
-                    && tileElement->baseHeight - inputTileElement->clearanceHeight <= 10)
-                            {
-                                proximity_score_increment(state, PROXIMITY_THROUGH_VERTICAL_LOOP);
+                             && (sequence == 7 || sequence == 8)))
+                        && tileElement->baseHeight - inputTileElement->clearanceHeight <= 10)
+                    {
+                        proximity_score_increment(state, PROXIMITY_THROUGH_VERTICAL_LOOP);
                     }
                     if (inputTileElement->asTrack()->getRideIndex() != tileElement->asTrack()->getRideIndex())
                     {

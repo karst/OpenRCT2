@@ -20133,7 +20133,7 @@ static void CorkscrewRCTrackLeftBarrelRollUpToDownBanked(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::right, PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottomLeft,
-                        PaintSegment::bottomRight },
+                      PaintSegment::bottomRight },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + kDefaultGeneralSupportHeight);
@@ -20182,7 +20182,7 @@ static void CorkscrewRCTrackLeftBarrelRollUpToDownBanked(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::right, PaintSegment::bottom, PaintSegment::centre, PaintSegment::topRight,
-                        PaintSegment::bottomLeft, PaintSegment::bottomRight },
+                      PaintSegment::bottomLeft, PaintSegment::bottomRight },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 48);
@@ -20242,7 +20242,7 @@ static void CorkscrewRCTrackLeftBarrelRollUpToDownBanked(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::bottom, PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottomLeft,
-                        PaintSegment::bottomRight },
+                      PaintSegment::bottomRight },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 48);
@@ -20316,7 +20316,7 @@ static void CorkscrewRCTrackRightBarrelRollUpToDownBanked(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::top, PaintSegment::centre, PaintSegment::topLeft, PaintSegment::topRight,
-                        PaintSegment::bottomLeft },
+                      PaintSegment::bottomLeft },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + kDefaultGeneralSupportHeight);
@@ -20369,7 +20369,7 @@ static void CorkscrewRCTrackRightBarrelRollUpToDownBanked(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::top, PaintSegment::left, PaintSegment::centre, PaintSegment::topLeft,
-                        PaintSegment::topRight, PaintSegment::bottomLeft },
+                      PaintSegment::topRight, PaintSegment::bottomLeft },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 48);
@@ -20431,7 +20431,7 @@ static void CorkscrewRCTrackRightBarrelRollUpToDownBanked(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::centre, PaintSegment::topLeft, PaintSegment::topRight,
-                        PaintSegment::bottomLeft },
+                      PaintSegment::bottomLeft },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 48);
@@ -20538,7 +20538,7 @@ static void CorkscrewRCTrackLeftZeroGRollUpBanked(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft,
-                        PaintSegment::centre, PaintSegment::topRight },
+                      PaintSegment::centre, PaintSegment::topRight },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 48);
@@ -20590,7 +20590,7 @@ static void CorkscrewRCTrackLeftZeroGRollUpBanked(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft,
-                        PaintSegment::centre, PaintSegment::topRight },
+                      PaintSegment::centre, PaintSegment::topRight },
                     direction),
                 0xFFFF, 0);
             MetalASupportsPaintSetup(
@@ -20690,7 +20690,7 @@ static void CorkscrewRCTrackRightZeroGRollUpBanked(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::bottom, PaintSegment::bottomRight, PaintSegment::right, PaintSegment::bottomLeft,
-                        PaintSegment::centre, PaintSegment::topRight },
+                      PaintSegment::centre, PaintSegment::topRight },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 48);
@@ -20744,7 +20744,7 @@ static void CorkscrewRCTrackRightZeroGRollUpBanked(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::bottom, PaintSegment::bottomRight, PaintSegment::right, PaintSegment::bottomLeft,
-                        PaintSegment::centre, PaintSegment::topRight },
+                      PaintSegment::centre, PaintSegment::topRight },
                     direction),
                 0xFFFF, 0);
             MetalASupportsPaintSetup(
@@ -20834,7 +20834,7 @@ static void CorkscrewRCTrackBankedSBendLeft(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft,
-                        PaintSegment::centre, PaintSegment::topRight },
+                      PaintSegment::centre, PaintSegment::topRight },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 32);
@@ -20857,7 +20857,7 @@ static void CorkscrewRCTrackBankedSBendLeft(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottom,
-                        PaintSegment::bottomRight, PaintSegment::right },
+                      PaintSegment::bottomRight, PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 32);
@@ -20952,7 +20952,7 @@ static void CorkscrewRCTrackBankedSBendRight(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottom,
-                        PaintSegment::bottomRight, PaintSegment::right },
+                      PaintSegment::bottomRight, PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 32);
@@ -20975,7 +20975,7 @@ static void CorkscrewRCTrackBankedSBendRight(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft,
-                        PaintSegment::centre, PaintSegment::topRight },
+                      PaintSegment::centre, PaintSegment::topRight },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 32);
@@ -22118,7 +22118,7 @@ static void CorkscrewRCTrackLeftEighthToDiagUp60(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft,
-                        PaintSegment::centre, PaintSegment::topRight },
+                      PaintSegment::centre, PaintSegment::topRight },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 120);
@@ -22132,7 +22132,7 @@ static void CorkscrewRCTrackLeftEighthToDiagUp60(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottom, PaintSegment::bottomRight,
-                        PaintSegment::right },
+                      PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 120);
@@ -22156,7 +22156,7 @@ static void CorkscrewRCTrackLeftEighthToDiagUp60(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight,
-                        PaintSegment::bottom, PaintSegment::bottomRight },
+                      PaintSegment::bottom, PaintSegment::bottomRight },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 104);
@@ -22204,7 +22204,7 @@ static void CorkscrewRCTrackRightEighthToDiagUp60(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottom,
-                        PaintSegment::bottomRight, PaintSegment::right },
+                      PaintSegment::bottomRight, PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 120);
@@ -22218,7 +22218,7 @@ static void CorkscrewRCTrackRightEighthToDiagUp60(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre,
-                        PaintSegment::topRight },
+                      PaintSegment::topRight },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 120);
@@ -22243,7 +22243,7 @@ static void CorkscrewRCTrackRightEighthToDiagUp60(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre,
-                        PaintSegment::topRight, PaintSegment::bottomRight },
+                      PaintSegment::topRight, PaintSegment::bottomRight },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 104);
@@ -22277,7 +22277,7 @@ static void CorkscrewRCTrackLeftEighthToOrthogonalUp60(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight,
-                        PaintSegment::bottomRight, PaintSegment::right },
+                      PaintSegment::bottomRight, PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 72);
@@ -22291,7 +22291,7 @@ static void CorkscrewRCTrackLeftEighthToOrthogonalUp60(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::bottom, PaintSegment::bottomRight,
-                        PaintSegment::right },
+                      PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 136);
@@ -22313,7 +22313,7 @@ static void CorkscrewRCTrackLeftEighthToOrthogonalUp60(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft,
-                        PaintSegment::centre, PaintSegment::topRight },
+                      PaintSegment::centre, PaintSegment::topRight },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 104);
@@ -22365,7 +22365,7 @@ static void CorkscrewRCTrackRightEighthToOrthogonalUp60(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight,
-                        PaintSegment::bottomRight, PaintSegment::right },
+                      PaintSegment::bottomRight, PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 72);
@@ -22379,7 +22379,7 @@ static void CorkscrewRCTrackRightEighthToOrthogonalUp60(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::topLeft, PaintSegment::top, PaintSegment::centre, PaintSegment::topRight,
-                        PaintSegment::right },
+                      PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 136);
@@ -22402,7 +22402,7 @@ static void CorkscrewRCTrackRightEighthToOrthogonalUp60(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre,
-                        PaintSegment::bottom, PaintSegment::bottomRight },
+                      PaintSegment::bottom, PaintSegment::bottomRight },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 104);
@@ -22479,7 +22479,7 @@ static void CorkscrewRCTrackDiagLeftCorkscrewUp(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight,
-                        PaintSegment::bottomRight, PaintSegment::right },
+                      PaintSegment::bottomRight, PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 40);
@@ -22543,7 +22543,7 @@ static void CorkscrewRCTrackDiagLeftCorkscrewUp(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft,
-                        PaintSegment::centre, PaintSegment::topRight },
+                      PaintSegment::centre, PaintSegment::topRight },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 72);
@@ -22623,7 +22623,7 @@ static void CorkscrewRCTrackDiagLeftCorkscrewUp(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight,
-                        PaintSegment::bottom, PaintSegment::bottomRight },
+                      PaintSegment::bottom, PaintSegment::bottomRight },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 48);
@@ -22648,7 +22648,7 @@ static void CorkscrewRCTrackDiagRightCorkscrewUp(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight,
-                        PaintSegment::bottomRight, PaintSegment::right },
+                      PaintSegment::bottomRight, PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 40);
@@ -22715,7 +22715,7 @@ static void CorkscrewRCTrackDiagRightCorkscrewUp(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre,
-                        PaintSegment::bottom, PaintSegment::bottomRight },
+                      PaintSegment::bottom, PaintSegment::bottomRight },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 72);
@@ -22796,7 +22796,7 @@ static void CorkscrewRCTrackDiagRightCorkscrewUp(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft, PaintSegment::centre,
-                        PaintSegment::topRight, PaintSegment::bottomRight },
+                      PaintSegment::topRight, PaintSegment::bottomRight },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 48);
@@ -22844,7 +22844,7 @@ static void CorkscrewRCTrackDiagLeftLargeCorkscrewUp(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight,
-                        PaintSegment::bottomRight, PaintSegment::right },
+                      PaintSegment::bottomRight, PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 40);
@@ -22912,7 +22912,7 @@ static void CorkscrewRCTrackDiagLeftLargeCorkscrewUp(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft,
-                        PaintSegment::centre, PaintSegment::topRight, PaintSegment::right },
+                      PaintSegment::centre, PaintSegment::topRight, PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 72);
@@ -22928,8 +22928,8 @@ static void CorkscrewRCTrackDiagLeftLargeCorkscrewUp(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft,
-                        PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottom, PaintSegment::bottomRight,
-                        PaintSegment::right },
+                      PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottom, PaintSegment::bottomRight,
+                      PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 96);
@@ -22939,7 +22939,7 @@ static void CorkscrewRCTrackDiagLeftLargeCorkscrewUp(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft,
-                        PaintSegment::bottom },
+                      PaintSegment::bottom },
                     direction),
                 0xFFFF, 0);
             switch (direction)
@@ -23016,7 +23016,7 @@ static void CorkscrewRCTrackDiagLeftLargeCorkscrewUp(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight,
-                        PaintSegment::bottom, PaintSegment::bottomRight },
+                      PaintSegment::bottom, PaintSegment::bottomRight },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 48);
@@ -23048,7 +23048,7 @@ static void CorkscrewRCTrackDiagRightLargeCorkscrewUp(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight,
-                        PaintSegment::bottomRight, PaintSegment::right },
+                      PaintSegment::bottomRight, PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 40);
@@ -23115,7 +23115,7 @@ static void CorkscrewRCTrackDiagRightLargeCorkscrewUp(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre,
-                        PaintSegment::bottom, PaintSegment::bottomRight, PaintSegment::right },
+                      PaintSegment::bottom, PaintSegment::bottomRight, PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 72);
@@ -23131,8 +23131,8 @@ static void CorkscrewRCTrackDiagRightLargeCorkscrewUp(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft,
-                        PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottom, PaintSegment::bottomRight,
-                        PaintSegment::right },
+                      PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottom, PaintSegment::bottomRight,
+                      PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 96);
@@ -23142,7 +23142,7 @@ static void CorkscrewRCTrackDiagRightLargeCorkscrewUp(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft,
-                        PaintSegment::bottom },
+                      PaintSegment::bottom },
                     direction),
                 0xFFFF, 0);
             switch (direction)
@@ -23218,7 +23218,7 @@ static void CorkscrewRCTrackDiagRightLargeCorkscrewUp(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft, PaintSegment::centre,
-                        PaintSegment::topRight, PaintSegment::bottomRight },
+                      PaintSegment::topRight, PaintSegment::bottomRight },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 48);
@@ -23322,7 +23322,7 @@ static void CorkscrewRCTrackDiagHalfLoopUp(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre,
-                        PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
+                      PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 80);
@@ -23376,7 +23376,7 @@ static void CorkscrewRCTrackDiagHalfLoopUp(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre,
-                        PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
+                      PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 120);
@@ -23433,7 +23433,7 @@ static void CorkscrewRCTrackDiagHalfLoopUp(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre,
-                        PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
+                      PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 48);
@@ -23521,8 +23521,8 @@ static void CorkscrewRCTrackDiagLeftVerticalLoop(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft,
-                        PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottom, PaintSegment::bottomRight,
-                        PaintSegment::right },
+                      PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottom, PaintSegment::bottomRight,
+                      PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 80);
@@ -23569,7 +23569,7 @@ static void CorkscrewRCTrackDiagLeftVerticalLoop(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre,
-                        PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
+                      PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 120);
@@ -23634,7 +23634,7 @@ static void CorkscrewRCTrackDiagLeftVerticalLoop(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre,
-                        PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
+                      PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 48);
@@ -23675,7 +23675,7 @@ static void CorkscrewRCTrackDiagLeftVerticalLoop(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre,
-                        PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
+                      PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 48);
@@ -23717,7 +23717,7 @@ static void CorkscrewRCTrackDiagLeftVerticalLoop(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre,
-                        PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
+                      PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 120);
@@ -23778,8 +23778,8 @@ static void CorkscrewRCTrackDiagLeftVerticalLoop(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft,
-                        PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottom, PaintSegment::bottomRight,
-                        PaintSegment::right },
+                      PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottom, PaintSegment::bottomRight,
+                      PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 80);
@@ -23900,8 +23900,8 @@ static void CorkscrewRCTrackDiagRightVerticalLoop(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft,
-                        PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottom, PaintSegment::bottomRight,
-                        PaintSegment::right },
+                      PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottom, PaintSegment::bottomRight,
+                      PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 80);
@@ -23951,7 +23951,7 @@ static void CorkscrewRCTrackDiagRightVerticalLoop(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre,
-                        PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
+                      PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 120);
@@ -24015,7 +24015,7 @@ static void CorkscrewRCTrackDiagRightVerticalLoop(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre,
-                        PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
+                      PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 48);
@@ -24056,7 +24056,7 @@ static void CorkscrewRCTrackDiagRightVerticalLoop(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre,
-                        PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
+                      PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 48);
@@ -24100,7 +24100,7 @@ static void CorkscrewRCTrackDiagRightVerticalLoop(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::bottomLeft, PaintSegment::centre,
-                        PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
+                      PaintSegment::topRight, PaintSegment::bottomRight, PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 120);
@@ -24163,8 +24163,8 @@ static void CorkscrewRCTrackDiagRightVerticalLoop(
                 session,
                 PaintUtilRotateSegments(
                     { PaintSegment::left, PaintSegment::topLeft, PaintSegment::top, PaintSegment::bottomLeft,
-                        PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottom, PaintSegment::bottomRight,
-                        PaintSegment::right },
+                      PaintSegment::centre, PaintSegment::topRight, PaintSegment::bottom, PaintSegment::bottomRight,
+                      PaintSegment::right },
                     direction),
                 0xFFFF, 0);
             PaintUtilSetGeneralSupportHeight(session, height + 80);
