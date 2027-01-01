@@ -16,6 +16,7 @@
 #include "../../tile_element/Segment.h"
 #include "../../track/Support.h"
 #include "../../track_pieces/QuarterHelix.h"
+#include "../../track_pieces/Slope25To60Banked.h"
 
 namespace OpenRCT2::HybridRC
 {
@@ -48,6 +49,19 @@ namespace OpenRCT2::HybridRC
         .trackSupportColours = true,
     };
 
+    constexpr auto kTPFC2Sprites2TunnelsHybrid = TrackPaintFunctionConfig{
+        .spriteCount = 2,
+        .tunnelCount = 2,
+        .woodenSupports = true,
+        .trackSupportColours = true,
+    };
+    constexpr auto kTPFC2Sprites2TunnelsReversedHybrid = TrackPaintFunctionConfig{
+        .spriteCount = 2,
+        .tunnelCount = 2,
+        .woodenSupports = true,
+        .reversed = true,
+        .trackSupportColours = true,
+    };
     constexpr auto kTrackPaintTrackArgs = TrackPaintTrackArgs{
         .blockedSegmentsType = BlockedSegmentsType::wide,
         .tunnelGroup = kTunnelGroup,
@@ -139,6 +153,36 @@ namespace OpenRCT2::HybridRC
         .spriteMap = createSpriteMap<true>(kLeftQuarterBankedHelixLargeUpSpriteMapArray),
         .boundingBoxes = &kRightQuarterHelixLargeUpBoundingBoxes[0][0][0],
         .imageIndex = SPR_TRACKS_HYBRID_TRACK_QUARTER_HELIX_RIGHT_BANKED,
+        .mapSpriteCount = 2,
+    };
+    constexpr auto kTrackPaintTrackArgsNarrow = TrackPaintTrackArgs{
+        .blockedSegmentsType = BlockedSegmentsType::narrow,
+        .tunnelGroup = kTunnelGroup,
+        .tunnelType = TrackMetadata::SequenceTunnelType::upright,
+        .clearanceHeight = 24,
+    };
+    constexpr auto kLeftBankedUp25ToUp60Args = TrackPaintElementArgs{
+        .spriteMap = kLeftBankedUp25ToUp60SpriteMap,
+        .boundingBoxes = &kLeftBankedUp25ToUp60BoundingBoxes[0][0][0],
+        .imageIndex = SPR_TRACKS_HYBRID_TRACK_STEEP_BANK_TRANSITION,
+        .mapSpriteCount = 2,
+    };
+    constexpr auto kRightBankedUp25ToUp60Args = TrackPaintElementArgs{
+        .spriteMap = kRightBankedUp25ToUp60SpriteMap,
+        .boundingBoxes = &kRightBankedUp25ToUp60BoundingBoxes[0][0][0],
+        .imageIndex = SPR_TRACKS_HYBRID_TRACK_STEEP_BANK_TRANSITION + 5,
+        .mapSpriteCount = 2,
+    };
+    constexpr auto kUp60ToLeftBankedUp25Args = TrackPaintElementArgs{
+        .spriteMap = kUp60ToLeftBankedUp25SpriteMap,
+        .boundingBoxes = &kUp60ToLeftBankedUp25BoundingBoxes[0][0][0],
+        .imageIndex = SPR_TRACKS_HYBRID_TRACK_STEEP_BANK_TRANSITION + 10,
+        .mapSpriteCount = 2,
+    };
+    constexpr auto kUp60ToRightBankedUp25Args = TrackPaintElementArgs{
+        .spriteMap = kUp60ToRightBankedUp25SpriteMap,
+        .boundingBoxes = &kUp60ToRightBankedUp25BoundingBoxes[0][0][0],
+        .imageIndex = SPR_TRACKS_HYBRID_TRACK_STEEP_BANK_TRANSITION + 15,
         .mapSpriteCount = 2,
     };
 
@@ -15736,226 +15780,6 @@ namespace OpenRCT2::HybridRC
         }
     }
 
-    static void TrackLeftBankedUp25ToUp60(
-        PaintSession& session, const Ride& ride, uint8_t trackSequence, uint8_t direction, int32_t height,
-        const TrackElement& trackElement, SupportType supportType)
-    {
-        switch (direction)
-        {
-            case 0:
-                PaintAddImageAsParentRotated(
-                    session, direction, GetTrackColour(session).WithIndex((SPR_TRACKS_HYBRID_TRACK_STEEP_BANK_TRANSITION + 0)),
-                    { 0, 0, height }, { { 0, 6, height + 0 }, { 32, 20, 3 } });
-                break;
-            case 1:
-                PaintAddImageAsParentRotated(
-                    session, direction, GetTrackColour(session).WithIndex((SPR_TRACKS_HYBRID_TRACK_STEEP_BANK_TRANSITION + 1)),
-                    { 0, 0, height }, { { 0, 31, height + 0 }, { 32, 1, 58 } });
-                break;
-            case 2:
-                PaintAddImageAsParentRotated(
-                    session, direction, GetTrackColour(session).WithIndex((SPR_TRACKS_HYBRID_TRACK_STEEP_BANK_TRANSITION + 2)),
-                    { 0, 0, height }, { { 0, 6, height + 0 }, { 32, 20, 3 } });
-                PaintAddImageAsParentRotated(
-                    session, direction, GetTrackColour(session).WithIndex((SPR_TRACKS_HYBRID_TRACK_STEEP_BANK_TRANSITION + 3)),
-                    { 0, 0, height }, { { 0, 31, height + 0 }, { 32, 1, 58 } });
-                break;
-            case 3:
-                PaintAddImageAsParentRotated(
-                    session, direction, GetTrackColour(session).WithIndex((SPR_TRACKS_HYBRID_TRACK_STEEP_BANK_TRANSITION + 4)),
-                    { 0, 0, height }, { { 0, 6, height + 0 }, { 32, 20, 3 } });
-                break;
-        }
-        WoodenASupportsPaintSetupRotated(
-            session, supportType.wooden, WoodenSupportSubType::neSw, direction, height, session.SupportColours,
-            WoodenSupportTransitionType::up25DegToUp60Deg);
-        if (direction == 0 || direction == 3)
-        {
-            PaintUtilPushTunnelRotated(session, direction, height - 8, kTunnelGroup, TunnelSubType::slopeStart);
-        }
-        else
-        {
-            PaintUtilPushTunnelRotated(session, direction, height + 24, kTunnelGroup, TunnelSubType::slopeEnd);
-        }
-        PaintUtilSetSegmentSupportHeight(
-            session,
-            PaintUtilRotateSegments({ PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight }, direction),
-            0xFFFF, 0);
-        PaintUtilSetGeneralSupportHeight(session, height + 72);
-    }
-
-    static void TrackRightBankedUp25ToUp60(
-        PaintSession& session, const Ride& ride, uint8_t trackSequence, uint8_t direction, int32_t height,
-        const TrackElement& trackElement, SupportType supportType)
-    {
-        switch (direction)
-        {
-            case 0:
-                PaintAddImageAsParentRotated(
-                    session, direction, GetTrackColour(session).WithIndex((SPR_TRACKS_HYBRID_TRACK_STEEP_BANK_TRANSITION + 5)),
-                    { 0, 0, height }, { { 0, 6, height + 0 }, { 32, 20, 3 } });
-                break;
-            case 1:
-                PaintAddImageAsParentRotated(
-                    session, direction, GetTrackColour(session).WithIndex((SPR_TRACKS_HYBRID_TRACK_STEEP_BANK_TRANSITION + 6)),
-                    { 0, 0, height }, { { 0, 6, height + 0 }, { 32, 20, 3 } });
-                PaintAddImageAsParentRotated(
-                    session, direction, GetTrackColour(session).WithIndex((SPR_TRACKS_HYBRID_TRACK_STEEP_BANK_TRANSITION + 7)),
-                    { 0, 0, height }, { { 0, 31, height + 0 }, { 32, 1, 58 } });
-                break;
-            case 2:
-                PaintAddImageAsParentRotated(
-                    session, direction, GetTrackColour(session).WithIndex((SPR_TRACKS_HYBRID_TRACK_STEEP_BANK_TRANSITION + 8)),
-                    { 0, 0, height }, { { 0, 31, height + 0 }, { 32, 1, 58 } });
-                break;
-            case 3:
-                PaintAddImageAsParentRotated(
-                    session, direction, GetTrackColour(session).WithIndex((SPR_TRACKS_HYBRID_TRACK_STEEP_BANK_TRANSITION + 9)),
-                    { 0, 0, height }, { { 0, 6, height + 0 }, { 32, 20, 3 } });
-                break;
-        }
-        WoodenASupportsPaintSetupRotated(
-            session, supportType.wooden, WoodenSupportSubType::neSw, direction, height, session.SupportColours,
-            WoodenSupportTransitionType::up25DegToUp60Deg);
-        if (direction == 0 || direction == 3)
-        {
-            PaintUtilPushTunnelRotated(session, direction, height - 8, kTunnelGroup, TunnelSubType::slopeStart);
-        }
-        if (direction == 1 || direction == 2)
-        {
-            PaintUtilPushTunnelRotated(session, direction, height + 24, kTunnelGroup, TunnelSubType::slopeEnd);
-        }
-        PaintUtilSetSegmentSupportHeight(
-            session,
-            PaintUtilRotateSegments({ PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight }, direction),
-            0xFFFF, 0);
-        PaintUtilSetGeneralSupportHeight(session, height + 72);
-    }
-
-    static void TrackUp60ToLeftBankedUp25(
-        PaintSession& session, const Ride& ride, uint8_t trackSequence, uint8_t direction, int32_t height,
-        const TrackElement& trackElement, SupportType supportType)
-    {
-        switch (direction)
-        {
-            case 0:
-                PaintAddImageAsParentRotated(
-                    session, direction, GetTrackColour(session).WithIndex((SPR_TRACKS_HYBRID_TRACK_STEEP_BANK_TRANSITION + 10)),
-                    { 0, 0, height }, { { 0, 6, height + 0 }, { 32, 20, 3 } });
-                break;
-            case 1:
-                PaintAddImageAsParentRotated(
-                    session, direction, GetTrackColour(session).WithIndex((SPR_TRACKS_HYBRID_TRACK_STEEP_BANK_TRANSITION + 11)),
-                    { 0, 0, height }, { { 0, 31, height + 0 }, { 32, 1, 58 } });
-                break;
-            case 2:
-                PaintAddImageAsParentRotated(
-                    session, direction, GetTrackColour(session).WithIndex((SPR_TRACKS_HYBRID_TRACK_STEEP_BANK_TRANSITION + 12)),
-                    { 0, 0, height }, { { 0, 6, height + 0 }, { 32, 20, 3 } });
-                PaintAddImageAsParentRotated(
-                    session, direction, GetTrackColour(session).WithIndex((SPR_TRACKS_HYBRID_TRACK_STEEP_BANK_TRANSITION + 13)),
-                    { 0, 0, height }, { { 0, 31, height + 0 }, { 32, 1, 58 } });
-                break;
-            case 3:
-                PaintAddImageAsParentRotated(
-                    session, direction, GetTrackColour(session).WithIndex((SPR_TRACKS_HYBRID_TRACK_STEEP_BANK_TRANSITION + 14)),
-                    { 0, 0, height }, { { 0, 6, height + 0 }, { 32, 20, 3 } });
-                break;
-        }
-        WoodenASupportsPaintSetupRotated(
-            session, supportType.wooden, WoodenSupportSubType::neSw, direction, height, session.SupportColours,
-            WoodenSupportTransitionType::up60DegToUp25Deg);
-        if (direction == 0 || direction == 3)
-        {
-            PaintUtilPushTunnelRotated(session, direction, height - 8, kTunnelGroup, TunnelSubType::slopeStart);
-        }
-        else
-        {
-            PaintUtilPushTunnelRotated(session, direction, height + 24, kTunnelGroup, TunnelSubType::slopeEnd);
-        }
-        PaintUtilSetSegmentSupportHeight(
-            session,
-            PaintUtilRotateSegments({ PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight }, direction),
-            0xFFFF, 0);
-        PaintUtilSetGeneralSupportHeight(session, height + 72);
-    }
-
-    static void TrackUp60ToRightBankedUp25(
-        PaintSession& session, const Ride& ride, uint8_t trackSequence, uint8_t direction, int32_t height,
-        const TrackElement& trackElement, SupportType supportType)
-    {
-        switch (direction)
-        {
-            case 0:
-                PaintAddImageAsParentRotated(
-                    session, direction, GetTrackColour(session).WithIndex((SPR_TRACKS_HYBRID_TRACK_STEEP_BANK_TRANSITION + 15)),
-                    { 0, 0, height }, { { 0, 6, height + 0 }, { 32, 20, 3 } });
-                break;
-            case 1:
-                PaintAddImageAsParentRotated(
-                    session, direction, GetTrackColour(session).WithIndex((SPR_TRACKS_HYBRID_TRACK_STEEP_BANK_TRANSITION + 16)),
-                    { 0, 0, height }, { { 0, 6, height + 0 }, { 32, 20, 3 } });
-                PaintAddImageAsParentRotated(
-                    session, direction, GetTrackColour(session).WithIndex((SPR_TRACKS_HYBRID_TRACK_STEEP_BANK_TRANSITION + 17)),
-                    { 0, 0, height }, { { 0, 31, height + 0 }, { 32, 1, 58 } });
-                break;
-            case 2:
-                PaintAddImageAsParentRotated(
-                    session, direction, GetTrackColour(session).WithIndex((SPR_TRACKS_HYBRID_TRACK_STEEP_BANK_TRANSITION + 18)),
-                    { 0, 0, height }, { { 0, 31, height + 0 }, { 32, 1, 58 } });
-                break;
-            case 3:
-                PaintAddImageAsParentRotated(
-                    session, direction, GetTrackColour(session).WithIndex((SPR_TRACKS_HYBRID_TRACK_STEEP_BANK_TRANSITION + 19)),
-                    { 0, 0, height }, { { 0, 6, height + 0 }, { 32, 20, 3 } });
-                break;
-        }
-        WoodenASupportsPaintSetupRotated(
-            session, supportType.wooden, WoodenSupportSubType::neSw, direction, height, session.SupportColours,
-            WoodenSupportTransitionType::up60DegToUp25Deg);
-        if (direction == 0 || direction == 3)
-        {
-            PaintUtilPushTunnelRotated(session, direction, height - 8, kTunnelGroup, TunnelSubType::slopeStart);
-        }
-        if (direction == 1 || direction == 2)
-        {
-            PaintUtilPushTunnelRotated(session, direction, height + 24, kTunnelGroup, TunnelSubType::slopeEnd);
-        }
-        PaintUtilSetSegmentSupportHeight(
-            session,
-            PaintUtilRotateSegments({ PaintSegment::bottomLeft, PaintSegment::centre, PaintSegment::topRight }, direction),
-            0xFFFF, 0);
-        PaintUtilSetGeneralSupportHeight(session, height + 72);
-    }
-
-    static void TrackDown60ToRightBankedDown25(
-        PaintSession& session, const Ride& ride, uint8_t trackSequence, uint8_t direction, int32_t height,
-        const TrackElement& trackElement, SupportType supportType)
-    {
-        TrackLeftBankedUp25ToUp60(session, ride, trackSequence, (direction + 2) & 3, height, trackElement, supportType);
-    }
-
-    static void TrackDown60ToLeftBankedDown25(
-        PaintSession& session, const Ride& ride, uint8_t trackSequence, uint8_t direction, int32_t height,
-        const TrackElement& trackElement, SupportType supportType)
-    {
-        TrackRightBankedUp25ToUp60(session, ride, trackSequence, (direction + 2) & 3, height, trackElement, supportType);
-    }
-
-    static void TrackRightBankedDown25ToDown60(
-        PaintSession& session, const Ride& ride, uint8_t trackSequence, uint8_t direction, int32_t height,
-        const TrackElement& trackElement, SupportType supportType)
-    {
-        TrackUp60ToLeftBankedUp25(session, ride, trackSequence, (direction + 2) & 3, height, trackElement, supportType);
-    }
-
-    static void TrackLeftBankedDown25ToDown60(
-        PaintSession& session, const Ride& ride, uint8_t trackSequence, uint8_t direction, int32_t height,
-        const TrackElement& trackElement, SupportType supportType)
-    {
-        TrackUp60ToRightBankedUp25(session, ride, trackSequence, (direction + 2) & 3, height, trackElement, supportType);
-    }
-
     static void TrackDiagLeftBankedUp25ToUp60(
         PaintSession& session, const Ride& ride, uint8_t trackSequence, uint8_t direction, int32_t height,
         const TrackElement& trackElement, SupportType supportType)
@@ -17080,21 +16904,25 @@ namespace OpenRCT2::HybridRC
             case TrackElemType::diagDown60ToFlatLongBase:
                 return TrackDiag60DegDownToFlatLongBase;
             case TrackElemType::leftBankedUp25ToUp60:
-                return TrackLeftBankedUp25ToUp60;
+                return trackPaintGeneric<kTPFC2Sprites2TunnelsHybrid, kTrackPaintTrackArgsNarrow, kLeftBankedUp25ToUp60Args>;
             case TrackElemType::rightBankedUp25ToUp60:
-                return TrackRightBankedUp25ToUp60;
+                return trackPaintGeneric<kTPFC2Sprites2TunnelsHybrid, kTrackPaintTrackArgsNarrow, kRightBankedUp25ToUp60Args>;
             case TrackElemType::up60ToLeftBankedUp25:
-                return TrackUp60ToLeftBankedUp25;
+                return trackPaintGeneric<kTPFC2Sprites2TunnelsHybrid, kTrackPaintTrackArgsNarrow, kUp60ToLeftBankedUp25Args>;
             case TrackElemType::up60ToRightBankedUp25:
-                return TrackUp60ToRightBankedUp25;
+                return trackPaintGeneric<kTPFC2Sprites2TunnelsHybrid, kTrackPaintTrackArgsNarrow, kUp60ToRightBankedUp25Args>;
             case TrackElemType::leftBankedDown25ToDown60:
-                return TrackLeftBankedDown25ToDown60;
+                return trackPaintGeneric<
+                    kTPFC2Sprites2TunnelsReversedHybrid, kTrackPaintTrackArgsNarrow, kUp60ToRightBankedUp25Args>;
             case TrackElemType::rightBankedDown25ToDown60:
-                return TrackRightBankedDown25ToDown60;
+                return trackPaintGeneric<
+                    kTPFC2Sprites2TunnelsReversedHybrid, kTrackPaintTrackArgsNarrow, kUp60ToLeftBankedUp25Args>;
             case TrackElemType::down60ToLeftBankedDown25:
-                return TrackDown60ToLeftBankedDown25;
+                return trackPaintGeneric<
+                    kTPFC2Sprites2TunnelsReversedHybrid, kTrackPaintTrackArgsNarrow, kRightBankedUp25ToUp60Args>;
             case TrackElemType::down60ToRightBankedDown25:
-                return TrackDown60ToRightBankedDown25;
+                return trackPaintGeneric<
+                    kTPFC2Sprites2TunnelsReversedHybrid, kTrackPaintTrackArgsNarrow, kLeftBankedUp25ToUp60Args>;
             case TrackElemType::diagLeftBankedUp25ToUp60:
                 return TrackDiagLeftBankedUp25ToUp60;
             case TrackElemType::diagRightBankedUp25ToUp60:

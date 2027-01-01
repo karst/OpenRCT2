@@ -98,6 +98,17 @@ namespace OpenRCT2::TrackMetadata
         .woodenSupports = { WoodenSupportSubType::neSw, WoodenSupportTransitionType::up25DegToUp60Deg },
         .metalSupports = { MetalSupportPlace::centre, true },
         .blockedSegments = kFlatStraightBlockedSegments,
+        .generalSupportHeight = calculateGeneralSupportHeight(kUp25ToUp60Seq0.clearance, 0, true),
+        .tunnels = {
+            SequenceTunnel{
+                .direction = 0,
+                .tunnelInfo = { SequenceTunnelInfo{ -8, TunnelSubType::slopeStart } }, // upright
+            },
+            SequenceTunnel{
+                .direction = 2,
+                .tunnelInfo = { SequenceTunnelInfo{ 24, TunnelSubType::slopeEnd } }, // upright
+            },
+        },
     };
 
     static constexpr SequenceDescriptor kUp60ToUp25Seq0 = {
@@ -107,6 +118,17 @@ namespace OpenRCT2::TrackMetadata
         .woodenSupports = { WoodenSupportSubType::neSw, WoodenSupportTransitionType::up60DegToUp25Deg },
         .metalSupports = { MetalSupportPlace::centre, true },
         .blockedSegments = kFlatStraightBlockedSegments,
+        .generalSupportHeight = calculateGeneralSupportHeight(kUp60ToUp25Seq0.clearance, 0, true),
+        .tunnels = {
+            SequenceTunnel{
+                .direction = 0,
+                .tunnelInfo = { SequenceTunnelInfo{ -8, TunnelSubType::slopeStart } }, // upright
+            },
+            SequenceTunnel{
+                .direction = 2,
+                .tunnelInfo = { SequenceTunnelInfo{ 24, TunnelSubType::slopeEnd } }, // upright
+            },
+        },
     };
 
     static constexpr SequenceDescriptor kUp25ToFlatSeq0 = {
@@ -1421,6 +1443,7 @@ namespace OpenRCT2::TrackMetadata
             { PS::right, PS::centre, PS::topRight, PS::bottomRight }, // inverted
             kSegmentsAll,                                             // wide
         } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagUp25ToUp60Seq0.clearance, 0, true),
     };
 
     static constexpr SequenceDescriptor kDiagUp25ToUp60Seq1 = {
@@ -1432,6 +1455,7 @@ namespace OpenRCT2::TrackMetadata
             { PS::top, PS::centre, PS::topLeft, PS::topRight }, // inverted
             kSegmentsAll,                                       // wide
         } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagUp25ToUp60Seq1.clearance, 0, true),
     };
 
     static constexpr SequenceDescriptor kDiagUp25ToUp60Seq2 = {
@@ -1443,15 +1467,18 @@ namespace OpenRCT2::TrackMetadata
             { PS::bottom, PS::centre, PS::bottomLeft, PS::bottomRight }, // inverted
             kSegmentsAll,                                                // wide
         } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagUp25ToUp60Seq2.clearance, 0, true),
     };
 
     static constexpr SequenceDescriptor kDiagUp25ToUp60Seq3 = {
         .clearance = { -32, 32, 0, 32, { 0b0010, 0 }, {} },
+        .metalSupports = { MetalSupportPlace::leftCorner },
         .blockedSegments = { {
             { PS::left, PS::centre, PS::topLeft, PS::bottomLeft }, // narrow
             { PS::left, PS::centre, PS::topLeft, PS::bottomLeft }, // inverted
             kSegmentsAll,                                          // wide
         } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagUp25ToUp60Seq3.clearance, 0, true),
     };
 
     static constexpr SequenceDescriptor kDiagUp60ToUp25Seq0 = {
@@ -1462,6 +1489,7 @@ namespace OpenRCT2::TrackMetadata
             { PS::right, PS::centre, PS::topRight, PS::bottomRight }, // inverted
             kSegmentsAll,                                             // wide
         } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagUp60ToUp25Seq0.clearance, 0, true),
     };
 
     static constexpr SequenceDescriptor kDiagUp60ToUp25Seq1 = {
@@ -1473,6 +1501,7 @@ namespace OpenRCT2::TrackMetadata
             { PS::top, PS::centre, PS::topLeft, PS::topRight }, // inverted
             kSegmentsAll,                                       // wide
         } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagUp60ToUp25Seq1.clearance, 0, true),
     };
 
     static constexpr SequenceDescriptor kDiagUp60ToUp25Seq2 = {
@@ -1484,15 +1513,18 @@ namespace OpenRCT2::TrackMetadata
             { PS::bottom, PS::centre, PS::bottomLeft, PS::bottomRight }, // inverted
             kSegmentsAll,                                                // wide
         } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagUp60ToUp25Seq2.clearance, 0, true),
     };
 
     static constexpr SequenceDescriptor kDiagUp60ToUp25Seq3 = {
         .clearance = { -32, 32, 0, 32, { 0b0010, 0 }, {} },
+        .metalSupports = { MetalSupportPlace::leftCorner },
         .blockedSegments = { {
             { PS::left, PS::centre, PS::topLeft, PS::bottomLeft }, // narrow
             { PS::left, PS::centre, PS::topLeft, PS::bottomLeft }, // inverted
             kSegmentsAll,                                          // wide
         } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagUp60ToUp25Seq3.clearance, 0, true),
     };
 
     static constexpr SequenceDescriptor kDiagUp25ToFlatSeq0 = {
@@ -1614,6 +1646,8 @@ namespace OpenRCT2::TrackMetadata
     static constexpr SequenceDescriptor kDiagDown25ToDown60Seq0 = {
         .clearance = { 0, 0, 0, 32, { 0b1101, 0 }, {} },
         .blockedSegments = blockedSegmentsRotate(kDiagUp60ToUp25Seq3.blockedSegments, 2),
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagDown25ToDown60Seq0.clearance, 0, true),
+        .reversedTrackSequence = 3,
     };
 
     static constexpr SequenceDescriptor kDiagDown25ToDown60Seq1 = {
@@ -1621,6 +1655,8 @@ namespace OpenRCT2::TrackMetadata
         .allowedWallEdges = 0b0110,
         .woodenSupports = { WoodenSupportSubType::corner0 },
         .blockedSegments = blockedSegmentsRotate(kDiagUp60ToUp25Seq2.blockedSegments, 2),
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagDown25ToDown60Seq1.clearance, 0, true),
+        .reversedTrackSequence = 2,
     };
 
     static constexpr SequenceDescriptor kDiagDown25ToDown60Seq2 = {
@@ -1628,17 +1664,23 @@ namespace OpenRCT2::TrackMetadata
         .allowedWallEdges = 0b1001,
         .woodenSupports = { WoodenSupportSubType::corner2 },
         .blockedSegments = blockedSegmentsRotate(kDiagUp60ToUp25Seq1.blockedSegments, 2),
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagDown25ToDown60Seq2.clearance, 0, true),
+        .reversedTrackSequence = 1,
     };
 
     static constexpr SequenceDescriptor kDiagDown25ToDown60Seq3 = {
         .clearance = { -32, 32, 0, 32, { 0b0010, 0 }, {} },
         .flags = { SequenceFlag::hasHeightMarker },
+        .metalSupports = { MetalSupportPlace::leftCorner },
         .blockedSegments = blockedSegmentsRotate(kDiagUp60ToUp25Seq0.blockedSegments, 2),
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagDown25ToDown60Seq3.clearance, 0, true),
     };
 
     static constexpr SequenceDescriptor kDiagDown60ToDown25Seq0 = {
         .clearance = { 0, 0, 0, 32, { 0b1101, 0 }, {} },
         .blockedSegments = blockedSegmentsRotate(kDiagUp25ToUp60Seq3.blockedSegments, 2),
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagDown60ToDown25Seq0.clearance, 0, true),
+        .reversedTrackSequence = 3,
     };
 
     static constexpr SequenceDescriptor kDiagDown60ToDown25Seq1 = {
@@ -1646,6 +1688,8 @@ namespace OpenRCT2::TrackMetadata
         .allowedWallEdges = 0b0110,
         .woodenSupports = { WoodenSupportSubType::corner0 },
         .blockedSegments = blockedSegmentsRotate(kDiagUp25ToUp60Seq2.blockedSegments, 2),
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagDown60ToDown25Seq1.clearance, 0, true),
+        .reversedTrackSequence = 2,
     };
 
     static constexpr SequenceDescriptor kDiagDown60ToDown25Seq2 = {
@@ -1653,12 +1697,16 @@ namespace OpenRCT2::TrackMetadata
         .allowedWallEdges = 0b1001,
         .woodenSupports = { WoodenSupportSubType::corner2 },
         .blockedSegments = blockedSegmentsRotate(kDiagUp25ToUp60Seq1.blockedSegments, 2),
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagDown60ToDown25Seq2.clearance, 0, true),
+        .reversedTrackSequence = 1,
     };
 
     static constexpr SequenceDescriptor kDiagDown60ToDown25Seq3 = {
         .clearance = { -32, 32, 0, 32, { 0b0010, 0 }, {} },
         .flags = { SequenceFlag::hasHeightMarker },
+        .metalSupports = { MetalSupportPlace::leftCorner },
         .blockedSegments = blockedSegmentsRotate(kDiagUp25ToUp60Seq0.blockedSegments, 2),
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagDown60ToDown25Seq3.clearance, 0, true),
     };
 
     static constexpr SequenceDescriptor kDiagDown25ToFlatSeq0 = {
@@ -2129,11 +2177,19 @@ namespace OpenRCT2::TrackMetadata
         .allowedWallEdges = 0b1010,
         .flags = { SequenceFlag::hasHeightMarker },
         .woodenSupports = { WoodenSupportSubType::neSw },
+        .metalSupports = { MetalSupportPlace::rightCorner },
         .blockedSegments = { {
             { PS::right, PS::centre, PS::topRight, PS::bottomLeft, PS::bottomRight }, // narrow
             kSegmentsUnimplemented,                                                   // inverted
             kSegmentsAll,                                                             // wide
         } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kLeftBarrelRollUpToDownSeq0.clearance, 0, false),
+        .tunnels = {
+            SequenceTunnel{
+                .direction = 0,
+                .tunnelInfo = { SequenceTunnelInfo{ 0, TunnelSubType::flat } }, // upright
+            },
+        },
     };
 
     static constexpr SequenceDescriptor kLeftBarrelRollUpToDownSeq1 = {
@@ -2145,6 +2201,7 @@ namespace OpenRCT2::TrackMetadata
             kSegmentsUnimplemented,                                                               // inverted
             kSegmentsAll,                                                                         // wide
         } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kLeftBarrelRollUpToDownSeq1.clearance, 0, false),
     };
 
     static constexpr SequenceDescriptor kLeftBarrelRollUpToDownSeq2 = {
@@ -2158,6 +2215,13 @@ namespace OpenRCT2::TrackMetadata
             kSegmentsUnimplemented,                                                    // inverted
             kSegmentsAll,                                                              // wide
         } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kLeftBarrelRollUpToDownSeq2.clearance, 0, false),
+        .tunnels = {
+            SequenceTunnel{
+                .direction = 2,
+                .tunnelInfo = { SequenceTunnelInfo{ 0, TunnelSubType::tall } }, // upright
+            },
+        },
     };
 
     static constexpr SequenceDescriptor kLeftBankToLeftQuarterTurn3TilesUp25Seq0 = {
@@ -3367,237 +3431,695 @@ namespace OpenRCT2::TrackMetadata
         .clearance = { 0, 0, 0, 64, { 0b0111, 0 }, {} },
         .allowedWallEdges = 0b0000,
         .flags = { SequenceFlag::hasHeightMarker },
+        .metalSupports = { MetalSupportPlace::centre },
+        .blockedSegments = { {
+            { PS::top, PS::topRight, PS::bottomLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                // inverted
+            kSegmentsUnimplemented,                                // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kLeftQuarterTurn3TilesUp60Seq0.clearance, 0, true),
+        .tunnels = {
+            SequenceTunnel{
+                .direction = 0,
+                .tunnelInfo = { SequenceTunnelInfo{ -8, TunnelSubType::slopeStart } }, // upright
+            },
+        },
     };
     static constexpr SequenceDescriptor kLeftQuarterTurn3TilesUp60Seq1 = {
         .clearance = { 0, -32, 48, 48, { 0b1000, 0 }, {} },
         .allowedWallEdges = 0b1100,
+        .generalSupportHeight = calculateGeneralSupportHeight(kLeftQuarterTurn3TilesUp60Seq1.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kLeftQuarterTurn3TilesUp60Seq2 = {
         .clearance = { -32, 0, 48, 48, { 0b0010, 0 }, {} },
         .allowedWallEdges = 0b0011,
+        .blockedSegments = { {
+            { PS::bottomLeft, PS::left, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                // inverted
+            kSegmentsUnimplemented,                                // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kLeftQuarterTurn3TilesUp60Seq2.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kLeftQuarterTurn3TilesUp60Seq3 = {
         .clearance = { -32, -32, 48, 80, { 0b0111, 0 }, {} },
         .allowedWallEdges = 0b0000,
+        .metalSupports = { MetalSupportPlace::centre },
+        .blockedSegments = { {
+            { PS::bottomRight, PS::bottom, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                   // inverted
+            kSegmentsUnimplemented,                                   // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kLeftQuarterTurn3TilesUp60Seq3.clearance, 0, true),
+        .tunnels = {
+            SequenceTunnel{
+                .direction = 3,
+                .tunnelInfo = { SequenceTunnelInfo{ 72, TunnelSubType::slopeEnd } }, // upright
+            },
+        },
     };
     static constexpr SequenceDescriptor kRightQuarterTurn3TilesUp60Seq0 = {
         .clearance = { 0, 0, 0, 64, { 0b1011, 0 }, {} },
         .allowedWallEdges = 0b0000,
         .flags = { SequenceFlag::hasHeightMarker },
+        .metalSupports = { MetalSupportPlace::centre },
+        .blockedSegments = { {
+            { PS::topRight, PS::right, PS::bottomLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                  // inverted
+            kSegmentsUnimplemented,                                  // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kRightQuarterTurn3TilesUp60Seq0.clearance, 0, true),
+        .tunnels = {
+            SequenceTunnel{
+                .direction = 0,
+                .tunnelInfo = { SequenceTunnelInfo{ -8, TunnelSubType::slopeStart } }, // upright
+            },
+        },
     };
     static constexpr SequenceDescriptor kRightQuarterTurn3TilesUp60Seq1 = {
         .clearance = { 0, 32, 48, 48, { 0b0100, 0 }, {} },
         .allowedWallEdges = 0b0110,
+        .generalSupportHeight = calculateGeneralSupportHeight(kRightQuarterTurn3TilesUp60Seq1.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kRightQuarterTurn3TilesUp60Seq2 = {
         .clearance = { -32, 0, 48, 48, { 0b0001, 0 }, {} },
         .allowedWallEdges = 0b1001,
+        .blockedSegments = { {
+            { PS::bottomRight, PS::bottom, PS::bottomLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                      // inverted
+            kSegmentsUnimplemented,                                      // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kRightQuarterTurn3TilesUp60Seq2.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kRightQuarterTurn3TilesUp60Seq3 = {
         .clearance = { -32, 32, 48, 80, { 0b1011, 0 }, {} },
         .allowedWallEdges = 0b0000,
+        .metalSupports = { MetalSupportPlace::centre },
+        .blockedSegments = { {
+            { PS::bottomRight, PS::left, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                 // inverted
+            kSegmentsUnimplemented,                                 // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kRightQuarterTurn3TilesUp60Seq3.clearance, 0, true),
+        .tunnels = {
+            SequenceTunnel{
+                .direction = 1,
+                .tunnelInfo = { SequenceTunnelInfo{ 72, TunnelSubType::slopeEnd } }, // upright
+            },
+        },
     };
     static constexpr SequenceDescriptor kLeftQuarterTurn3TilesDown60Seq0 = {
         .clearance = { 0, 0, 48, 80, { 0b0010, 0 }, {} },
         .allowedWallEdges = 0b0000,
+        .metalSupports = { MetalSupportPlace::centre },
+        .blockedSegments = { {
+            { PS::top, PS::topRight, PS::bottomLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                // inverted
+            kSegmentsUnimplemented,                                // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kLeftQuarterTurn3TilesDown60Seq0.clearance, 0, true),
+        .tunnels = {
+            SequenceTunnel{
+                .direction = 0,
+                .tunnelInfo = { SequenceTunnelInfo{ 72, TunnelSubType::slopeEnd } }, // upright
+            },
+        },
+        .reversedTrackSequence = 3,
     };
     static constexpr SequenceDescriptor kLeftQuarterTurn3TilesDown60Seq1 = {
         .clearance = { 0, -32, 48, 48, { 0b1000, 0 }, {} },
         .allowedWallEdges = 0b1100,
+        .generalSupportHeight = calculateGeneralSupportHeight(kLeftQuarterTurn3TilesDown60Seq1.clearance, 0, true),
+        .reversedTrackSequence = 2,
     };
     static constexpr SequenceDescriptor kLeftQuarterTurn3TilesDown60Seq2 = {
         .clearance = { -32, 0, 48, 48, { 0b0010, 0 }, {} },
         .allowedWallEdges = 0b0011,
+        .blockedSegments = { {
+            { PS::bottomLeft, PS::left, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                // inverted
+            kSegmentsUnimplemented,                                // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kLeftQuarterTurn3TilesDown60Seq2.clearance, 0, true),
+        .reversedTrackSequence = 1,
     };
     static constexpr SequenceDescriptor kLeftQuarterTurn3TilesDown60Seq3 = {
         .clearance = { -32, -32, 0, 64, { 0b0010, 0 }, {} },
         .allowedWallEdges = 0b0000,
         .flags = { SequenceFlag::hasHeightMarker },
+        .metalSupports = { MetalSupportPlace::centre },
+        .blockedSegments = { {
+            { PS::bottomRight, PS::bottom, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                   // inverted
+            kSegmentsUnimplemented,                                   // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kLeftQuarterTurn3TilesDown60Seq3.clearance, 0, true),
+        .tunnels = {
+            SequenceTunnel{
+                .direction = 3,
+                .tunnelInfo = { SequenceTunnelInfo{ -8, TunnelSubType::slopeStart } }, // upright
+            },
+        },
     };
     static constexpr SequenceDescriptor kRightQuarterTurn3TilesDown60Seq0 = {
         .clearance = { 0, 0, 48, 80, { 0b0001, 0 }, {} },
         .allowedWallEdges = 0b0000,
+        .metalSupports = { MetalSupportPlace::centre },
+        .blockedSegments = { {
+            { PS::topRight, PS::right, PS::bottomLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                  // inverted
+            kSegmentsUnimplemented,                                  // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kRightQuarterTurn3TilesDown60Seq0.clearance, 0, true),
+        .tunnels = {
+            SequenceTunnel{
+                .direction = 0,
+                .tunnelInfo = { SequenceTunnelInfo{ 72, TunnelSubType::slopeEnd } }, // upright
+            },
+        },
+        .reversedTrackSequence = 3,
     };
     static constexpr SequenceDescriptor kRightQuarterTurn3TilesDown60Seq1 = {
         .clearance = { 0, 32, 48, 48, { 0b0100, 0 }, {} },
         .allowedWallEdges = 0b0110,
+        .generalSupportHeight = calculateGeneralSupportHeight(kRightQuarterTurn3TilesDown60Seq1.clearance, 0, true),
+        .reversedTrackSequence = 2,
     };
     static constexpr SequenceDescriptor kRightQuarterTurn3TilesDown60Seq2 = {
         .clearance = { -32, 0, 48, 48, { 0b0001, 0 }, {} },
         .allowedWallEdges = 0b1001,
+        .blockedSegments = { {
+            { PS::bottomRight, PS::bottom, PS::bottomLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                      // inverted
+            kSegmentsUnimplemented,                                      // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kRightQuarterTurn3TilesDown60Seq2.clearance, 0, true),
+        .reversedTrackSequence = 1,
     };
     static constexpr SequenceDescriptor kRightQuarterTurn3TilesDown60Seq3 = {
         .clearance = { -32, 32, 0, 64, { 0b0001, 0 }, {} },
         .allowedWallEdges = 0b0000,
         .flags = { SequenceFlag::hasHeightMarker },
+        .metalSupports = { MetalSupportPlace::centre },
+        .blockedSegments = { {
+            { PS::bottomRight, PS::left, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                 // inverted
+            kSegmentsUnimplemented,                                 // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kRightQuarterTurn3TilesDown60Seq3.clearance, 0, true),
+        .tunnels = {
+            SequenceTunnel{
+                .direction = 1,
+                .tunnelInfo = { SequenceTunnelInfo{ -8, TunnelSubType::slopeStart } }, // upright
+            },
+        },
     };
     static constexpr SequenceDescriptor kLeftEighthToDiagUp60Seq0 = {
         .clearance = { 0, 0, 0, 64, { 0b1111, 0 }, {} },
         .allowedWallEdges = 0b0000,
         .flags = { SequenceFlag::hasHeightMarker },
+        .metalSupports = { MetalSupportPlace::centre },
+        .blockedSegments = { {
+            { PS::topRight, PS::bottomLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                       // inverted
+            kSegmentsUnimplemented,                       // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kLeftEighthToDiagUp60Seq0.clearance, 0, true),
+        .tunnels = {
+            SequenceTunnel{
+                .direction = 0,
+                .tunnelInfo = { SequenceTunnelInfo{ -8, TunnelSubType::slopeStart } }, // upright
+            },
+        },
     };
     static constexpr SequenceDescriptor kLeftEighthToDiagUp60Seq1 = {
         .clearance = { -32, 0, 48, 80, { 0b1111, 0 }, {} },
         .allowedWallEdges = 0b0010,
+        .blockedSegments = { {
+            { PS::top, PS::topRight, PS::bottomLeft, PS::left, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                                       // inverted
+            kSegmentsUnimplemented,                                                       // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kLeftEighthToDiagUp60Seq1.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kLeftEighthToDiagUp60Seq2 = {
         .clearance = { -32, -32, 48, 80, { 0b1000, 0 }, {} },
         .allowedWallEdges = 0b1100,
+        .blockedSegments = { {
+            { PS::topRight, PS::right, PS::bottomRight, PS::bottom, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                               // inverted
+            kSegmentsUnimplemented,                                               // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kLeftEighthToDiagUp60Seq2.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kLeftEighthToDiagUp60Seq3 = {
         .clearance = { -64, 0, 96, 64, { 0b0010, 0 }, {} },
         .allowedWallEdges = 0b0011,
+        .blockedSegments = { {
+            { PS::bottomLeft, PS::left, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                // inverted
+            kSegmentsUnimplemented,                                // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kLeftEighthToDiagUp60Seq3.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kLeftEighthToDiagUp60Seq4 = {
         .clearance = { -64, -32, 96, 64, { 0b0001, 0 }, {} },
         .allowedWallEdges = 0b0000,
+        .metalSupports = { MetalSupportPlace::bottomCorner },
+        .blockedSegments = { {
+            { PS::topRight, PS::bottomRight, PS::bottom, PS::bottomLeft, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                                                 // inverted
+            kSegmentsUnimplemented,                                                                 // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kLeftEighthToDiagUp60Seq4.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kRightEighthToDiagUp60Seq0 = {
         .clearance = { 0, 0, 0, 64, { 0b1111, 0 }, {} },
         .allowedWallEdges = 0b0000,
         .flags = { SequenceFlag::hasHeightMarker },
+        .metalSupports = { MetalSupportPlace::centre },
+        .blockedSegments = { {
+            { PS::topRight, PS::bottomLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                       // inverted
+            kSegmentsUnimplemented,                       // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kRightEighthToDiagUp60Seq0.clearance, 0, true),
+        .tunnels = {
+            SequenceTunnel{
+                .direction = 0,
+                .tunnelInfo = { SequenceTunnelInfo{ -8, TunnelSubType::slopeStart } }, // upright
+            },
+        },
     };
     static constexpr SequenceDescriptor kRightEighthToDiagUp60Seq1 = {
         .clearance = { -32, 0, 48, 80, { 0b1111, 0 }, {} },
         .allowedWallEdges = 0b1000,
+        .blockedSegments = { {
+            { PS::topRight, PS::right, PS::bottomRight, PS::bottom, PS::bottomLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                                               // inverted
+            kSegmentsUnimplemented,                                                               // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kRightEighthToDiagUp60Seq1.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kRightEighthToDiagUp60Seq2 = {
         .clearance = { -32, 32, 48, 80, { 0b0100, 0 }, {} },
         .allowedWallEdges = 0b0110,
+        .blockedSegments = { {
+            { PS::top, PS::topRight, PS::left, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                       // inverted
+            kSegmentsUnimplemented,                                       // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kRightEighthToDiagUp60Seq2.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kRightEighthToDiagUp60Seq3 = {
         .clearance = { -64, 0, 96, 64, { 0b0001, 0 }, {} },
         .allowedWallEdges = 0b1001,
+        .blockedSegments = { {
+            { PS::bottomRight, PS::bottom, PS::bottomLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                      // inverted
+            kSegmentsUnimplemented,                                      // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kRightEighthToDiagUp60Seq3.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kRightEighthToDiagUp60Seq4 = {
         .clearance = { -64, 32, 96, 64, { 0b0010, 0 }, {} },
         .allowedWallEdges = 0b0000,
+        .metalSupports = { MetalSupportPlace::leftCorner },
+        .blockedSegments = { {
+            { PS::topRight, PS::bottomRight, PS::bottomLeft, PS::left, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                                               // inverted
+            kSegmentsUnimplemented,                                                               // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kRightEighthToDiagUp60Seq4.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kRightEighthToOrthogonalDown60Seq0 = {
         .clearance = { 0, 0, 96, 64, { 0b1101, 0 }, {} },
         .allowedWallEdges = 0b0000,
+        .metalSupports = { MetalSupportPlace::rightCorner },
+        .blockedSegments = { {
+            { PS::topRight, PS::right, PS::bottomRight, PS::bottomLeft, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                                                // inverted
+            kSegmentsUnimplemented,                                                                // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kRightEighthToOrthogonalDown60Seq0.clearance, 0, true),
+        .reversedTrackSequence = 4,
     };
     static constexpr SequenceDescriptor kRightEighthToOrthogonalDown60Seq1 = {
         .clearance = { 0, 32, 48, 80, { 0b0100, 0 }, {} },
         .allowedWallEdges = 0b0110,
+        .blockedSegments = { {
+            { PS::top, PS::topRight, PS::right, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                        // inverted
+            kSegmentsUnimplemented,                                        // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kRightEighthToOrthogonalDown60Seq1.clearance, 0, true),
+        .reversedTrackSequence = 2,
     };
     static constexpr SequenceDescriptor kRightEighthToOrthogonalDown60Seq2 = {
         .clearance = { -32, 0, 96, 64, { 0b0001, 0 }, {} },
         .allowedWallEdges = 0b1001,
+        .blockedSegments = { {
+            { PS::bottomRight, PS::bottom, PS::bottomLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                      // inverted
+            kSegmentsUnimplemented,                                      // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kRightEighthToOrthogonalDown60Seq2.clearance, 0, true),
+        .reversedTrackSequence = 3,
     };
     static constexpr SequenceDescriptor kRightEighthToOrthogonalDown60Seq3 = {
         .clearance = { -32, 32, 48, 80, { 0b1111, 0 }, {} },
         .allowedWallEdges = 0b0001,
+        .blockedSegments = { {
+            { PS::bottomRight, PS::bottom, PS::bottomLeft, PS::left, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                                             // inverted
+            kSegmentsUnimplemented,                                                             // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kRightEighthToOrthogonalDown60Seq3.clearance, 0, true),
+        .reversedTrackSequence = 1,
     };
     static constexpr SequenceDescriptor kRightEighthToOrthogonalDown60Seq4 = {
         .clearance = { -32, 64, 0, 64, { 0b1111, 0 }, {} },
         .allowedWallEdges = 0b0000,
         .flags = { SequenceFlag::hasHeightMarker },
+        .metalSupports = { MetalSupportPlace::centre },
+        .blockedSegments = { {
+            { PS::bottomRight, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                       // inverted
+            kSegmentsUnimplemented,                       // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kRightEighthToOrthogonalDown60Seq4.clearance, 0, true),
+        .tunnels = {
+            SequenceTunnel{
+                .direction = 1,
+                .tunnelInfo = { SequenceTunnelInfo{ -8, TunnelSubType::slopeStart } }, // upright
+            },
+        },
     };
     static constexpr SequenceDescriptor kLeftEighthToOrthogonalDown60Seq0 = {
         .clearance = { 0, 0, 96, 64, { 0b1101, 0 }, {} },
         .allowedWallEdges = 0b0000,
+        .metalSupports = { MetalSupportPlace::rightCorner },
+        .blockedSegments = { {
+            { PS::topRight, PS::right, PS::bottomRight, PS::bottomLeft, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                                                // inverted
+            kSegmentsUnimplemented,                                                                // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kLeftEighthToOrthogonalDown60Seq0.clearance, 0, true),
+        .reversedTrackSequence = 4,
     };
     static constexpr SequenceDescriptor kLeftEighthToOrthogonalDown60Seq1 = {
         .clearance = { -32, 0, 48, 80, { 0b0001, 0 }, {} },
         .allowedWallEdges = 0b1001,
+        .blockedSegments = { {
+            { PS::right, PS::bottomRight, PS::bottom, PS::bottomLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                                 // inverted
+            kSegmentsUnimplemented,                                                 // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kLeftEighthToOrthogonalDown60Seq1.clearance, 0, true),
+        .reversedTrackSequence = 2,
     };
     static constexpr SequenceDescriptor kLeftEighthToOrthogonalDown60Seq2 = {
         .clearance = { 0, 32, 96, 64, { 0b0100, 0 }, {} },
         .allowedWallEdges = 0b0110,
+        .blockedSegments = { {
+            { PS::top, PS::topRight, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                             // inverted
+            kSegmentsUnimplemented,                             // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kLeftEighthToOrthogonalDown60Seq2.clearance, 0, true),
+        .reversedTrackSequence = 3,
     };
     static constexpr SequenceDescriptor kLeftEighthToOrthogonalDown60Seq3 = {
         .clearance = { -32, 32, 48, 80, { 0b1111, 0 }, {} },
         .allowedWallEdges = 0b0010,
+        .blockedSegments = { {
+            { PS::top, PS::topRight, PS::bottomLeft, PS::left, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                                       // inverted
+            kSegmentsUnimplemented,                                                       // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kLeftEighthToOrthogonalDown60Seq3.clearance, 0, true),
+        .reversedTrackSequence = 1,
     };
     static constexpr SequenceDescriptor kLeftEighthToOrthogonalDown60Seq4 = {
         .clearance = { -64, 32, 0, 64, { 0b1111, 0 }, {} },
         .allowedWallEdges = 0b0000,
         .flags = { SequenceFlag::hasHeightMarker },
+        .metalSupports = { MetalSupportPlace::centre },
+        .blockedSegments = { {
+            { PS::topRight, PS::bottomLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                       // inverted
+            kSegmentsUnimplemented,                       // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kLeftEighthToOrthogonalDown60Seq4.clearance, 0, true),
+        .tunnels = {
+            SequenceTunnel{
+                .direction = 2,
+                .tunnelInfo = { SequenceTunnelInfo{ -8, TunnelSubType::slopeStart } }, // upright
+            },
+        },
     };
     static constexpr SequenceDescriptor kLeftEighthToOrthogonalUp60Seq0 = {
         .clearance = { 0, 0, 0, 32, { 0b1101, 0 }, {} },
         .allowedWallEdges = 0b0000,
         .flags = { SequenceFlag::hasHeightMarker },
+        .metalSupports = { MetalSupportPlace::rightCorner },
+        .blockedSegments = { {
+            { PS::topRight, PS::right, PS::bottomRight, PS::bottomLeft, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                                                // inverted
+            kSegmentsUnimplemented,                                                                // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kLeftEighthToOrthogonalUp60Seq0.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kLeftEighthToOrthogonalUp60Seq1 = {
         .clearance = { -32, 0, 0, 96, { 0b0001, 0 }, {} },
         .allowedWallEdges = 0b1001,
+        .blockedSegments = { {
+            { PS::right, PS::bottomRight, PS::bottom, PS::bottomLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                                 // inverted
+            kSegmentsUnimplemented,                                                 // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kLeftEighthToOrthogonalUp60Seq1.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kLeftEighthToOrthogonalUp60Seq2 = {
         .clearance = { 0, 32, 0, 32, { 0b0100, 0 }, {} },
         .allowedWallEdges = 0b0110,
+        .blockedSegments = { {
+            { PS::top, PS::topRight, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                             // inverted
+            kSegmentsUnimplemented,                             // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kLeftEighthToOrthogonalUp60Seq2.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kLeftEighthToOrthogonalUp60Seq3 = {
         .clearance = { -32, 32, 32, 64, { 0b1111, 0 }, {} },
         .allowedWallEdges = 0b0010,
+        .blockedSegments = { {
+            { PS::top, PS::topRight, PS::bottomLeft, PS::left, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                                       // inverted
+            kSegmentsUnimplemented,                                                       // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kLeftEighthToOrthogonalUp60Seq3.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kLeftEighthToOrthogonalUp60Seq4 = {
         .clearance = { -64, 32, 96, 64, { 0b1111, 0 }, {} },
         .allowedWallEdges = 0b0000,
+        .metalSupports = { MetalSupportPlace::centre },
+        .blockedSegments = { {
+            { PS::topRight, PS::bottomLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                       // inverted
+            kSegmentsUnimplemented,                       // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kLeftEighthToOrthogonalUp60Seq4.clearance, 0, true),
+        .tunnels = {
+            SequenceTunnel{
+                .direction = 2,
+                .tunnelInfo = { SequenceTunnelInfo{ 56, TunnelSubType::slopeEnd } }, // upright
+            },
+        },
     };
     static constexpr SequenceDescriptor kRightEighthToOrthogonalUp60Seq0 = {
         .clearance = { 0, 0, 0, 32, { 0b1101, 0 }, {} },
         .allowedWallEdges = 0b0000,
         .flags = { SequenceFlag::hasHeightMarker },
+        .metalSupports = { MetalSupportPlace::rightCorner },
+        .blockedSegments = { {
+            { PS::topRight, PS::right, PS::bottomRight, PS::bottomLeft, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                                                // inverted
+            kSegmentsUnimplemented,                                                                // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kRightEighthToOrthogonalUp60Seq0.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kRightEighthToOrthogonalUp60Seq1 = {
         .clearance = { 0, 32, 0, 96, { 0b0100, 0 }, {} },
         .allowedWallEdges = 0b0110,
+        .blockedSegments = { {
+            { PS::top, PS::topRight, PS::right, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                        // inverted
+            kSegmentsUnimplemented,                                        // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kRightEighthToOrthogonalUp60Seq1.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kRightEighthToOrthogonalUp60Seq2 = {
         .clearance = { -32, 0, 0, 32, { 0b0001, 0 }, {} },
         .allowedWallEdges = 0b1001,
+        .blockedSegments = { {
+            { PS::bottomRight, PS::bottom, PS::bottomLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                      // inverted
+            kSegmentsUnimplemented,                                      // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kRightEighthToOrthogonalUp60Seq2.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kRightEighthToOrthogonalUp60Seq3 = {
         .clearance = { -32, 32, 32, 64, { 0b1111, 0 }, {} },
         .allowedWallEdges = 0b0001,
+        .blockedSegments = { {
+            { PS::bottomRight, PS::bottom, PS::bottomLeft, PS::left, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                                             // inverted
+            kSegmentsUnimplemented,                                                             // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kRightEighthToOrthogonalUp60Seq3.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kRightEighthToOrthogonalUp60Seq4 = {
         .clearance = { -32, 64, 96, 64, { 0b1111, 0 }, {} },
         .allowedWallEdges = 0b0000,
+        .metalSupports = { MetalSupportPlace::centre },
+        .blockedSegments = { {
+            { PS::bottomRight, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                       // inverted
+            kSegmentsUnimplemented,                       // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kRightEighthToOrthogonalUp60Seq4.clearance, 0, true),
+        .tunnels = {
+            SequenceTunnel{
+                .direction = 1,
+                .tunnelInfo = { SequenceTunnelInfo{ 56, TunnelSubType::slopeEnd } }, // upright
+            },
+        },
     };
     static constexpr SequenceDescriptor kRightEighthToDiagDown60Seq0 = {
         .clearance = { 0, 0, 96, 64, { 0b1111, 0 }, {} },
         .allowedWallEdges = 0b0000,
+        .metalSupports = { MetalSupportPlace::centre },
+        .blockedSegments = { {
+            { PS::topRight, PS::bottomLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                       // inverted
+            kSegmentsUnimplemented,                       // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kRightEighthToDiagDown60Seq0.clearance, 0, true),
+        .tunnels = {
+            SequenceTunnel{
+                .direction = 0,
+                .tunnelInfo = { SequenceTunnelInfo{ 56, TunnelSubType::slopeEnd } }, // upright
+            },
+        },
+        .reversedTrackSequence = 4,
     };
     static constexpr SequenceDescriptor kRightEighthToDiagDown60Seq1 = {
         .clearance = { -32, 0, 32, 64, { 0b1111, 0 }, {} },
         .allowedWallEdges = 0b1000,
+        .blockedSegments = { {
+            { PS::topRight, PS::right, PS::bottomRight, PS::bottom, PS::bottomLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                                               // inverted
+            kSegmentsUnimplemented,                                                               // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kRightEighthToDiagDown60Seq1.clearance, 0, true),
+        .reversedTrackSequence = 3,
     };
     static constexpr SequenceDescriptor kRightEighthToDiagDown60Seq2 = {
         .clearance = { -32, 32, 0, 96, { 0b0100, 0 }, {} },
         .allowedWallEdges = 0b0110,
+        .blockedSegments = { {
+            { PS::top, PS::topRight, PS::left, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                       // inverted
+            kSegmentsUnimplemented,                                       // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kRightEighthToDiagDown60Seq2.clearance, 0, true),
+        .reversedTrackSequence = 1,
     };
     static constexpr SequenceDescriptor kRightEighthToDiagDown60Seq3 = {
         .clearance = { -64, 0, 0, 32, { 0b0001, 0 }, {} },
         .allowedWallEdges = 0b1001,
+        .blockedSegments = { {
+            { PS::bottomRight, PS::bottom, PS::bottomLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                      // inverted
+            kSegmentsUnimplemented,                                      // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kRightEighthToDiagDown60Seq3.clearance, 0, true),
+        .reversedTrackSequence = 2,
     };
     static constexpr SequenceDescriptor kRightEighthToDiagDown60Seq4 = {
         .clearance = { -64, 32, 0, 32, { 0b0010, 0 }, {} },
         .allowedWallEdges = 0b0000,
         .flags = { SequenceFlag::hasHeightMarker },
+        .metalSupports = { MetalSupportPlace::leftCorner },
+        .blockedSegments = { {
+            { PS::topRight, PS::bottomRight, PS::bottomLeft, PS::left, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                                               // inverted
+            kSegmentsUnimplemented,                                                               // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kRightEighthToDiagDown60Seq4.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kLeftEighthToDiagDown60Seq0 = {
         .clearance = { 0, 0, 96, 64, { 0b1111, 0 }, {} },
         .allowedWallEdges = 0b0000,
+        .metalSupports = { MetalSupportPlace::centre },
+        .blockedSegments = { {
+            { PS::topRight, PS::bottomLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                       // inverted
+            kSegmentsUnimplemented,                       // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kLeftEighthToDiagDown60Seq0.clearance, 0, true),
+        .tunnels = {
+            SequenceTunnel{
+                .direction = 0,
+                .tunnelInfo = { SequenceTunnelInfo{ 56, TunnelSubType::slopeEnd } }, // upright
+            },
+        },
+        .reversedTrackSequence = 4,
     };
     static constexpr SequenceDescriptor kLeftEighthToDiagDown60Seq1 = {
         .clearance = { -32, 0, 32, 64, { 0b1111, 0 }, {} },
         .allowedWallEdges = 0b0010,
+        .blockedSegments = { {
+            { PS::top, PS::topRight, PS::bottomLeft, PS::left, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                                       // inverted
+            kSegmentsUnimplemented,                                                       // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kLeftEighthToDiagDown60Seq1.clearance, 0, true),
+        .reversedTrackSequence = 3,
     };
     static constexpr SequenceDescriptor kLeftEighthToDiagDown60Seq2 = {
         .clearance = { -32, -32, 0, 96, { 0b1000, 0 }, {} },
         .allowedWallEdges = 0b1100,
+        .blockedSegments = { {
+            { PS::topRight, PS::right, PS::bottomRight, PS::bottom, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                               // inverted
+            kSegmentsUnimplemented,                                               // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kLeftEighthToDiagDown60Seq2.clearance, 0, true),
+        .reversedTrackSequence = 1,
     };
     static constexpr SequenceDescriptor kLeftEighthToDiagDown60Seq3 = {
         .clearance = { -64, 0, 0, 32, { 0b0010, 0 }, {} },
         .allowedWallEdges = 0b0011,
+        .blockedSegments = { {
+            { PS::bottomLeft, PS::left, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                // inverted
+            kSegmentsUnimplemented,                                // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kLeftEighthToDiagDown60Seq3.clearance, 0, true),
+        .reversedTrackSequence = 2,
     };
     static constexpr SequenceDescriptor kLeftEighthToDiagDown60Seq4 = {
         .clearance = { -64, -32, 0, 32, { 0b0001, 0 }, {} },
         .allowedWallEdges = 0b0000,
         .flags = { SequenceFlag::hasHeightMarker },
+        .metalSupports = { MetalSupportPlace::bottomCorner },
+        .blockedSegments = { {
+            { PS::topRight, PS::bottomRight, PS::bottom, PS::bottomLeft, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                                                 // inverted
+            kSegmentsUnimplemented,                                                                 // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kLeftEighthToDiagDown60Seq4.clearance, 0, true),
     };
 
     constexpr auto kTEDFlat = TrackElementDescriptor{
@@ -7222,6 +7744,7 @@ namespace OpenRCT2::TrackMetadata
         .flags = { TrackElementFlag::down, TrackElementFlag::startsAtHalfHeight },
         .definition = { TrackGroup::steepToBank, TrackPitch::down60, TrackPitch::down25, TrackRoll::none, TrackRoll::left, 0 },
         .verticalFactor = EvaluatorConst<-82>,
+        .reversedRotationOffset = 2,
         .sequenceData = kTEDDown25ToDown60.sequenceData,
     };
 
@@ -7234,6 +7757,7 @@ namespace OpenRCT2::TrackMetadata
         .flags = { TrackElementFlag::down, TrackElementFlag::startsAtHalfHeight },
         .definition = { TrackGroup::steepToBank, TrackPitch::down60, TrackPitch::down25, TrackRoll::none, TrackRoll::right, 0 },
         .verticalFactor = EvaluatorConst<-82>,
+        .reversedRotationOffset = 2,
         .sequenceData = kTEDDown25ToDown60.sequenceData,
     };
 
@@ -7246,6 +7770,7 @@ namespace OpenRCT2::TrackMetadata
         .flags = { TrackElementFlag::down, TrackElementFlag::startsAtHalfHeight },
         .definition = { TrackGroup::steepToBank, TrackPitch::down25, TrackPitch::down60, TrackRoll::left, TrackRoll::none, 0 },
         .verticalFactor = EvaluatorConst<82>,
+        .reversedRotationOffset = 2,
         .sequenceData = kTEDDown60ToDown25.sequenceData,
     };
 
@@ -7258,6 +7783,7 @@ namespace OpenRCT2::TrackMetadata
         .flags = { TrackElementFlag::down, TrackElementFlag::startsAtHalfHeight },
         .definition = { TrackGroup::steepToBank, TrackPitch::down25, TrackPitch::down60, TrackRoll::right, TrackRoll::none, 0 },
         .verticalFactor = EvaluatorConst<82>,
+        .reversedRotationOffset = 2,
         .sequenceData = kTEDDown60ToDown25.sequenceData,
     };
 
@@ -7318,6 +7844,7 @@ namespace OpenRCT2::TrackMetadata
         .flags = { TrackElementFlag::down, TrackElementFlag::startsAtHalfHeight },
         .definition = { TrackGroup::steepToBank, TrackPitch::down60, TrackPitch::down25, TrackRoll::none, TrackRoll::left, 0 },
         .verticalFactor = EvaluatorConst<-95>,
+        .reversedRotationOffset = 2,
         .sequenceData = { 4,
                           { kDiagDown25ToDown60Seq0, kDiagDown25ToDown60Seq1, kDiagDown25ToDown60Seq2,
                             kDiagDown25ToDown60Seq3 } },
@@ -7332,6 +7859,7 @@ namespace OpenRCT2::TrackMetadata
         .flags = { TrackElementFlag::down, TrackElementFlag::startsAtHalfHeight },
         .definition = { TrackGroup::steepToBank, TrackPitch::down60, TrackPitch::down25, TrackRoll::none, TrackRoll::right, 0 },
         .verticalFactor = EvaluatorConst<-95>,
+        .reversedRotationOffset = 2,
         .sequenceData = { 4,
                           { kDiagDown25ToDown60Seq0, kDiagDown25ToDown60Seq1, kDiagDown25ToDown60Seq2,
                             kDiagDown25ToDown60Seq3 } },
@@ -7346,6 +7874,7 @@ namespace OpenRCT2::TrackMetadata
         .flags = { TrackElementFlag::down, TrackElementFlag::startsAtHalfHeight },
         .definition = { TrackGroup::steepToBank, TrackPitch::down25, TrackPitch::down60, TrackRoll::left, TrackRoll::none, 0 },
         .verticalFactor = EvaluatorConst<95>,
+        .reversedRotationOffset = 2,
         .sequenceData = { 4,
                           { kDiagDown60ToDown25Seq0, kDiagDown60ToDown25Seq1, kDiagDown60ToDown25Seq2,
                             kDiagDown60ToDown25Seq3 } },
@@ -7360,6 +7889,7 @@ namespace OpenRCT2::TrackMetadata
         .flags = { TrackElementFlag::down, TrackElementFlag::startsAtHalfHeight },
         .definition = { TrackGroup::steepToBank, TrackPitch::down25, TrackPitch::down60, TrackRoll::right, TrackRoll::none, 0 },
         .verticalFactor = EvaluatorConst<95>,
+        .reversedRotationOffset = 2,
         .sequenceData = { 4,
                           { kDiagDown60ToDown25Seq0, kDiagDown60ToDown25Seq1, kDiagDown60ToDown25Seq2,
                             kDiagDown60ToDown25Seq3 } },
@@ -7408,6 +7938,7 @@ namespace OpenRCT2::TrackMetadata
         .definition = { TrackGroup::slopeCurve, TrackPitch::down60, TrackPitch::down60, TrackRoll::none, TrackRoll::none, 0 },
         .spinFunction = SpinFunction::l7,
         .lateralFactor = EvaluatorConst<173>,
+        .reversedRotationOffset = 1,
         .sequenceData = { 4,
                           { kLeftQuarterTurn3TilesDown60Seq0, kLeftQuarterTurn3TilesDown60Seq1,
                             kLeftQuarterTurn3TilesDown60Seq2, kLeftQuarterTurn3TilesDown60Seq3 } },
@@ -7424,6 +7955,7 @@ namespace OpenRCT2::TrackMetadata
         .definition = { TrackGroup::slopeCurve, TrackPitch::down60, TrackPitch::down60, TrackRoll::none, TrackRoll::none, 0 },
         .spinFunction = SpinFunction::r7,
         .lateralFactor = EvaluatorConst<-173>,
+        .reversedRotationOffset = 3,
         .sequenceData = { 4,
                           { kRightQuarterTurn3TilesDown60Seq0, kRightQuarterTurn3TilesDown60Seq1,
                             kRightQuarterTurn3TilesDown60Seq2, kRightQuarterTurn3TilesDown60Seq3 } },
@@ -7473,6 +8005,7 @@ namespace OpenRCT2::TrackMetadata
                         -16 },
         .spinFunction = SpinFunction::l9,
         .lateralFactor = EvaluatorConst<429>,
+        .reversedRotationOffset = 1,
         .sequenceData = { 5,
                           { kLeftEighthToDiagDown60Seq0, kLeftEighthToDiagDown60Seq1, kLeftEighthToDiagDown60Seq2,
                             kLeftEighthToDiagDown60Seq3, kLeftEighthToDiagDown60Seq4 } },
@@ -7490,6 +8023,7 @@ namespace OpenRCT2::TrackMetadata
                         -16 },
         .spinFunction = SpinFunction::r9,
         .lateralFactor = EvaluatorConst<-429>,
+        .reversedRotationOffset = 2,
         .sequenceData = { 5,
                           { kRightEighthToDiagDown60Seq0, kRightEighthToDiagDown60Seq1, kRightEighthToDiagDown60Seq2,
                             kRightEighthToDiagDown60Seq3, kRightEighthToDiagDown60Seq4 } },
@@ -7540,6 +8074,7 @@ namespace OpenRCT2::TrackMetadata
                         -16 },
         .spinFunction = SpinFunction::l9,
         .lateralFactor = EvaluatorConst<429>,
+        .reversedRotationOffset = 2,
         .sequenceData = { 5,
                           { kLeftEighthToOrthogonalDown60Seq0, kLeftEighthToOrthogonalDown60Seq1,
                             kLeftEighthToOrthogonalDown60Seq2, kLeftEighthToOrthogonalDown60Seq3,
@@ -7558,6 +8093,7 @@ namespace OpenRCT2::TrackMetadata
                         -16 },
         .spinFunction = SpinFunction::r9,
         .lateralFactor = EvaluatorConst<-429>,
+        .reversedRotationOffset = 3,
         .sequenceData = { 5,
                           { kRightEighthToOrthogonalDown60Seq0, kRightEighthToOrthogonalDown60Seq1,
                             kRightEighthToOrthogonalDown60Seq2, kRightEighthToOrthogonalDown60Seq3,
@@ -7662,6 +8198,7 @@ namespace OpenRCT2::TrackMetadata
                         TrackRoll::upsideDown, 0 },
         .verticalFactor = EvaluatorConst<170>,
         .lateralFactor = EvaluatorConst<115>,
+        .reversedRotationOffset = 2,
         .sequenceData = kTEDLeftBarrelRollDownToUp.sequenceData,
     };
 
@@ -7677,6 +8214,7 @@ namespace OpenRCT2::TrackMetadata
                         TrackRoll::upsideDown, 0 },
         .verticalFactor = EvaluatorConst<170>,
         .lateralFactor = EvaluatorConst<-115>,
+        .reversedRotationOffset = 2,
         .sequenceData = kTEDRightBarrelRollDownToUp.sequenceData,
     };
 

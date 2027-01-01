@@ -792,217 +792,554 @@ namespace OpenRCT2::TrackMetadata
         .clearance = { 0, 0, 0, 8, { 0b1101, 0 }, {} },
         .allowedWallEdges = 0b0000,
         .flags = { SequenceFlag::hasHeightMarker },
+        .blockedSegments = { {
+            { PS::topRight, PS::right, PS::bottomRight, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                   // inverted
+            kSegmentsUnimplemented,                                   // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagHalfLoopUpSeq0.clearance, 0, false),
     };
     static constexpr SequenceDescriptor kDiagHalfLoopUpSeq1 = {
         .clearance = { 0, 32, 8, 16, { 0b0100, 0 }, {} },
         .allowedWallEdges = 0b0110,
+        .blockedSegments = { {
+            { PS::top, PS::topRight, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                             // inverted
+            kSegmentsUnimplemented,                             // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagHalfLoopUpSeq1.clearance, 0, false),
     };
     static constexpr SequenceDescriptor kDiagHalfLoopUpSeq2 = {
         .clearance = { -32, 0, 8, 16, { 0b0001, 0 }, {} },
         .allowedWallEdges = 0b1001,
+        .blockedSegments = { {
+            { PS::bottomRight, PS::bottom, PS::bottomLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                      // inverted
+            kSegmentsUnimplemented,                                      // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagHalfLoopUpSeq2.clearance, 0, false),
     };
     static constexpr SequenceDescriptor kDiagHalfLoopUpSeq3 = {
         .clearance = { -32, 32, 8, 40, { 0b1111, 0 }, {} },
         .allowedWallEdges = 0b0000,
+        .metalSupports = { MetalSupportPlace::leftCorner },
+        .blockedSegments = { {
+            { PS::topRight, PS::right, PS::bottomRight, PS::bottomLeft, PS::left, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                                                          // inverted
+            kSegmentsUnimplemented,                                                                          // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagHalfLoopUpSeq3.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kDiagHalfLoopUpSeq4 = {
         .clearance = { -32, 64, 48, 16, { 0b0100, 0 }, {} },
         .allowedWallEdges = 0b0110,
+        .blockedSegments = { {
+            { PS::top, PS::topRight, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                             // inverted
+            kSegmentsUnimplemented,                             // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagHalfLoopUpSeq4.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kDiagHalfLoopUpSeq5 = {
         .clearance = { -64, 32, 48, 16, { 0b0001, 0 }, {} },
         .allowedWallEdges = 0b1001,
+        .blockedSegments = { {
+            { PS::bottomRight, PS::bottom, PS::bottomLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                      // inverted
+            kSegmentsUnimplemented,                                      // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagHalfLoopUpSeq5.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kDiagHalfLoopUpSeq6 = {
         .clearance = { -64, 64, 48, 80, { 0b0010, 0 }, {} },
         .allowedWallEdges = 0b0011,
+        .metalSupports = { MetalSupportPlace::leftCorner },
+        .blockedSegments = { {
+            { PS::topRight, PS::right, PS::bottomRight, PS::bottomLeft, PS::left, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                                                          // inverted
+            kSegmentsUnimplemented,                                                                          // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagHalfLoopUpSeq6.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kDiagHalfLoopUpSeq7 = {
         .clearance = { -32, 64, 120, 24, { 0b0100, 0 }, {} },
         .allowedWallEdges = 0b0110,
+        .blockedSegments = { {
+            { PS::top, PS::topRight, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                             // inverted
+            kSegmentsUnimplemented,                             // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagHalfLoopUpSeq7.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kDiagHalfLoopUpSeq8 = {
         .clearance = { -64, 32, 120, 24, { 0b0001, 0 }, {} },
         .allowedWallEdges = 0b1001,
+        .blockedSegments = { {
+            { PS::bottomRight, PS::bottom, PS::bottomLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                      // inverted
+            kSegmentsUnimplemented,                                      // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagHalfLoopUpSeq8.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kDiagHalfLoopUpSeq9 = {
         .clearance = { -32, 32, 136, 8, { 0b1101, 0 }, {} },
         .allowedWallEdges = 0b0000,
         .flags = { SequenceFlag::hasHeightMarker },
+        .blockedSegments = { {
+            { PS::topRight, PS::right, PS::bottomRight, PS::bottomLeft, PS::left, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                                                          // inverted
+            kSegmentsUnimplemented,                                                                          // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagHalfLoopUpSeq9.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kDiagHalfLoopDownSeq0 = {
         .clearance = { 0, 0, 136, 8, { 0b1000, 0 }, {} },
         .allowedWallEdges = 0b0000,
+        .blockedSegments = { {
+            { PS::topRight, PS::right, PS::bottomRight, PS::bottomLeft, PS::left, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                                                          // inverted
+            kSegmentsUnimplemented,                                                                          // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagHalfLoopDownSeq0.clearance, 0, true),
+        .reversedTrackSequence = 9,
     };
     static constexpr SequenceDescriptor kDiagHalfLoopDownSeq1 = {
         .clearance = { -32, 0, 120, 24, { 0b0001, 0 }, {} },
         .allowedWallEdges = 0b1001,
+        .blockedSegments = { {
+            { PS::bottomRight, PS::bottom, PS::bottomLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                      // inverted
+            kSegmentsUnimplemented,                                      // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagHalfLoopDownSeq1.clearance, 0, true),
+        .reversedTrackSequence = 8,
     };
     static constexpr SequenceDescriptor kDiagHalfLoopDownSeq2 = {
         .clearance = { 0, 32, 120, 24, { 0b0100, 0 }, {} },
         .allowedWallEdges = 0b0110,
+        .blockedSegments = { {
+            { PS::top, PS::topRight, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                             // inverted
+            kSegmentsUnimplemented,                             // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagHalfLoopDownSeq2.clearance, 0, true),
+        .reversedTrackSequence = 7,
     };
     static constexpr SequenceDescriptor kDiagHalfLoopDownSeq3 = {
         .clearance = { -32, 32, 48, 80, { 0b0010, 0 }, {} },
         .allowedWallEdges = 0b0011,
+        .metalSupports = { MetalSupportPlace::leftCorner },
+        .blockedSegments = { {
+            { PS::topRight, PS::right, PS::bottomRight, PS::bottomLeft, PS::left, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                                                          // inverted
+            kSegmentsUnimplemented,                                                                          // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagHalfLoopDownSeq3.clearance, 0, true),
+        .reversedTrackSequence = 6,
     };
     static constexpr SequenceDescriptor kDiagHalfLoopDownSeq4 = {
         .clearance = { -32, 0, 48, 16, { 0b0001, 0 }, {} },
         .allowedWallEdges = 0b1001,
+        .blockedSegments = { {
+            { PS::bottomRight, PS::bottom, PS::bottomLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                      // inverted
+            kSegmentsUnimplemented,                                      // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagHalfLoopDownSeq4.clearance, 0, true),
+        .reversedTrackSequence = 5,
     };
     static constexpr SequenceDescriptor kDiagHalfLoopDownSeq5 = {
         .clearance = { 0, 32, 48, 16, { 0b0100, 0 }, {} },
         .allowedWallEdges = 0b0110,
+        .blockedSegments = { {
+            { PS::top, PS::topRight, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                             // inverted
+            kSegmentsUnimplemented,                             // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagHalfLoopDownSeq5.clearance, 0, true),
+        .reversedTrackSequence = 4,
     };
     static constexpr SequenceDescriptor kDiagHalfLoopDownSeq6 = {
         .clearance = { 0, 0, 8, 40, { 0b1111, 0 }, {} },
         .allowedWallEdges = 0b0000,
+        .metalSupports = { MetalSupportPlace::leftCorner },
+        .blockedSegments = { {
+            { PS::topRight, PS::right, PS::bottomRight, PS::bottomLeft, PS::left, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                                                          // inverted
+            kSegmentsUnimplemented,                                                                          // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagHalfLoopDownSeq6.clearance, 0, true),
+        .reversedTrackSequence = 3,
     };
     static constexpr SequenceDescriptor kDiagHalfLoopDownSeq7 = {
         .clearance = { 0, -32, 8, 16, { 0b0001, 0 }, {} },
         .allowedWallEdges = 0b1001,
+        .blockedSegments = { {
+            { PS::bottomRight, PS::bottom, PS::bottomLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                      // inverted
+            kSegmentsUnimplemented,                                      // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagHalfLoopDownSeq7.clearance, 0, false),
+        .reversedTrackSequence = 2,
     };
     static constexpr SequenceDescriptor kDiagHalfLoopDownSeq8 = {
         .clearance = { 32, 0, 8, 16, { 0b0100, 0 }, {} },
         .allowedWallEdges = 0b0110,
+        .blockedSegments = { {
+            { PS::top, PS::topRight, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                             // inverted
+            kSegmentsUnimplemented,                             // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagHalfLoopDownSeq8.clearance, 0, false),
+        .reversedTrackSequence = 1,
     };
     static constexpr SequenceDescriptor kDiagHalfLoopDownSeq9 = {
         .clearance = { 32, -32, 0, 8, { 0b1000, 0 }, {} },
         .allowedWallEdges = 0b0000,
         .flags = { SequenceFlag::hasHeightMarker },
+        .blockedSegments = { {
+            { PS::topRight, PS::right, PS::bottomRight, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                   // inverted
+            kSegmentsUnimplemented,                                   // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagHalfLoopDownSeq9.clearance, 0, false),
     };
 
     static constexpr SequenceDescriptor kDiagLeftVerticalLoopSeq0 = {
         .clearance = { 0, 0, 0, 8, { 0b1101, 0 }, {} },
         .allowedWallEdges = 0b0000,
         .flags = { SequenceFlag::hasHeightMarker },
+        .blockedSegments = { {
+            { PS::topRight, PS::right, PS::bottomRight, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                   // inverted
+            kSegmentsUnimplemented,                                   // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagLeftVerticalLoopSeq0.clearance, 0, false),
     };
     static constexpr SequenceDescriptor kDiagLeftVerticalLoopSeq1 = {
         .clearance = { 0, 32, 8, 16, { 0b0100, 0 }, {} },
         .allowedWallEdges = 0b0110,
+        .blockedSegments = { {
+            { PS::top, PS::topRight, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                             // inverted
+            kSegmentsUnimplemented,                             // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagLeftVerticalLoopSeq1.clearance, 0, false),
     };
     static constexpr SequenceDescriptor kDiagLeftVerticalLoopSeq2 = {
         .clearance = { -32, 32, 8, 40, { 0b1111, 0 }, {} },
         .allowedWallEdges = 0b0000,
+        .metalSupports = { MetalSupportPlace::leftCorner, false, -4 },
+        .blockedSegments = { {
+            { PS::top, PS::topRight, PS::right, PS::bottomRight, PS::bottom, PS::bottomLeft, PS::left, PS::topLeft,
+              PS::centre },         // narrow
+            kSegmentsUnimplemented, // inverted
+            kSegmentsUnimplemented, // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagLeftVerticalLoopSeq2.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kDiagLeftVerticalLoopSeq3 = {
         .clearance = { -32, 64, 48, 16, { 0b0100, 0 }, {} },
         .allowedWallEdges = 0b0110,
+        .blockedSegments = { {
+            { PS::top, PS::topRight, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                             // inverted
+            kSegmentsUnimplemented,                             // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagLeftVerticalLoopSeq3.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kDiagLeftVerticalLoopSeq4 = {
         .clearance = { -64, 32, 48, 64, { 0b0001, 0 }, {} },
         .allowedWallEdges = 0b0001,
+        .blockedSegments = { {
+            { PS::bottomRight, PS::bottom, PS::bottomLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                      // inverted
+            kSegmentsUnimplemented,                                      // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagLeftVerticalLoopSeq4.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kDiagLeftVerticalLoopSeq5 = {
         .clearance = { -64, 64, 48, 80, { 0b0010, 0 }, {} },
         .allowedWallEdges = 0b0011,
+        .metalSupports = { MetalSupportPlace::leftCorner, false, -16 },
+        .blockedSegments = { {
+            { PS::topRight, PS::right, PS::bottomRight, PS::bottomLeft, PS::left, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                                                          // inverted
+            kSegmentsUnimplemented,                                                                          // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagLeftVerticalLoopSeq5.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kDiagLeftVerticalLoopSeq6 = {
         .clearance = { -64, 32, 136, 8, { 0b0011, 0 }, {} },
         .allowedWallEdges = 0b0001,
+        .blockedSegments = { {
+            { PS::bottomRight, PS::bottom, PS::bottomLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                      // inverted
+            kSegmentsUnimplemented,                                      // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagLeftVerticalLoopSeq6.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kDiagLeftVerticalLoopSeq7 = {
         .clearance = { -32, 32, 136, 8, { 0b1111, 0 }, {} },
         .allowedWallEdges = 0b0000,
+        .blockedSegments = { {
+            { PS::topRight, PS::right, PS::bottomRight, PS::bottomLeft, PS::left, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                                                          // inverted
+            kSegmentsUnimplemented,                                                                          // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagLeftVerticalLoopSeq7.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kDiagLeftVerticalLoopSeq8 = {
         .clearance = { -32, 0, 136, 8, { 0b1111, 0 }, {} },
         .allowedWallEdges = 0b0000,
+        .blockedSegments = { {
+            { PS::topRight, PS::right, PS::bottomRight, PS::bottomLeft, PS::left, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                                                          // inverted
+            kSegmentsUnimplemented,                                                                          // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagLeftVerticalLoopSeq8.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kDiagLeftVerticalLoopSeq9 = {
         .clearance = { 0, 0, 136, 8, { 0b1100, 0 }, {} },
         .allowedWallEdges = 0b0100,
+        .blockedSegments = { {
+            { PS::top, PS::topRight, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                             // inverted
+            kSegmentsUnimplemented,                             // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagLeftVerticalLoopSeq9.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kDiagLeftVerticalLoopSeq10 = {
         .clearance = { 0, -32, 48, 80, { 0b1000, 0 }, {} },
         .allowedWallEdges = 0b1100,
+        .metalSupports = { MetalSupportPlace::rightCorner, false, -16 },
+        .blockedSegments = { {
+            { PS::topRight, PS::right, PS::bottomRight, PS::bottomLeft, PS::left, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                                                          // inverted
+            kSegmentsUnimplemented,                                                                          // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagLeftVerticalLoopSeq10.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kDiagLeftVerticalLoopSeq11 = {
         .clearance = { 0, 0, 48, 64, { 0b0100, 0 }, {} },
         .allowedWallEdges = 0b0100,
+        .blockedSegments = { {
+            { PS::top, PS::topRight, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                             // inverted
+            kSegmentsUnimplemented,                             // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagLeftVerticalLoopSeq11.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kDiagLeftVerticalLoopSeq12 = {
         .clearance = { -32, -32, 48, 16, { 0b0001, 0 }, {} },
         .allowedWallEdges = 0b1001,
+        .blockedSegments = { {
+            { PS::bottomRight, PS::bottom, PS::bottomLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                      // inverted
+            kSegmentsUnimplemented,                                      // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagLeftVerticalLoopSeq12.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kDiagLeftVerticalLoopSeq13 = {
         .clearance = { -32, 0, 8, 40, { 0b1111, 0 }, {} },
         .allowedWallEdges = 0b0000,
+        .metalSupports = { MetalSupportPlace::rightCorner, false, -4 },
+        .blockedSegments = { {
+            { PS::top, PS::topRight, PS::right, PS::bottomRight, PS::bottom, PS::bottomLeft, PS::left, PS::topLeft,
+              PS::centre },         // narrow
+            kSegmentsUnimplemented, // inverted
+            kSegmentsUnimplemented, // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagLeftVerticalLoopSeq13.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kDiagLeftVerticalLoopSeq14 = {
         .clearance = { -64, 0, 8, 16, { 0b0001, 0 }, {} },
         .allowedWallEdges = 0b1001,
+        .blockedSegments = { {
+            { PS::bottomRight, PS::bottom, PS::bottomLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                      // inverted
+            kSegmentsUnimplemented,                                      // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagLeftVerticalLoopSeq14.clearance, 0, false),
     };
     static constexpr SequenceDescriptor kDiagLeftVerticalLoopSeq15 = {
         .clearance = { -64, 32, 0, 8, { 0b0010, 0 }, {} },
         .allowedWallEdges = 0b0000,
         .flags = { SequenceFlag::hasHeightMarker },
+        .blockedSegments = { {
+            { PS::bottomLeft, PS::left, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                // inverted
+            kSegmentsUnimplemented,                                // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagLeftVerticalLoopSeq15.clearance, 0, false),
     };
     static constexpr SequenceDescriptor kDiagRightVerticalLoopSeq0 = {
         .clearance = { 0, 0, 0, 8, { 0b1101, 0 }, {} },
         .allowedWallEdges = 0b0000,
         .flags = { SequenceFlag::hasHeightMarker },
+        .blockedSegments = { {
+            { PS::topRight, PS::right, PS::bottomRight, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                   // inverted
+            kSegmentsUnimplemented,                                   // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagRightVerticalLoopSeq0.clearance, 0, false),
     };
     static constexpr SequenceDescriptor kDiagRightVerticalLoopSeq1 = {
         .clearance = { -32, 0, 8, 16, { 0b0001, 0 }, {} },
         .allowedWallEdges = 0b1001,
+        .blockedSegments = { {
+            { PS::bottomRight, PS::bottom, PS::bottomLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                      // inverted
+            kSegmentsUnimplemented,                                      // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagRightVerticalLoopSeq1.clearance, 0, false),
     };
     static constexpr SequenceDescriptor kDiagRightVerticalLoopSeq2 = {
         .clearance = { -32, 32, 8, 40, { 0b1111, 0 }, {} },
         .allowedWallEdges = 0b0000,
+        .metalSupports = { MetalSupportPlace::leftCorner, false, -4 },
+        .blockedSegments = { {
+            { PS::top, PS::topRight, PS::right, PS::bottomRight, PS::bottom, PS::bottomLeft, PS::left, PS::topLeft,
+              PS::centre },         // narrow
+            kSegmentsUnimplemented, // inverted
+            kSegmentsUnimplemented, // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagRightVerticalLoopSeq2.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kDiagRightVerticalLoopSeq3 = {
         .clearance = { -64, 32, 48, 16, { 0b0001, 0 }, {} },
         .allowedWallEdges = 0b1001,
+        .blockedSegments = { {
+            { PS::bottomRight, PS::bottom, PS::bottomLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                      // inverted
+            kSegmentsUnimplemented,                                      // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagRightVerticalLoopSeq3.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kDiagRightVerticalLoopSeq4 = {
         .clearance = { -32, 64, 48, 64, { 0b0100, 0 }, {} },
         .allowedWallEdges = 0b0010,
+        .blockedSegments = { {
+            { PS::top, PS::topRight, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                             // inverted
+            kSegmentsUnimplemented,                             // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagRightVerticalLoopSeq4.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kDiagRightVerticalLoopSeq5 = {
         .clearance = { -64, 64, 48, 80, { 0b0010, 0 }, {} },
         .allowedWallEdges = 0b0011,
+        .metalSupports = { MetalSupportPlace::leftCorner, false, -16 },
+        .blockedSegments = { {
+            { PS::topRight, PS::right, PS::bottomRight, PS::bottomLeft, PS::left, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                                                          // inverted
+            kSegmentsUnimplemented,                                                                          // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagRightVerticalLoopSeq5.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kDiagRightVerticalLoopSeq6 = {
         .clearance = { -32, 64, 136, 8, { 0b0110, 0 }, {} },
         .allowedWallEdges = 0b0010,
+        .blockedSegments = { {
+            { PS::top, PS::topRight, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                             // inverted
+            kSegmentsUnimplemented,                             // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagRightVerticalLoopSeq6.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kDiagRightVerticalLoopSeq7 = {
         .clearance = { -32, 32, 136, 8, { 0b1111, 0 }, {} },
         .allowedWallEdges = 0b0000,
+        .blockedSegments = { {
+            { PS::topRight, PS::right, PS::bottomRight, PS::bottomLeft, PS::left, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                                                          // inverted
+            kSegmentsUnimplemented,                                                                          // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagRightVerticalLoopSeq7.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kDiagRightVerticalLoopSeq8 = {
         .clearance = { 0, 32, 136, 8, { 0b1111, 0 }, {} },
         .allowedWallEdges = 0b0000,
+        .blockedSegments = { {
+            { PS::topRight, PS::right, PS::bottomRight, PS::bottomLeft, PS::left, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                                                          // inverted
+            kSegmentsUnimplemented,                                                                          // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagRightVerticalLoopSeq8.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kDiagRightVerticalLoopSeq9 = {
         .clearance = { 0, 0, 136, 8, { 0b1001, 0 }, {} },
         .allowedWallEdges = 0b1000,
+        .blockedSegments = { {
+            { PS::bottomRight, PS::bottom, PS::bottomLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                      // inverted
+            kSegmentsUnimplemented,                                      // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagRightVerticalLoopSeq9.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kDiagRightVerticalLoopSeq10 = {
         .clearance = { 32, 0, 48, 80, { 0b1000, 0 }, {} },
         .allowedWallEdges = 0b1100,
+        .metalSupports = { MetalSupportPlace::rightCorner, false, -16 },
+        .blockedSegments = { {
+            { PS::topRight, PS::right, PS::bottomRight, PS::bottomLeft, PS::left, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                                                          // inverted
+            kSegmentsUnimplemented,                                                                          // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagRightVerticalLoopSeq10.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kDiagRightVerticalLoopSeq11 = {
         .clearance = { 0, 0, 48, 64, { 0b0001, 0 }, {} },
         .allowedWallEdges = 0b1000,
+        .blockedSegments = { {
+            { PS::bottomRight, PS::bottom, PS::bottomLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                      // inverted
+            kSegmentsUnimplemented,                                      // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagRightVerticalLoopSeq11.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kDiagRightVerticalLoopSeq12 = {
         .clearance = { 32, 32, 48, 16, { 0b0100, 0 }, {} },
         .allowedWallEdges = 0b0110,
+        .blockedSegments = { {
+            { PS::top, PS::topRight, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                             // inverted
+            kSegmentsUnimplemented,                             // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagRightVerticalLoopSeq12.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kDiagRightVerticalLoopSeq13 = {
         .clearance = { 0, 32, 8, 40, { 0b1111, 0 }, {} },
         .allowedWallEdges = 0b0000,
+        .metalSupports = { MetalSupportPlace::rightCorner, false, -4 },
+        .blockedSegments = { {
+            { PS::top, PS::topRight, PS::right, PS::bottomRight, PS::bottom, PS::bottomLeft, PS::left, PS::topLeft,
+              PS::centre },         // narrow
+            kSegmentsUnimplemented, // inverted
+            kSegmentsUnimplemented, // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagRightVerticalLoopSeq13.clearance, 0, true),
     };
     static constexpr SequenceDescriptor kDiagRightVerticalLoopSeq14 = {
         .clearance = { 0, 64, 8, 16, { 0b0100, 0 }, {} },
         .allowedWallEdges = 0b0110,
+        .blockedSegments = { {
+            { PS::top, PS::topRight, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                             // inverted
+            kSegmentsUnimplemented,                             // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagRightVerticalLoopSeq14.clearance, 0, false),
     };
     static constexpr SequenceDescriptor kDiagRightVerticalLoopSeq15 = {
         .clearance = { -32, 64, 0, 8, { 0b0010, 0 }, {} },
         .allowedWallEdges = 0b0000,
         .flags = { SequenceFlag::hasHeightMarker },
+        .blockedSegments = { {
+            { PS::bottomLeft, PS::left, PS::topLeft, PS::centre }, // narrow
+            kSegmentsUnimplemented,                                // inverted
+            kSegmentsUnimplemented,                                // wide
+        } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kDiagRightVerticalLoopSeq15.clearance, 0, false),
     };
 
     constexpr auto kTEDLeftVerticalLoop = TrackElementDescriptor{

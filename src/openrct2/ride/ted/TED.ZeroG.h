@@ -77,11 +77,19 @@ namespace OpenRCT2::TrackMetadata
         .allowedWallEdges = 0b1010,
         .flags = { SequenceFlag::hasHeightMarker },
         .woodenSupports = { WoodenSupportSubType::neSw },
+        .metalSupports = { MetalSupportPlace::centre },
         .blockedSegments = { {
             { PS::centre, PS::topRight, PS::bottomLeft }, // narrow
             kSegmentsUnimplemented,                       // inverted
             kSegmentsAll,                                 // wide
         } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kLeftZeroGRollUpSeq0.clearance, -1, true),
+        .tunnels = {
+            SequenceTunnel{
+                .direction = 0,
+                .tunnelInfo = { SequenceTunnelInfo{ -8, TunnelSubType::slopeStart } }, // upright
+            },
+        },
     };
 
     static constexpr SequenceDescriptor kLeftZeroGRollUpSeq1 = {
@@ -93,6 +101,7 @@ namespace OpenRCT2::TrackMetadata
             kSegmentsUnimplemented,                                                       // inverted
             kSegmentsAll,                                                                 // wide
         } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kLeftZeroGRollUpSeq1.clearance, -1, true),
     };
 
     static constexpr SequenceDescriptor kLeftZeroGRollUpSeq2 = {
@@ -100,12 +109,20 @@ namespace OpenRCT2::TrackMetadata
         .allowedWallEdges = 0b1010,
         .flags = { SequenceFlag::hasHeightMarker },
         .woodenSupports = { WoodenSupportSubType::neSw },
+        .metalSupports = { MetalSupportPlace::centre },
         .invertSegmentBlocking = true,
         .blockedSegments = { {
             { PS::top, PS::left, PS::centre, PS::topLeft, PS::topRight, PS::bottomLeft }, // narrow
             kSegmentsUnimplemented,                                                       // inverted
             kSegmentsAll,                                                                 // wide
         } },
+        .generalSupportHeight = calculateGeneralSupportHeight(kLeftZeroGRollUpSeq2.clearance, -1, false),
+        .tunnels = {
+            SequenceTunnel{
+                .direction = 2,
+                .tunnelInfo = { SequenceTunnelInfo{ 8, TunnelSubType::flat } }, // upright
+            },
+        },
     };
 
     static constexpr SequenceDescriptor kLeftLargeZeroGRollUpSeq0 = {
@@ -323,6 +340,7 @@ namespace OpenRCT2::TrackMetadata
                         TrackRoll::upsideDown, 0 },
         .verticalFactor = EvaluatorConst<250>,
         .lateralFactor = EvaluatorZeroGRollDownLeft,
+        .reversedRotationOffset = 2,
         .sequenceData = kTEDLeftZeroGRollDown.sequenceData,
     };
 
@@ -338,6 +356,7 @@ namespace OpenRCT2::TrackMetadata
                         TrackRoll::upsideDown, 0 },
         .verticalFactor = EvaluatorConst<250>,
         .lateralFactor = EvaluatorZeroGRollDownRight,
+        .reversedRotationOffset = 2,
         .sequenceData = kTEDRightZeroGRollDown.sequenceData,
     };
 

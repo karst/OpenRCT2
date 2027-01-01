@@ -22,16 +22,28 @@ namespace OpenRCT2
     void paintTrackSprite(
         PaintSession& session, const Direction direction, const uint8_t trackSequenceCount, const uint8_t trackSequence,
         const uint8_t spriteCount, const uint8_t spriteIndex, const uint64_t spriteMap, const ImageId imageId,
-        const int32_t height, const BoundBoxXYZ* const boundingBoxes)
+        const int32_t height, const BoundBoxXYZ* const boundingBoxes, const CoordsXY& spriteOffset,
+        const uint8_t* const imageOffsets)
     {
         const uint64_t sequenceIndex = (direction * trackSequenceCount * spriteCount) + (trackSequence * spriteCount)
             + spriteIndex;
+        if (imageOffsets != nullptr)
+        {
+            if (imageOffsets[sequenceIndex] != kNoImage)
+            {
+                PaintAddImageAsParentHeight(
+                    session, imageId.WithIndexOffset(imageOffsets[sequenceIndex]), height, { spriteOffset, 0 },
+                    boundingBoxes[sequenceIndex]);
+            }
+            return;
+        }
+
         const uint64_t sequenceIndexBit = 1uLL << sequenceIndex;
         if (spriteMap & sequenceIndexBit)
         {
             const ImageIndex imageIndexOffset = std::popcount(spriteMap & (sequenceIndexBit - 1));
             PaintAddImageAsParentHeight(
-                session, imageId.WithIndexOffset(imageIndexOffset), height, { 0, 0, 0 }, boundingBoxes[sequenceIndex]);
+                session, imageId.WithIndexOffset(imageIndexOffset), height, { spriteOffset, 0 }, boundingBoxes[sequenceIndex]);
         }
     }
 

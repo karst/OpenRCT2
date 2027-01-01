@@ -46,10 +46,15 @@ namespace OpenRCT2
         return spriteMap;
     }
 
+    template<size_t sequenceCount, size_t spriteCount>
+    using TrackPieceBoundingBoxes = std::array<
+        std::array<std::array<BoundBoxXYZ, spriteCount>, sequenceCount>, kNumOrthogonalDirections>;
+
     void paintTrackSprite(
         PaintSession& session, const Direction direction, const uint8_t trackSequenceCount, const uint8_t trackSequence,
         const uint8_t spriteCount, const uint8_t spriteIndex, const uint64_t spriteMap, const ImageId imageId,
-        const int32_t height, const BoundBoxXYZ* const boundingBoxes);
+        const int32_t height, const BoundBoxXYZ* const boundingBoxes, const CoordsXY& spriteOffset,
+        const uint8_t* const imageOffsets);
 
     void paintTrackTunnel(
         PaintSession& session, const Direction direction, const int32_t height, const TrackMetadata::SequenceTunnel& tunnel,
@@ -72,6 +77,8 @@ namespace OpenRCT2
         uint8_t clearanceHeight{};
     };
 
+    constexpr uint8_t kNoImage = 0xFF;
+
     struct TrackPaintElementArgs
     {
         uint64_t spriteMap{};
@@ -79,6 +86,9 @@ namespace OpenRCT2
         ImageIndex imageIndex{};
         uint8_t mapSpriteCount{};
         std::array<std::array<int8_t, kNumOrthogonalDirections>, TrackMetadata::kMaxSequencesPerPiece> supportHeights{};
+        std::array<std::array<int16_t, kNumOrthogonalDirections>, TrackMetadata::kMaxSequencesPerPiece> supportHeightOffsets{};
+        CoordsXY spriteOffset{};
+        const uint8_t* imageOffsets{};
     };
 
     template<
@@ -111,13 +121,15 @@ namespace OpenRCT2
         {
             paintTrackSprite(
                 session, modifiedDirection, ted.sequenceData.numSequences, modifiedTrackSequence, elementArgs.mapSpriteCount, 0,
-                elementArgs.spriteMap, imageId, height, elementArgs.boundingBoxes);
+                elementArgs.spriteMap, imageId, height, elementArgs.boundingBoxes, elementArgs.spriteOffset,
+                elementArgs.imageOffsets);
         }
         if constexpr (config.spriteCount >= 2)
         {
             paintTrackSprite(
                 session, modifiedDirection, ted.sequenceData.numSequences, modifiedTrackSequence, elementArgs.mapSpriteCount, 1,
-                elementArgs.spriteMap, imageId, height, elementArgs.boundingBoxes);
+                elementArgs.spriteMap, imageId, height, elementArgs.boundingBoxes, elementArgs.spriteOffset,
+                elementArgs.imageOffsets);
         }
 
         if constexpr (config.woodenSupports)
@@ -139,7 +151,9 @@ namespace OpenRCT2
                 MetalASupportsPaintSetupRotated(
                     session, supportType.metal, sequenceDescriptor.metalSupports.place, supportRotation,
                     elementArgs.supportHeights[modifiedTrackSequence][modifiedDirection],
-                    height + sequenceDescriptor.metalSupports.height, session.SupportColours);
+                    height + sequenceDescriptor.metalSupports.height
+                        + elementArgs.supportHeightOffsets[modifiedTrackSequence][modifiedDirection],
+                    session.SupportColours);
             }
         }
 
@@ -183,6 +197,26 @@ namespace OpenRCT2
     constexpr auto kTPFC2Sprites1TunnelMetalSupportsAReversed = TrackPaintFunctionConfig{
         .spriteCount = 2,
         .tunnelCount = 1,
+        .reversed = true,
+    };
+
+    constexpr auto kTPFC2Sprites2TunnelsMetalSupportsA = TrackPaintFunctionConfig{
+        .spriteCount = 2,
+        .tunnelCount = 2,
+    };
+
+    constexpr auto kTPFC2Sprites2TunnelsMetalSupportsAReversed = TrackPaintFunctionConfig{
+        .spriteCount = 2,
+        .tunnelCount = 2,
+        .reversed = true,
+    };
+
+    constexpr auto kTPFC2SpritesNoTunnelsMetalSupportsA = TrackPaintFunctionConfig{
+        .spriteCount = 2,
+    };
+
+    constexpr auto kTPFC2SpritesNoTunnelsMetalSupportsAReversed = TrackPaintFunctionConfig{
+        .spriteCount = 2,
         .reversed = true,
     };
 } // namespace OpenRCT2
