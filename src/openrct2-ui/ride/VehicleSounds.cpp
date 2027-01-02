@@ -24,6 +24,7 @@
 #include <openrct2/world/Map.h>
 #include <openrct2/world/tile_element/SurfaceElement.h>
 #include <sfl/static_vector.hpp>
+#include <unordered_map>
 
 namespace OpenRCT2::Audio
 {
@@ -32,6 +33,15 @@ namespace OpenRCT2::Audio
     static constexpr int32_t kBoosterFrictionMinFrequency = 5512;
     static constexpr int32_t kBoosterFrictionFrequencyPerVelocity = 722;
     static constexpr float kBoosterFrictionVolumePerDecade = 63.0f;
+
+    enum class BoosterState : uint8_t
+    {
+        off,
+        entered,
+        on,
+    };
+
+    static std::unordered_map<uint16_t, BoosterState> _boosterStates;
 
     namespace
     {
@@ -123,6 +133,34 @@ namespace OpenRCT2::Audio
                 return true;
         }
         return false;
+    }
+
+    static void UpdateBoosterStates()
+    {
+        std::unordered_map<uint16_t, BoosterState> newStates;
+        for (const auto* vehicle : TrainManager::View())
+        {
+            const auto* ride = vehicle->GetRide();
+            if (ride == nullptr || ride->getRideTypeDescriptor().BoosterSounds.launch == SoundId::null)
+                continue;
+
+            const auto id = vehicle->id.ToUnderlying();
+            auto state = BoosterState::off;
+            if (TrainIsOnBooster(*vehicle))
+            {
+                const auto previous = _boosterStates.find(id);
+                const bool wasOff = previous != _boosterStates.end() && previous->second == BoosterState::off;
+                state = wasOff ? BoosterState::entered : BoosterState::on;
+            }
+            newStates[id] = state;
+        }
+        _boosterStates = std::move(newStates);
+    }
+
+    static bool TrainEnteredBooster(const Vehicle& vehicle)
+    {
+        const auto state = _boosterStates.find(vehicle.id.ToUnderlying());
+        return state != _boosterStates.end() && state->second == BoosterState::entered;
     }
 
     static RideBoosterSounds GetBoosterSounds(const Vehicle& vehicle)
@@ -593,7 +631,9 @@ namespace OpenRCT2::Audio
     static void UpdateBoosterSounds(
         const Vehicle& vehicle, const VehicleSoundParams& soundParams, VehicleSound& vehicleSound, uint8_t panVol)
     {
-        const auto boosterSounds = GetBoosterSounds(vehicle);
+        auto boosterSounds = GetBoosterSounds(vehicle);
+        if (vehicleSound.boosterLaunchSound.id == SoundId::null && !TrainEnteredBooster(vehicle))
+            boosterSounds.launch = SoundId::null;
 
         auto launchParams = soundParams;
         launchParams.frequency = 22050;
@@ -620,6 +660,7 @@ namespace OpenRCT2::Audio
         sfl::static_vector<VehicleSoundParams, kMaxVehicleSounds> vehicleSoundParamsList;
 
         VehicleSoundsUpdateWindowSetup();
+        UpdateBoosterStates();
 
         for (auto vehicle : TrainManager::View())
         {
